@@ -214,7 +214,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 <!-- ============ HOME ============ -->
 <div class="module active" id="mod-home">
   <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">👋 歡迎</div>
-  <div class="mod-title">嗨謙謙，歡迎開始你的理財之旅！</div>
+  <div class="mod-title">歡迎開始你的理財之旅！</div>
   <div class="mod-desc">這裡是你的專屬理財課程。從最底層的金錢邏輯開始，一步步帶你認識股票、區塊鏈，並特別為你整合了在澳洲打工度假時可以實際操作的開戶指南。</div>
 
   <div class="hl hl-gold">
@@ -879,7 +879,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   </div>
 
   <div class="hl hl-blue">
-    <strong>💡 謙謙的建議路線：</strong><br>
+    <strong>💡 新手建議路線：</strong><br>
     🥇 <strong>第一選擇：Stake 或 Superhero</strong>——介面簡單、費用低、適合新手<br>
     建議：先在Stake開戶買美國ETF（如VTI/VOO），這樣你接觸到全球最大市場的分散投資。每月固定投入一筆小金額練習。
   </div>
@@ -951,7 +951,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   <div class="mod-desc">知識不行動等於零。這裡是一個具體的30天行動計劃，專為在澳洲打工度假的你設計。</div>
 
   <div class="hl hl-gold">
-    <strong>💰 謙謙的起點建議：</strong><br>
+    <strong>💰 新手起點建議：</strong><br>
     第一次投資不需要很多錢。重要的是開始、體驗、學習。建議每月撥出薪水的<strong>20%</strong>來投資，如果生活費較緊張，從<strong>10%</strong>開始也可以。
   </div>
 
@@ -1065,7 +1065,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     </div>
   </div>
   <div class="ai-msgs" id="aiMsgs">
-    <div class="ai-msg ai-bot">嗨謙謙！我是你的理財小老師 🎓 有任何投資、股票、區塊鏈相關問題都可以問我！點下方快速問題或直接輸入。</div>
+    <div class="ai-msg ai-bot">嗨！我是你的理財小老師 🎓 有任何投資、股票、區塊鏈相關問題都可以問我！點下方快速問題或直接輸入。</div>
   </div>
   <div class="ai-quick">
     <button class="ai-qbtn" onclick="askQ('什麼是ETF？適合我嗎？')">ETF是什麼？</button>
@@ -1101,7 +1101,7 @@ function toggleAI() {
 function askQ(q) {
   addMsg(q, 'user');
   document.getElementById('aiPanel').classList.add('open');
-  const fullQ = `（投資小白課程AI助手）謙謙問：${q}
+  const fullQ = `（投資小白課程AI助手）你問：${q}
 
 請用繁體中文、簡單直白的方式回答，適合投資完全新手。必要時引用相關財經書籍。`;
   if(typeof sendPrompt === 'function') {
