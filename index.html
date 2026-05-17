@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💰 投資小白完全指南</title>
+<style>
+:root {
+  --bg: #0f1117; --bg2: #161b27; --bg3: #1e2538;
+  --border: #2a3450; --text: #e8edf5; --muted: #8896b3;
+  --blue: #4f8ef7; --green: #2ecc8a; --gold: #f5c842;
+  --red: #f06b6b; --purple: #a78bfa; --orange: #fb923c;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+/* HEADER */
+.hdr { display:flex; align-items:center; gap:14px; padding:16px 28px; background:var(--bg2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:200; }
+.hdr-logo { font-size:1.8rem; }
+.hdr-title { font-size:1.3rem; font-weight:700; background:linear-gradient(90deg,#f5c842,#fb923c,#f06b6b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hdr-sub { font-size:0.75rem; color:var(--muted); margin-top:2px; }
+.hdr-disclaimer { margin-left:auto; font-size:0.72rem; color:var(--gold); background:rgba(245,200,66,0.08); border:1px solid rgba(245,200,66,0.2); padding:5px 10px; border-radius:6px; max-width:240px; line-height:1.4; }
+
+/* LAYOUT */
+.layout { display:flex; height:calc(100vh - 62px); }
+
+/* SIDEBAR */
+.sidebar { width:230px; background:var(--bg2); border-right:1px solid var(--border); overflow-y:auto; padding:12px 0; flex-shrink:0; }
+.sb-label { font-size:0.65rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); padding:10px 18px 4px; }
+.sb-item { display:flex; align-items:center; gap:9px; padding:9px 18px; cursor:pointer; font-size:0.88rem; color:var(--muted); border-left:3px solid transparent; transition:all .15s; }
+.sb-item:hover { background:rgba(255,255,255,0.04); color:var(--text); }
+.sb-item.active { background:rgba(79,142,247,0.1); border-left-color:var(--blue); color:#93c5fd; }
+.sb-item .ico { width:20px; text-align:center; font-size:1rem; }
+
+/* MAIN */
+.main { flex:1; overflow-y:auto; padding:28px 32px 60px; }
+.module { display:none; }
+.module.active { display:block; }
+
+/* MODULE HEADER */
+.mod-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700; margin-bottom:10px; }
+.mod-title { font-size:1.75rem; font-weight:800; margin-bottom:8px; }
+.mod-desc { color:var(--muted); font-size:0.93rem; line-height:1.65; max-width:620px; margin-bottom:24px; }
+
+/* CARDS */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin-bottom:24px; }
+.card { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:20px; transition:transform .2s,box-shadow .2s; }
+.card:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,0,0,.35); }
+.card-ico { font-size:1.8rem; margin-bottom:10px; }
+.card-title { font-size:1rem; font-weight:700; margin-bottom:7px; }
+.card-body { font-size:0.87rem; color:#b0bdcf; line-height:1.65; }
+.card-src { margin-top:11px; padding:5px 9px; background:rgba(79,142,247,0.08); border-left:2px solid var(--blue); border-radius:0 5px 5px 0; font-size:0.72rem; color:var(--muted); }
+
+.card-full { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
+
+/* HIGHLIGHTS */
+.hl { border-radius:9px; padding:14px 18px; margin:13px 0; font-size:0.9rem; line-height:1.65; }
+.hl-green { background:rgba(46,204,138,0.08); border:1px solid rgba(46,204,138,0.25); }
+.hl-blue  { background:rgba(79,142,247,0.08);  border:1px solid rgba(79,142,247,0.25); }
+.hl-gold  { background:rgba(245,200,66,0.08);  border:1px solid rgba(245,200,66,0.25); }
+.hl-red   { background:rgba(240,107,107,0.08); border:1px solid rgba(240,107,107,0.25); }
+.hl-purple{ background:rgba(167,139,250,0.08); border:1px solid rgba(167,139,250,0.25); }
+
+/* SECTION DIVIDER */
+.sec-hdr { display:flex; align-items:center; gap:10px; margin:26px 0 14px; }
+.sec-hdr h3 { font-size:1.05rem; font-weight:700; white-space:nowrap; }
+.sec-line { flex:1; height:1px; background:var(--border); }
+
+/* TABLE */
+.tbl { width:100%; border-collapse:collapse; font-size:0.87rem; }
+.tbl th { background:rgba(255,255,255,0.06); padding:9px 13px; text-align:left; font-weight:600; border-bottom:1px solid var(--border); }
+.tbl td { padding:9px 13px; border-bottom:1px solid rgba(255,255,255,0.04); color:#b0bdcf; }
+.tbl tr:hover td { background:rgba(255,255,255,0.025); }
+
+/* STEPS */
+.steps { display:flex; flex-direction:column; gap:0; }
+.step { display:flex; gap:16px; padding-bottom:22px; position:relative; }
+.step::before { content:""; position:absolute; left:19px; top:42px; bottom:0; width:2px; background:var(--border); }
+.step:last-child::before { display:none; }
+.step-num { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#4f8ef7,#a78bfa); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.95rem; flex-shrink:0; }
+.step-body { flex:1; padding-top:6px; }
+.step-title { font-weight:700; margin-bottom:5px; font-size:0.97rem; }
+.step-desc { font-size:0.87rem; color:#b0bdcf; line-height:1.6; }
+
+/* FORMULA */
+.formula { background:rgba(0,0,0,0.3); border-radius:8px; padding:14px 18px; text-align:center; font-size:1.05rem; border-left:3px solid var(--blue); margin:12px 0; letter-spacing:.5px; }
+
+/* TAGS */
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.72rem; font-weight:700; margin:2px; }
+.tag-g { background:rgba(46,204,138,0.15); color:#2ecc8a; }
+.tag-b { background:rgba(79,142,247,0.15); color:#93c5fd; }
+.tag-y { background:rgba(245,200,66,0.15); color:#f5c842; }
+.tag-r { background:rgba(240,107,107,0.15); color:#f06b6b; }
+.tag-p { background:rgba(167,139,250,0.15); color:#a78bfa; }
+
+/* COMPARISON GRID */
+.cmp-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+.cmp-box { padding:16px; border-radius:10px; font-size:0.87rem; }
+.cmp-box h4 { font-size:1rem; margin-bottom:10px; }
+.cmp-box li { list-style:none; padding:3px 0; color:#b0bdcf; }
+.cmp-box li::before { margin-right:6px; }
+
+/* CANDLESTICK DEMO */
+.chart-demo { background:rgba(0,0,0,0.3); border-radius:10px; padding:16px 20px; margin:14px 0; }
+.candles { display:flex; align-items:flex-end; gap:6px; height:100px; margin-bottom:8px; }
+.c { display:flex; flex-direction:column; align-items:center; }
+.c-wick { width:2px; background:#6b7a99; }
+.c-body { width:16px; border-radius:2px; }
+.c-green .c-body { background:#2ecc8a; }
+.c-red .c-body { background:#f06b6b; }
+.chart-legend { display:flex; gap:20px; font-size:0.75rem; color:var(--muted); }
+.chart-legend span { display:flex; align-items:center; gap:5px; }
+.dot { width:10px; height:10px; border-radius:2px; }
+
+/* COMPOUND VIZ */
+.compound-bars { display:flex; align-items:flex-end; gap:8px; height:120px; background:rgba(0,0,0,0.25); border-radius:8px; padding:10px 12px 0; }
+.c-bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; }
+.c-fill { width:100%; border-radius:3px 3px 0 0; background:linear-gradient(180deg,#93c5fd,#4f8ef7); min-height:6px; }
+.c-lbl { font-size:0.62rem; color:var(--muted); }
+.c-val { font-size:0.65rem; color:#93c5fd; font-weight:700; }
+
+/* FLOW DIAGRAM */
+.flow { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; padding:14px; }
+.flow-box { padding:12px 18px; border-radius:9px; text-align:center; font-weight:700; font-size:0.87rem; }
+.fb-g { background:rgba(46,204,138,0.15); border:2px solid #2ecc8a; color:#2ecc8a; }
+.fb-r { background:rgba(240,107,107,0.15); border:2px solid #f06b6b; color:#f06b6b; }
+.fb-b { background:rgba(79,142,247,0.15); border:2px solid #4f8ef7; color:#93c5fd; }
+.flow-arr { font-size:1.3rem; color:var(--muted); }
+
+/* AI CHAT */
+.ai-btn { position:fixed; bottom:28px; right:28px; width:56px; height:56px; background:linear-gradient(135deg,#4f8ef7,#a78bfa); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 20px rgba(79,142,247,0.45); font-size:1.4rem; z-index:500; transition:transform .2s; user-select:none; }
+.ai-btn:hover { transform:scale(1.1); }
+.ai-panel { position:fixed; bottom:95px; right:28px; width:340px; background:var(--bg3); border:1px solid var(--border); border-radius:14px; overflow:hidden; z-index:499; box-shadow:0 16px 50px rgba(0,0,0,.5); display:none; flex-direction:column; }
+.ai-panel.open { display:flex; animation:fadeUp .25s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.ai-hdr { padding:13px 16px; background:linear-gradient(135deg,rgba(79,142,247,0.15),rgba(167,139,250,0.15)); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+.ai-ava { width:32px; height:32px; background:linear-gradient(135deg,#4f8ef7,#a78bfa); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+.ai-name { font-weight:700; font-size:0.9rem; }
+.ai-status { font-size:0.72rem; color:#2ecc8a; }
+.ai-msgs { height:260px; overflow-y:auto; padding:13px; display:flex; flex-direction:column; gap:10px; }
+.ai-msg { font-size:0.83rem; line-height:1.5; padding:9px 12px; border-radius:10px; max-width:88%; }
+.ai-bot { background:rgba(255,255,255,0.06); align-self:flex-start; border-bottom-left-radius:3px; }
+.ai-user { background:rgba(79,142,247,0.2); align-self:flex-end; border-bottom-right-radius:3px; color:#c7deff; }
+.ai-quick { padding:8px 13px; display:flex; flex-wrap:wrap; gap:5px; }
+.ai-qbtn { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text); padding:4px 9px; border-radius:16px; font-size:0.73rem; cursor:pointer; transition:all .15s; font-family:inherit; }
+.ai-qbtn:hover { background:rgba(79,142,247,0.15); border-color:var(--blue); }
+.ai-inp-row { padding:10px 13px; border-top:1px solid var(--border); display:flex; gap:7px; align-items:center; }
+.ai-inp { flex:1; background:rgba(255,255,255,0.06); border:1px solid var(--border); border-radius:18px; padding:7px 12px; color:var(--text); font-size:0.83rem; outline:none; font-family:inherit; }
+.ai-inp:focus { border-color:var(--blue); }
+.ai-inp::placeholder { color:var(--muted); }
+.ai-send { width:34px; height:34px; background:linear-gradient(135deg,#4f8ef7,#a78bfa); border:none; border-radius:50%; color:#fff; cursor:pointer; font-size:0.85rem; flex-shrink:0; transition:opacity .2s; }
+.ai-send:hover { opacity:.85; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+/* RESPONSIVE */
+@media(max-width:700px) { .sidebar{display:none} .main{padding:16px 14px 60px} .ai-panel{width:calc(100vw - 30px); right:15px} .cmp-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-logo">💰</div>
+  <div>
+    <div class="hdr-title">投資小白完全指南</div>
+    <div class="hdr-sub">理財 × 股票 × 區塊鏈 — 台灣人在澳洲的投資啟蒙</div>
+  </div>
+  <div class="hdr-disclaimer">⚠️ 本課程為教育用途，非個人投資建議。投資前請諮詢專業顧問。</div>
+</div>
+
+<div class="layout">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-label">開始學習</div>
+  <div class="sb-item active" onclick="nav('home')"><span class="ico">🏠</span>首頁總覽</div>
+
+  <div class="sb-label">財富底層邏輯</div>
+  <div class="sb-item" onclick="nav('money')"><span class="ico">💡</span>金錢是什麼</div>
+  <div class="sb-item" onclick="nav('asset')"><span class="ico">⚖️</span>資產 vs 負債</div>
+  <div class="sb-item" onclick="nav('compound')"><span class="ico">📈</span>複利的魔法</div>
+  <div class="sb-item" onclick="nav('mindset')"><span class="ico">🧠</span>財富心態</div>
+
+  <div class="sb-label">股票入門</div>
+  <div class="sb-item" onclick="nav('stock-basic')"><span class="ico">📊</span>股票基礎概念</div>
+  <div class="sb-item" onclick="nav('market')"><span class="ico">🏛️</span>市場如何運作</div>
+  <div class="sb-item" onclick="nav('etf')"><span class="ico">🧺</span>ETF vs 個股</div>
+  <div class="sb-item" onclick="nav('chart')"><span class="ico">🕯️</span>看懂K線圖</div>
+  <div class="sb-item" onclick="nav('fundamental')"><span class="ico">🔍</span>基本面分析</div>
+
+  <div class="sb-label">區塊鏈入門</div>
+  <div class="sb-item" onclick="nav('blockchain')"><span class="ico">🔗</span>區塊鏈是什麼</div>
+  <div class="sb-item" onclick="nav('crypto')"><span class="ico">₿</span>加密貨幣入門</div>
+
+  <div class="sb-label">澳洲實戰</div>
+  <div class="sb-item" onclick="nav('aus-open')"><span class="ico">🦘</span>在澳洲如何開戶</div>
+  <div class="sb-item" onclick="nav('aus-tax')"><span class="ico">🧾</span>澳洲稅務須知</div>
+  <div class="sb-item" onclick="nav('first-step')"><span class="ico">🚀</span>第一步行動計劃</div>
+
+  <div class="sb-label">投資策略</div>
+  <div class="sb-item" onclick="nav('strategy')"><span class="ico">🎯</span>長期投資策略</div>
+  <div class="sb-item" onclick="nav('allocation')"><span class="ico">🥧</span>資產配置入門</div>
+
+  <div class="sb-label">延伸資源</div>
+  <div class="sb-item" onclick="nav('books')"><span class="ico">📚</span>書單精華摘要</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ============ HOME ============ -->
+<div class="module active" id="mod-home">
+  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">👋 歡迎</div>
+  <div class="mod-title">嗨謙謙，歡迎開始你的理財之旅！</div>
+  <div class="mod-desc">這裡是你的專屬理財課程。從最底層的金錢邏輯開始，一步步帶你認識股票、區塊鏈，並特別為你整合了在澳洲打工度假時可以實際操作的開戶指南。</div>
+
+  <div class="hl hl-gold">
+    <strong>🌱 給完全新手的話：</strong> 投資沒有捷徑，但有正確的路。這套課程是從數十本頂尖財經書籍的核心精華提煉而成，幫助你建立正確的思維框架，而不只是背公式。右下角有AI小助手，隨時可以問問題。
+  </div>
+
+  <div class="sec-hdr"><h3>📍 學習路線圖</h3><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">💡 建立財富底層思維（第一週）</div><div class="step-desc">先搞懂「資產 vs 負債」、「複利」和「財富心態」——這是所有投資知識的地基。沒有這個基礎，買股票只是賭博。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">📊 了解股票市場（第二週）</div><div class="step-desc">學習股票是什麼、市場如何運作、ETF是什麼。從最簡單的指數基金開始，而不是選個股。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">🦘 澳洲開戶，小額實踐（第三週）</div><div class="step-desc">在澳洲開一個券商帳戶，用小金額開始體驗。親身體驗比讀書更有效。</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">🔗 了解區塊鏈（選修）</div><div class="step-desc">了解比特幣與以太坊的底層邏輯。這是高風險領域，先掌握基礎再考慮投入。</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">📚 持續學習，建立自己的系統</div><div class="step-desc">用課程書單深入閱讀，配合實際操作，逐步建立屬於自己的投資哲學。</div></div></div>
+  </div>
+
+  <div class="sec-hdr"><h3>📖 本課程的知識來源</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card"><div class="card-ico">🐶</div><div class="card-title">小狗錢錢</div><div class="card-body">德國理財啟蒙書，用故事方式教你儲蓄、目標設定與金鵝概念。適合完全新手。</div></div>
+    <div class="card"><div class="card-ico">👨‍👦</div><div class="card-title">富爸爸窮爸爸</div><div class="card-body">Robert Kiyosaki的經典作品，核心概念：「資產把錢放入口袋，負債把錢從口袋取走」。</div></div>
+    <div class="card"><div class="card-ico">🧠</div><div class="card-title">致富心態</div><div class="card-body">Morgan Housel著，說明行為與心理比技術分析更重要。投資中最被忽視的一環。</div></div>
+    <div class="card"><div class="card-ico">🚶</div><div class="card-title">漫步華爾街</div><div class="card-body">Burton Malkiel著，證明大多數人不能長期打敗市場，支持指數基金的科學依據。</div></div>
+    <div class="card"><div class="card-ico">💵</div><div class="card-title">持續買進</div><div class="card-body">Nick Maggiulli著，以數據說話，證明定期定額比擇時進場更有效。</div></div>
+    <div class="card"><div class="card-ico">📈</div><div class="card-title">智慧型股票投資人</div><div class="card-body">Benjamin Graham著，巴菲特的老師。提出「安全邊際」與「Mr. Market」的經典概念。</div></div>
+  </div>
+</div>
+
+<!-- ============ MONEY ============ -->
+<div class="module" id="mod-money">
+  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">💡 基礎概念</div>
+  <div class="mod-title">金錢是什麼？</div>
+  <div class="mod-desc">在學投資之前，必須先搞清楚「錢」的本質。很多人一輩子賺錢、花錢，卻從來沒思考過這個問題。</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🔄</div>
+      <div class="card-title">金錢是「交換媒介」</div>
+      <div class="card-body">在還沒有錢的時代，人們用物物交換：你有魚，我有米，但如果你不需要米呢？金錢解決了這個問題——它是大家都願意接受的交換媒介，讓交易變得可能。</div>
+      <div class="card-src">📖 來源：《為什麼不能一直印鈔票？》；基礎經濟學原理</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🏦</div>
+      <div class="card-title">金錢是「價值儲存」</div>
+      <div class="card-body">你今天的勞動換來的錢，可以在未來花用。但問題是：通貨膨脹會讓錢越來越不值錢。台灣年均通膨約2%，意思是今年100元，30年後的購買力只剩約55元。</div>
+      <div class="card-src">📖 來源：《為什麼不能一直印鈔票？》；中央銀行統計數據</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📏</div>
+      <div class="card-title">金錢是「計算單位」</div>
+      <div class="card-body">我們用錢來衡量所有東西的價值。一杯咖啡100元、一輛車100萬元——金錢讓我們能夠比較不同事物的價值，是社會運作的共同語言。</div>
+      <div class="card-src">📖 來源：《小島經濟學》；基礎貨幣理論</div>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h3>🖨️ 為什麼不能一直印鈔票？</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <div class="hl hl-red">
+      <strong>⚠️ 重要概念：通貨膨脹</strong><br>
+      如果政府可以無限印鈔票，為什麼不這樣做？因為市場上的商品數量沒有增加，錢卻變多了，每一塊錢能買到的東西就變少了，這就是「通貨膨脹」。辛巴威在2008年的通膨率高達2億3,150萬%，人們要推著手推車的鈔票去買一條麵包。
+    </div>
+    <div class="hl hl-blue">
+      <strong>💡 對你的意義：</strong> 把錢放在銀行帳戶定存，利率若低於通膨，你的錢實際上是在縮水。這就是為什麼「投資」不是貪心，而是保護自己購買力的必要手段。
+    </div>
+    <div class="card-src">📖 來源：《為什麼不能一直印鈔票？》（彼得．希夫 著）；《小島經濟學》（彼得．希夫 著）</div>
+  </div>
+
+  <div class="sec-hdr"><h3>💰 金錢的三個層次</h3><div class="sec-line"></div></div>
+  <div class="flow">
+    <div class="flow-box fb-r">用時間換錢<br><small style="font-weight:400;font-size:0.8rem">打工族</small></div>
+    <div class="flow-arr">→</div>
+    <div class="flow-box fb-b">用技能換錢<br><small style="font-weight:400;font-size:0.8rem">專業人士</small></div>
+    <div class="flow-arr">→</div>
+    <div class="flow-box fb-g">用錢換錢<br><small style="font-weight:400;font-size:0.8rem">投資者</small></div>
+  </div>
+  <div class="hl hl-green" style="margin-top:14px">
+    <strong>🎯 目標：</strong> 大多數人一輩子停在第一層。學習投資，就是在學習讓「錢去幫你工作」，讓你同時可以睡覺、旅行、做自己喜歡的事，而錢仍在滾動。
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《富爸爸，窮爸爸》（Robert Kiyosaki 著）；《納瓦爾寶典》（Naval Ravikant）</div>
+  </div>
+</div>
+
+<!-- ============ ASSET ============ -->
+<div class="module" id="mod-asset">
+  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">⚖️ 核心概念</div>
+  <div class="mod-title">資產 vs 負債</div>
+  <div class="mod-desc">這是《富爸爸窮爸爸》最重要的一個概念，也是整個投資世界的基礎邏輯。搞懂了這個，你就比99%的人更有優勢。</div>
+
+  <div class="hl hl-gold">
+    <strong>💎 核心定義（Robert Kiyosaki）：</strong><br>
+    <span style="color:#2ecc8a;font-size:1.05rem">✅ 資產</span>：把錢「放進」你口袋的東西<br>
+    <span style="color:#f06b6b;font-size:1.05rem">❌ 負債</span>：把錢「拿走」你口袋的東西
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《富爸爸，窮爸爸》（Robert Kiyosaki 著）</div>
+  </div>
+
+  <div class="sec-hdr"><h3>📊 資產 vs 負債 對比</h3><div class="sec-line"></div></div>
+  <div class="cmp-grid">
+    <div class="cmp-box" style="background:rgba(46,204,138,0.08);border:1px solid rgba(46,204,138,0.25)">
+      <h4>✅ 資產（Asset）</h4>
+      <ul>
+        <li>📈 股票（持續上漲並配息）</li>
+        <li>🏘️ 出租房產（每月收租金）</li>
+        <li>📦 ETF指數基金</li>
+        <li>💻 賺錢的網站/事業</li>
+        <li>📚 能幫你賺更多錢的技能</li>
+        <li>🏦 債券（定期收利息）</li>
+      </ul>
+    </div>
+    <div class="cmp-box" style="background:rgba(240,107,107,0.08);border:1px solid rgba(240,107,107,0.25)">
+      <h4>❌ 負債（Liability）</h4>
+      <ul>
+        <li>🚗 自用車（折舊＋保險＋油錢）</li>
+        <li>🏠 自住房（房貸利息支出）</li>
+        <li>💳 信用卡債（高利率）</li>
+        <li>📱 昂貴手機分期付款</li>
+        <li>👠 衝動購物</li>
+        <li>🍔 外食習慣（非必要消費）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hl hl-blue">
+    <strong>⚠️ 常見誤解：</strong> 很多人認為「自己的房子是資產」，但Kiyosaki指出，自住房需要你持續支付房貸、維修費、管理費，錢是持續「流出」的。只有出租的房產才算資產。
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《富爸爸，窮爸爸》（Robert Kiyosaki 著）</div>
+  </div>
+
+  <div class="sec-hdr"><h3>💸 現金流方向</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <p style="margin-bottom:12px;font-size:0.9rem;color:var(--muted)">有錢人 vs 一般人的現金流方向截然不同：</p>
+    <div class="flow" style="flex-direction:column;gap:16px">
+      <div style="width:100%">
+        <div style="font-size:0.85rem;color:#2ecc8a;margin-bottom:6px;font-weight:700">💚 有錢人的模式</div>
+        <div class="flow">
+          <div class="flow-box fb-b">收入</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box fb-g">先買資產</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box fb-g">資產產生更多收入</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box fb-g">再消費</div>
+        </div>
+      </div>
+      <div style="width:100%">
+        <div style="font-size:0.85rem;color:#f06b6b;margin-bottom:6px;font-weight:700">❤️ 一般人的模式</div>
+        <div class="flow">
+          <div class="flow-box fb-b">收入</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box fb-r">先消費</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box fb-r">買負債</div>
+          <div class="flow-arr">→</div>
+          <div class="flow-box fb-r">沒有多餘的錢</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-src">📖 來源：《富爸爸，窮爸爸》（Robert Kiyosaki）；《致富心態》（Morgan Housel）</div>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>🎯 行動建議：</strong> 「先付給自己」—— 每次收到薪水，先固定存下10%～20%用來買資產（ETF、股票），剩下的才是生活費。久而久之，你的資產池會越來越大。
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《巴比倫最富有的人》；《富爸爸，窮爸爸》；《原來有錢人都這麼做》（Thomas Stanley 著）</div>
+  </div>
+</div>
+
+<!-- ============ COMPOUND ============ -->
+<div class="module" id="mod-compound">
+  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">📈 魔法數學</div>
+  <div class="mod-title">複利的魔法</div>
+  <div class="mod-desc">愛因斯坦（被引用如此說，但其真實出處存疑）稱複利為「世界第八大奇蹟」。無論誰說的，這個概念都是投資世界中最強大的力量。</div>
+
+  <div class="formula">複利公式：A = P × (1 + r)ⁿ<br><small style="font-size:0.7rem;color:var(--muted)">A=最終金額 | P=本金 | r=年利率 | n=年數</small></div>
+
+  <div class="sec-hdr"><h3>📊 10萬元，年報酬7%，複利增長示意</h3><div class="sec-line"></div></div>
+  <div class="compound-bars" style="align-items:flex-end">
+    <div class="c-bar"><div class="c-val">10萬</div><div class="c-fill" style="height:12px"></div><div class="c-lbl">第0年</div></div>
+    <div class="c-bar"><div class="c-val">14萬</div><div class="c-fill" style="height:22px"></div><div class="c-lbl">第5年</div></div>
+    <div class="c-bar"><div class="c-val">20萬</div><div class="c-fill" style="height:34px"></div><div class="c-lbl">第10年</div></div>
+    <div class="c-bar"><div class="c-val">27萬</div><div class="c-fill" style="height:48px"></div><div class="c-lbl">第15年</div></div>
+    <div class="c-bar"><div class="c-val">39萬</div><div class="c-fill" style="height:65px"></div><div class="c-lbl">第20年</div></div>
+    <div class="c-bar"><div class="c-val">76萬</div><div class="c-fill" style="height:88px"></div><div class="c-lbl">第30年</div></div>
+    <div class="c-bar"><div class="c-val">150萬</div><div class="c-fill" style="height:110px;background:linear-gradient(180deg,#f5c842,#fb923c)"></div><div class="c-lbl">第40年</div></div>
+  </div>
+  <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;text-align:right">＊假設年報酬率7%（接近S&P500長期平均），僅供示意</div>
+
+  <div class="card-grid" style="margin-top:20px">
+    <div class="card">
+      <div class="card-ico">⏰</div>
+      <div class="card-title">時間是最重要的變數</div>
+      <div class="card-body">22歲開始每月存5,000元（年報酬7%），65歲有約1,680萬元。<br>32歲才開始，同樣條件，只有約810萬元。<br><strong>晚10年開始，少了870萬！</strong></div>
+      <div class="card-src">📖 來源：《持續買進》（Nick Maggiulli 著）；《致富心態》（Morgan Housel 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">72</div>
+      <div class="card-title">72法則：快速估算翻倍時間</div>
+      <div class="card-body">用 <strong>72 ÷ 年報酬率</strong> = 資產翻倍所需年數<br><br>例如：年報酬6% → 72÷6 = 12年翻倍<br>年報酬10% → 72÷10 = 7.2年翻倍<br>年報酬1%（定存）→ 72年才翻倍</div>
+      <div class="card-src">📖 來源：《漫步華爾街》（Burton Malkiel 著）；財務數學定理</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌊</div>
+      <div class="card-title">巴菲特的秘密：時間×複利</div>
+      <div class="card-body">巴菲特現在的99%財富，是在他50歲之後才累積的。他的真正優勢不是「選股能力」，而是從11歲就開始投資，給了複利超過70年的時間。</div>
+      <div class="card-src">📖 來源：《致富心態》（Morgan Housel 著）；《雪球：巴菲特傳》（Alice Schroeder 著）</div>
+    </div>
+  </div>
+
+  <div class="hl hl-red">
+    <strong>🚨 複利的反面：負債的複利</strong><br>
+    信用卡年利率通常15%～20%。如果你欠3萬元，每月只付最低還款額，可能需要超過10年才能還清，總利息可能超過本金！複利對你有利，但對貸款人同樣有利。
+  </div>
+</div>
+
+<!-- ============ MINDSET ============ -->
+<div class="module" id="mod-mindset">
+  <div class="mod-badge" style="background:rgba(167,139,250,0.15);color:#a78bfa">🧠 心理學</div>
+  <div class="mod-title">財富心態</div>
+  <div class="mod-desc">90%的投資失敗不是因為不夠聰明，而是因為行為和心理出了問題。</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">👁️</div>
+      <div class="card-title">財富是看不見的</div>
+      <div class="card-body">開豪車、住豪宅的人，不一定是真的有錢——他們可能欠了一堆債。真正的財富是你的「淨資產」：你擁有的資產減去你欠的負債。有錢人通常比你想像的低調。</div>
+      <div class="card-src">📖 來源：《致富心態》（Morgan Housel 著）；《原來有錢人都這麼做》（Thomas Stanley 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">💾</div>
+      <div class="card-title">儲蓄率比收入更重要</div>
+      <div class="card-body">年收500萬、花600萬的人是窮人。年收100萬、花50萬的人在累積財富。財富積累的速度 = 收入 - 支出。提高儲蓄率比增加收入更容易控制。</div>
+      <div class="card-src">📖 來源：《致富心態》（Morgan Housel 著）；《財務自由》（Grant Sabatier 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🎢</div>
+      <div class="card-title">市場下跌是正常的</div>
+      <div class="card-body">S&P500在過去100年，平均每年有一次10%以上的下跌，每幾年就有一次20%以上的崩跌。但長期來看，市場一直在上漲。恐慌性賣出，是散戶最常犯的錯誤。</div>
+      <div class="card-src">📖 來源：《致富心態》（Morgan Housel 著）；《漫步華爾街》（Malkiel 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🔬</div>
+      <div class="card-title">你不是試算表</div>
+      <div class="card-body">「最優化投資策略」在紙上看起來完美，但你是人，你有恐懼、有貪婪、有家庭壓力。一個「夠好」但能讓你長期執行的策略，遠勝過一個完美但你無法堅持的策略。</div>
+      <div class="card-src">📖 來源：《致富心態》（Morgan Housel 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🙅</div>
+      <div class="card-title">比較是財富的殺手</div>
+      <div class="card-body">「比上不足，比下有餘」——當你開始和朋友比較，就會陷入無休止的消費升級。定義你自己的「足夠」，是財務自由最重要的一步。</div>
+      <div class="card-src">📖 來源：《致富心態》（Morgan Housel 著）；《賺錢也賺幸福》（Joe Dominguez 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌧️</div>
+      <div class="card-title">保持安全邊際</div>
+      <div class="card-body">不要把所有錢都押在一個地方。永遠留有「緊急備用金」（3～6個月的生活費），才不會在市場下跌時被迫賣出。能在最壞的情況下撐過去，才能享受之後的上漲。</div>
+      <div class="card-src">📖 來源：《致富心態》（Morgan Housel 著）；《智慧型股票投資人》（Graham 著）</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STOCK BASIC ============ -->
+<div class="module" id="mod-stock-basic">
+  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">📊 股票101</div>
+  <div class="mod-title">股票基礎概念</div>
+  <div class="mod-desc">股票到底是什麼？為什麼你買了它可能會賺錢？</div>
+
+  <div class="hl hl-blue">
+    <strong>📌 最簡單的定義：</strong> 股票就是一家公司的「所有權憑證」。你買了一張台積電的股票，你就是台積電的股東之一（雖然比例極小）。公司賺錢，你分到；公司虧損，你承擔。
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🏭</div>
+      <div class="card-title">為什麼公司要上市？</div>
+      <div class="card-body">公司需要資金擴張，但不想借太多銀行的錢。透過在股票交易所「上市」，向一般大眾出售股份來募集資金。這就是IPO（首次公開發行）。公司拿到錢可以繼續成長，投資人則獲得公司的股份。</div>
+      <div class="card-src">📖 來源：《漫步華爾街》（Malkiel 著）；《約翰柏格投資常識》（Bogle 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">💹</div>
+      <div class="card-title">股票如何賺錢？</div>
+      <div class="card-body"><strong>兩種方式：</strong><br>1️⃣ <strong>資本利得</strong>：股價從100元漲到150元，你賣出賺50元<br>2️⃣ <strong>股息（配息）</strong>：公司每年把部分獲利分給股東，例如每股配3元現金</div>
+      <div class="card-src">📖 來源：《智慧型股票投資人》（Graham 著）；《我的職業是股東》（楊應超 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📉</div>
+      <div class="card-title">股票如何虧錢？</div>
+      <div class="card-body"><strong>三種情況：</strong><br>1️⃣ 股價從100元跌到60元，你賣出虧40元<br>2️⃣ 公司倒閉，股票歸零（最壞情況）<br>3️⃣ 長期持有不賺錢的公司，機會成本損失<br>這就是為什麼分散投資很重要！</div>
+      <div class="card-src">📖 來源：《漫步華爾街》；《尋找投資護城河》（Morningstar 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌍</div>
+      <div class="card-title">主要股市介紹</div>
+      <div class="card-body"><strong>你需要知道的三個市場：</strong><br>🇺🇸 <strong>美國</strong>：S&P500（前500大公司）、NASDAQ（科技股）<br>🇦🇺 <strong>澳洲</strong>：ASX200（澳洲前200大公司）<br>🇹🇼 <strong>台灣</strong>：加權指數（台股大盤）</div>
+      <div class="card-src">📖 來源：各交易所官方數據；《漫步華爾街》</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MARKET ============ -->
+<div class="module" id="mod-market">
+  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">🏛️ 市場機制</div>
+  <div class="mod-title">市場如何運作</div>
+  <div class="mod-desc">股市不是賭場，但也不是百分百理性的地方。理解它的運作邏輯，是避免被市場「玩弄」的關鍵。</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🤝</div>
+      <div class="card-title">市場是買賣雙方的撮合</div>
+      <div class="card-body">股票交易就是「有人賣、有人買」的配對。股價由供需決定：當更多人想買，股價上漲；更多人想賣，股價下跌。沒有所謂的「正確」股價，只有市場此刻願意成交的價格。</div>
+      <div class="card-src">📖 來源：《漫步華爾街》（Malkiel 著）；市場微觀結構理論</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🎭</div>
+      <div class="card-title">Mr. Market（市場先生）</div>
+      <div class="card-body">Benjamin Graham把市場比喻為一個情緒不穩定的人——有時候他超級樂觀，把股票定價太高；有時候他非常恐慌，把股票賣得太便宜。聰明的投資者利用他的情緒，而不是跟著他起舞。</div>
+      <div class="card-src">📖 來源：《智慧型股票投資人》（Benjamin Graham 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🎯</div>
+      <div class="card-title">效率市場假說</div>
+      <div class="card-body">學術界的主流理論：股價已經反映了所有公開資訊，所以你無法靠「分析」長期打敗市場。這就是為什麼指數基金（ETF）長期打敗90%的主動型基金的原因。</div>
+      <div class="card-src">📖 來源：《漫步華爾街》（Malkiel 著）；《約翰柏格投資常識》（Bogle 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📰</div>
+      <div class="card-title">為什麼新聞讓人虧錢？</div>
+      <div class="card-body">當你在新聞上看到「某股票要大漲！」，市場早已反應了。你看到消息時，通常已經太晚了。專業投資人、演算法早你幾毫秒就行動了。新聞是給你「理解已發生的事」，不是「預測未來的訊號」。</div>
+      <div class="card-src">📖 來源：《致富心態》（Housel 著）；《蘇黎士投機定律》；《黑天鵝效應》（Taleb 著）</div>
+    </div>
+  </div>
+
+  <div class="hl hl-gold">
+    <strong>📊 市場週期的四個階段：</strong><br>
+    <span class="tag tag-g">1. 復甦</span> 經濟開始好轉，股市悄悄上漲，散戶還不知道<br>
+    <span class="tag tag-b">2. 繁榮</span> 大家都在說要大漲，媒體天天報喜訊，人人搶進<br>
+    <span class="tag tag-y">3. 衰退</span> 股市開始下跌，有人說是「調整」<br>
+    <span class="tag tag-r">4. 蕭條</span> 媒體說「這次不一樣」，散戶恐慌賣出（這才是最好的買點）<br>
+    <div style="margin-top:8px;font-size:0.8rem;color:var(--muted)">📖 來源：《掌握市場週期》（Howard Marks 著）</div>
+  </div>
+</div>
+
+<!-- ============ ETF ============ -->
+<div class="module" id="mod-etf">
+  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">🧺 入門首選</div>
+  <div class="mod-title">ETF vs 個股</div>
+  <div class="mod-desc">對新手來說，ETF幾乎是最好的起點。讓我們搞清楚它是什麼。</div>
+
+  <div class="hl hl-blue">
+    <strong>🧺 ETF是什麼？</strong> Exchange Traded Fund（交易所交易基金）。想像你買了一個「籃子」，這個籃子裡裝著幾百、甚至幾千支股票。你買了這個籃子，就等於同時持有所有這些股票。這就是「分散投資」最簡單的方式。
+  </div>
+
+  <div class="cmp-grid">
+    <div class="cmp-box" style="background:rgba(46,204,138,0.08);border:1px solid rgba(46,204,138,0.25)">
+      <h4>🧺 ETF 優點</h4>
+      <ul>
+        <li>✅ 一次分散持有幾百支股票</li>
+        <li>✅ 費用率極低（0.03%～0.5%）</li>
+        <li>✅ 不需要研究個別公司</li>
+        <li>✅ 長期績效打敗90%主動基金</li>
+        <li>✅ 流動性高，隨時買賣</li>
+        <li>✅ 適合新手和懶人</li>
+      </ul>
+    </div>
+    <div class="cmp-box" style="background:rgba(240,107,107,0.08);border:1px solid rgba(240,107,107,0.25)">
+      <h4>📊 個股 特點</h4>
+      <ul>
+        <li>⚡ 潛在獲利更高（也可能歸零）</li>
+        <li>⚡ 需要深入研究公司財報</li>
+        <li>⚡ 集中持股，風險較高</li>
+        <li>⚡ 需要持續追蹤個股動態</li>
+        <li>⚡ 適合有時間研究的投資人</li>
+        <li>⚡ 需要情緒管理能力</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h3>⭐ 新手最推薦的ETF清單</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <table class="tbl">
+      <tr><th>ETF代號</th><th>名稱</th><th>市場</th><th>費用率</th><th>特點</th></tr>
+      <tr><td><span class="tag tag-b">VOO</span></td><td>Vanguard S&P500</td><td>美股</td><td>0.03%</td><td>追蹤美國前500大企業，最多人持有</td></tr>
+      <tr><td><span class="tag tag-b">VTI</span></td><td>Vanguard全美股市</td><td>美股</td><td>0.03%</td><td>涵蓋美國全市場約4000支股票</td></tr>
+      <tr><td><span class="tag tag-b">VT</span></td><td>Vanguard全球股市</td><td>美股</td><td>0.07%</td><td>全球股市，最分散</td></tr>
+      <tr><td><span class="tag tag-p">VAS</span></td><td>Vanguard澳洲股市</td><td>澳股ASX</td><td>0.07%</td><td>澳洲前300大企業，適合在澳洲開戶者</td></tr>
+      <tr><td><span class="tag tag-p">A200</span></td><td>BetaShares澳洲200</td><td>澳股ASX</td><td>0.04%</td><td>澳洲費用最低ETF之一</td></tr>
+      <tr><td><span class="tag tag-g">0050</span></td><td>元大台灣50</td><td>台股</td><td>0.46%</td><td>台灣前50大企業，含台積電</td></tr>
+      <tr><td><span class="tag tag-g">006208</span></td><td>富邦台灣50</td><td>台股</td><td>0.23%</td><td>同0050但費用更低</td></tr>
+    </table>
+    <div class="card-src">📖 來源：《約翰柏格投資常識》（Bogle 著）；各ETF官方說明書；Morningstar數據</div>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>🎯 新手策略建議：</strong> 巴菲特曾公開建議，他死後遺囑安排是將90%資產投入S&P500指數基金（VOO類型）。對大多數人而言，定期買進低費用ETF，長期持有，不頻繁交易，就是最有效的策略。
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：巴菲特2013年致股東信；《約翰柏格投資常識》</div>
+  </div>
+</div>
+
+<!-- ============ CHART ============ -->
+<div class="module" id="mod-chart">
+  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">🕯️ 技術分析</div>
+  <div class="mod-title">看懂K線圖</div>
+  <div class="mod-desc">K線圖（蠟燭圖）是最常見的股價圖。學會看懂它，你就能理解每天市場在發生什麼事。</div>
+
+  <div class="sec-hdr"><h3>🕯️ 一根K線代表什麼？</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
+      <div style="text-align:center">
+        <svg width="80" height="160" viewBox="0 0 80 160" style="margin:10px">
+          <!-- 紅K（跌） -->
+          <line x1="40" y1="10" x2="40" y2="40" stroke="#f06b6b" stroke-width="2"/>
+          <rect x="22" y="40" width="36" height="80" fill="#f06b6b" rx="2"/>
+          <line x1="40" y1="120" x2="40" y2="150" stroke="#f06b6b" stroke-width="2"/>
+          <text x="40" y="8" text-anchor="middle" fill="#f06b6b" font-size="10">最高價</text>
+          <text x="40" y="38" text-anchor="middle" fill="#f5c842" font-size="10" dy="-2">開盤價</text>
+          <text x="40" y="122" text-anchor="middle" fill="#f5c842" font-size="10" dy="8">收盤價</text>
+          <text x="40" y="158" text-anchor="middle" fill="#f06b6b" font-size="10">最低價</text>
+          <text x="40" y="85" text-anchor="middle" fill="white" font-size="11" font-weight="bold">跌</text>
+        </svg>
+        <div style="font-size:0.8rem;color:#f06b6b">紅K（陰線）= 當天收跌<br>開盤 &gt; 收盤</div>
+      </div>
+      <div style="text-align:center">
+        <svg width="80" height="160" viewBox="0 0 80 160" style="margin:10px">
+          <!-- 綠K（漲） -->
+          <line x1="40" y1="10" x2="40" y2="40" stroke="#2ecc8a" stroke-width="2"/>
+          <rect x="22" y="40" width="36" height="80" fill="#2ecc8a" rx="2"/>
+          <line x1="40" y1="120" x2="40" y2="150" stroke="#2ecc8a" stroke-width="2"/>
+          <text x="40" y="8" text-anchor="middle" fill="#2ecc8a" font-size="10">最高價</text>
+          <text x="40" y="38" text-anchor="middle" fill="#f5c842" font-size="10" dy="-2">收盤價</text>
+          <text x="40" y="122" text-anchor="middle" fill="#f5c842" font-size="10" dy="8">開盤價</text>
+          <text x="40" y="158" text-anchor="middle" fill="#2ecc8a" font-size="10">最低價</text>
+          <text x="40" y="85" text-anchor="middle" fill="white" font-size="11" font-weight="bold">漲</text>
+        </svg>
+        <div style="font-size:0.8rem;color:#2ecc8a">綠K（陽線）= 當天收漲<br>收盤 &gt; 開盤</div>
+      </div>
+      <div style="flex:1;min-width:200px">
+        <div class="hl hl-blue" style="margin:0">
+          <strong>一根K線包含4個訊息：</strong><br>
+          📌 <strong>開盤價</strong>：當天第一筆成交價<br>
+          📌 <strong>收盤價</strong>：當天最後一筆成交價<br>
+          📌 <strong>最高價</strong>：當天最高點（上影線）<br>
+          📌 <strong>最低價</strong>：當天最低點（下影線）<br><br>
+          <strong>台灣</strong>：漲=紅色，跌=綠色<br>
+          <strong>歐美</strong>：漲=綠色，跌=紅色
+        </div>
+      </div>
+    </div>
+    <div class="card-src" style="margin-top:14px">📖 來源：日本蠟燭圖技術（Steve Nison）；台灣股市教材</div>
+  </div>
+
+  <div class="sec-hdr"><h3>📊 常用技術指標</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">〰️</div>
+      <div class="card-title">移動平均線（MA）</div>
+      <div class="card-body">
+        <span class="tag tag-b">MA5</span> 5日平均（短期趨勢）<br>
+        <span class="tag tag-y">MA20</span> 20日平均（月線）<br>
+        <span class="tag tag-g">MA60</span> 60日平均（季線）<br>
+        <span class="tag tag-r">MA240</span> 240日平均（年線）<br><br>
+        <strong>判斷方式：</strong> 股價在MA上方=強勢，下方=弱勢。短線MA穿越長線MA向上=「黃金交叉」（買訊）。
+      </div>
+      <div class="card-src">📖 來源：《股市真規則》（Pat Dorsey 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📊</div>
+      <div class="card-title">成交量（Volume）</div>
+      <div class="card-body">
+        成交量是市場「參與度」的指標。<br><br>
+        <span class="tag tag-g">量增價漲</span> = 強烈買進訊號<br>
+        <span class="tag tag-r">量增價跌</span> = 強烈賣出訊號<br>
+        <span class="tag tag-y">量縮整理</span> = 等待突破<br><br>
+        <strong>原則：</strong> 沒有成交量支撐的漲跌，不可信。
+      </div>
+      <div class="card-src">📖 來源：技術分析基礎理論；《股市真規則》</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">💪</div>
+      <div class="card-title">RSI（相對強弱指標）</div>
+      <div class="card-body">
+        RSI數值介於0～100。<br><br>
+        <span class="tag tag-r">RSI &gt; 70</span> = 超買（可能即將下跌）<br>
+        <span class="tag tag-g">RSI &lt; 30</span> = 超賣（可能即將反彈）<br>
+        <span class="tag tag-y">RSI = 50</span> = 中性<br><br>
+        適合短線交易者判斷進出時機，但不是百分百準確。
+      </div>
+      <div class="card-src">📖 來源：Welles Wilder RSI理論；技術分析標準教材</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">⚡</div>
+      <div class="card-title">MACD（指數平滑移動平均）</div>
+      <div class="card-body">
+        MACD = 快線 - 慢線，反映動能變化。<br><br>
+        <span class="tag tag-g">MACD金叉</span> = 快線上穿慢線，買進訊號<br>
+        <span class="tag tag-r">MACD死叉</span> = 快線下穿慢線，賣出訊號<br><br>
+        比RSI更適合中長期趨勢判斷。
+      </div>
+      <div class="card-src">📖 來源：Gerald Appel MACD理論；技術分析標準教材</div>
+    </div>
+  </div>
+
+  <div class="hl hl-red">
+    <strong>⚠️ 重要警告：</strong> 技術分析是「輔助工具」，不是水晶球。研究顯示，純技術分析無法長期打敗市場。建議新手：先學基本面（公司是否值得投資），再用技術面決定「何時進場」。
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《漫步華爾街》（Malkiel 著）；《投資前最重要的事》</div>
+  </div>
+</div>
+
+<!-- ============ FUNDAMENTAL ============ -->
+<div class="module" id="mod-fundamental">
+  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">🔍 基本面</div>
+  <div class="mod-title">基本面分析入門</div>
+  <div class="mod-desc">基本面分析就是回答一個問題：「這家公司值多少錢？」透過研究財報和商業模式來判斷股票是否值得投資。</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">💰</div>
+      <div class="card-title">本益比（P/E Ratio）</div>
+      <div class="card-body">
+        <div class="formula" style="font-size:0.9rem">P/E = 股價 ÷ 每股盈餘(EPS)</div>
+        P/E = 20 代表你花20元買1元的獲利。<br><br>
+        <span class="tag tag-g">P/E &lt; 15</span> 相對便宜（但要看產業）<br>
+        <span class="tag tag-y">P/E 15-25</span> 合理<br>
+        <span class="tag tag-r">P/E &gt; 40</span> 昂貴，需要高成長支撐<br><br>
+        注意：不同產業P/E差異很大，要與同業比較。
+      </div>
+      <div class="card-src">📖 來源：《智慧型股票投資人》（Graham 著）；《越看越醒腦的財報書》</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🏰</div>
+      <div class="card-title">護城河（Economic Moat）</div>
+      <div class="card-body">
+        巴菲特最看重的概念：公司是否有「護城河」保護它不被競爭對手消滅？<br><br>
+        <span class="tag tag-b">品牌護城河</span> Apple、可口可樂<br>
+        <span class="tag tag-b">成本護城河</span> Costco（規模低成本）<br>
+        <span class="tag tag-b">網絡效應</span> Facebook、Visa（用越多越強）<br>
+        <span class="tag tag-b">轉換成本</span> Adobe（客戶難以更換）
+      </div>
+      <div class="card-src">📖 來源：《尋找投資護城河》（Morningstar 著）；《巴菲特給股東的信》</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📋</div>
+      <div class="card-title">三大財務報表</div>
+      <div class="card-body">
+        <strong>①損益表</strong>：公司賺了多少（收入-成本=利潤）<br>
+        <strong>②資產負債表</strong>：公司擁有什麼、欠多少<br>
+        <strong>③現金流量表</strong>：現金實際怎麼流動（最難造假）<br><br>
+        <span class="tag tag-g">看現金流</span> 比看利潤更真實！公司可以用會計技巧讓利潤好看，但現金流是騙不了的。
+      </div>
+      <div class="card-src">📖 來源：《越看越醒腦的財報書》；《大會計師教你從財報數字看懂經營本質》（劉順仁 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📈</div>
+      <div class="card-title">ROE（股東權益報酬率）</div>
+      <div class="card-body">
+        <div class="formula" style="font-size:0.9rem">ROE = 淨利 ÷ 股東權益 × 100%</div>
+        ROE衡量公司用股東的錢賺錢的效率。<br><br>
+        <span class="tag tag-g">ROE &gt; 15%</span> 優秀<br>
+        <span class="tag tag-y">ROE 10-15%</span> 良好<br>
+        <span class="tag tag-r">ROE &lt; 10%</span> 一般<br><br>
+        巴菲特偏愛長期ROE穩定在15%以上的公司。
+      </div>
+      <div class="card-src">📖 來源：《巴菲特的投資原則》；《21世紀價值投資》</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BLOCKCHAIN ============ -->
+<div class="module" id="mod-blockchain">
+  <div class="mod-badge" style="background:rgba(167,139,250,0.15);color:#a78bfa">🔗 科技革命</div>
+  <div class="mod-title">區塊鏈是什麼？</div>
+  <div class="mod-desc">區塊鏈是比特幣背後的技術，但它的應用遠超過加密貨幣。讓我們從最基礎說起。</div>
+
+  <div class="hl hl-purple">
+    <strong>💡 最簡單的比喻：</strong> 想像一本帳本，記錄所有人的收支。以前，這本帳本由銀行（中央機構）保管，你得信任銀行。區塊鏈的革命性在於：這本帳本同時保存在全世界幾萬台電腦上，每個人都有一份副本。沒有人能偷改，因為改一台電腦沒用，要同時改幾萬台才有效。
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🔒</div>
+      <div class="card-title">去中心化（Decentralization）</div>
+      <div class="card-body">傳統系統依賴中心機構（銀行、政府、平台）。區塊鏈把控制權分散到所有參與者。沒有單一失敗點，沒有「老大」可以任意修改規則。這就是「去中心化」的本質。</div>
+      <div class="card-src">📖 來源：比特幣白皮書（Satoshi Nakamoto, 2008）；區塊鏈技術原理</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">⛓️</div>
+      <div class="card-title">區塊鏈的結構</div>
+      <div class="card-body">每一筆交易被打包成一個「區塊」，每個區塊包含前一個區塊的「指紋（Hash）」，串連成一條鏈。要修改舊記錄，必須重做整條鏈後面所有的計算，計算量龐大到不可能。這是為何區塊鏈記錄幾乎無法篡改。</div>
+      <div class="card-src">📖 來源：比特幣白皮書；《以太坊技術文件》</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📜</div>
+      <div class="card-title">智能合約（Smart Contract）</div>
+      <div class="card-body">以太坊的重大創新：把「合約條件」寫成程式碼部署在區塊鏈上，條件達成自動執行，無需中間人。例如：「如果A轉100 ETH給我，自動把房子產權轉給A」。這讓區塊鏈從「記帳工具」變成「可程式化信任平台」。</div>
+      <div class="card-src">📖 來源：以太坊白皮書（Vitalik Buterin）；DeFi技術原理</div>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h3>⚠️ 風險警告</h3><div class="sec-line"></div></div>
+  <div class="hl hl-red">
+    <strong>🚨 加密貨幣的真實風險：</strong><br>
+    • <strong>極度波動</strong>：比特幣曾在一年內下跌80%，又在下一年漲回來<br>
+    • <strong>詐騙橫行</strong>：「土狗幣」、詐騙項目比比皆是，新手極易受騙<br>
+    • <strong>監管不確定</strong>：各國政府隨時可能加強管制<br>
+    • <strong>技術風險</strong>：私鑰遺失 = 資產永遠消失，沒有「忘記密碼」這個選項<br>
+    <strong>建議：</strong> 新手先把股票投資搞清楚，再考慮用<span style="color:#f5c842">5%以內的資金</span>嘗試加密貨幣。
+  </div>
+</div>
+
+<!-- ============ CRYPTO ============ -->
+<div class="module" id="mod-crypto">
+  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">₿ 加密貨幣</div>
+  <div class="mod-title">加密貨幣入門</div>
+  <div class="mod-desc">比特幣、以太坊、各種山寨幣——到底哪些值得了解？</div>
+
+  <div class="card-grid">
+    <div class="card" style="border-color:rgba(245,200,66,0.3)">
+      <div class="card-ico">₿</div>
+      <div class="card-title">比特幣（Bitcoin / BTC）</div>
+      <div class="card-body">2009年由匿名人士「中本聰」創造。總量上限2100萬枚，無法增發——這讓它有「數位黃金」的稱號。是最被主流接受的加密貨幣，也是最多機構投資人持有的。</div>
+      <div class="card-src">📖 來源：比特幣白皮書（Satoshi Nakamoto, 2008）</div>
+    </div>
+    <div class="card" style="border-color:rgba(167,139,250,0.3)">
+      <div class="card-ico">Ξ</div>
+      <div class="card-title">以太坊（Ethereum / ETH）</div>
+      <div class="card-body">由Vitalik Buterin在2015年創造。不只是「貨幣」，更是一個可以運行智能合約的平台。NFT、DeFi等應用大多在以太坊上運行。有「加密貨幣的作業系統」之稱。</div>
+      <div class="card-src">📖 來源：以太坊白皮書（Vitalik Buterin, 2014）</div>
+    </div>
+    <div class="card" style="border-color:rgba(79,142,247,0.3)">
+      <div class="card-ico">🎭</div>
+      <div class="card-title">NFT（非同質化代幣）</div>
+      <div class="card-body">利用區塊鏈記錄「數位所有權」。你的NFT代表你是某個數位作品的「持有人」。2021年大熱，但大多數NFT現在已接近歸零。NFT本身是技術，應用場景仍在發展中。</div>
+      <div class="card-src">📖 來源：以太坊ERC-721標準；NFT市場數據</div>
+    </div>
+    <div class="card" style="border-color:rgba(46,204,138,0.3)">
+      <div class="card-ico">🏦</div>
+      <div class="card-title">穩定幣（Stablecoins）</div>
+      <div class="card-body">如USDT、USDC，錨定美元（1枚≈1美元）。在加密貨幣市場裡扮演「避風港」的角色——當市場劇烈波動時，換成穩定幣暫時躲避。也常用來跨境轉帳。</div>
+      <div class="card-src">📖 來源：Tether、Circle官方說明</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUS OPEN ============ -->
+<div class="module" id="mod-aus-open">
+  <div class="mod-badge" style="background:rgba(167,139,250,0.15);color:#a78bfa">🦘 澳洲實戰</div>
+  <div class="mod-title">在澳洲如何開戶</div>
+  <div class="mod-desc">你在澳洲打工度假，這裡是專為你設計的開戶完整指南。</div>
+
+  <div class="hl hl-gold">
+    <strong>📋 開戶前必備條件：</strong><br>
+    ✅ 護照（Passport）— 身份驗證<br>
+    ✅ TFN（Tax File Number）— 澳洲稅號，免費向ATO申請，是在澳洲任何金融帳戶的必備條件<br>
+    ✅ 澳洲銀行帳戶（CBA、ANZ、NAB等）— 用來入金<br>
+    ✅ 澳洲地址 — 帳單地址<br>
+    ✅ 手機號碼（澳洲號）— 接收驗證碼
+  </div>
+
+  <div class="sec-hdr"><h3>📱 澳洲主流券商比較</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <table class="tbl">
+      <tr><th>券商</th><th>特點</th><th>手續費</th><th>市場</th><th>新手推薦度</th></tr>
+      <tr><td><strong>Stake</strong></td><td>介面友善，美股為主</td><td>美股$0（基本）澳股$3</td><td>美股+澳股</td><td><span class="tag tag-g">⭐⭐⭐⭐⭐</span></td></tr>
+      <tr><td><strong>Superhero</strong></td><td>澳洲本地，低費</td><td>澳股$2/美股$2 USD</td><td>澳股+美股+ETF</td><td><span class="tag tag-g">⭐⭐⭐⭐⭐</span></td></tr>
+      <tr><td><strong>CommSec</strong></td><td>最老牌，CBA旗下</td><td>澳股$9.95起</td><td>澳股為主</td><td><span class="tag tag-b">⭐⭐⭐</span></td></tr>
+      <tr><td><strong>Moomoo</strong></td><td>分析工具豐富</td><td>澳股$0起（新戶優惠）</td><td>澳股+美股+港股</td><td><span class="tag tag-b">⭐⭐⭐⭐</span></td></tr>
+      <tr><td><strong>eToro</strong></td><td>社群投資，可跟單</td><td>美股$0（差價費用）</td><td>股票+加密</td><td><span class="tag tag-y">⭐⭐⭐</span></td></tr>
+    </table>
+    <div class="card-src">📖 來源：各券商官方網站；Canstar澳洲金融評比；2024-2025年數據（費用以官網最新公告為準）</div>
+  </div>
+
+  <div class="hl hl-blue">
+    <strong>💡 謙謙的建議路線：</strong><br>
+    🥇 <strong>第一選擇：Stake 或 Superhero</strong>——介面簡單、費用低、適合新手<br>
+    建議：先在Stake開戶買美國ETF（如VTI/VOO），這樣你接觸到全球最大市場的分散投資。每月固定投入一筆小金額練習。
+  </div>
+
+  <div class="sec-hdr"><h3>📝 開戶步驟（以Stake為例）</h3><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">申請TFN（稅號）</div><div class="step-desc">前往澳洲稅務局官網（ato.gov.au）線上申請TFN，約需1-28天。這個號碼一輩子有效，非常重要，好好保存。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">下載Stake App並註冊</div><div class="step-desc">Google Play或App Store下載，用Email註冊帳號。輸入個人資料：姓名、地址、出生日期。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">身份驗證（KYC）</div><div class="step-desc">上傳護照照片，拍一張自拍（比對用）。通常數小時內完成審核。</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">連結銀行帳戶並入金</div><div class="step-desc">輸入澳洲銀行帳戶資訊（BSB + Account Number），做銀行轉帳。小額入金測試（如$50 AUD）。</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">搜尋並買入第一支ETF</div><div class="step-desc">搜尋「VTI」或「VOO」（美股）或「VAS」（澳股ETF），輸入金額，確認買入。恭喜，你是投資人了！</div></div></div>
+  </div>
+</div>
+
+<!-- ============ AUS TAX ============ -->
+<div class="module" id="mod-aus-tax">
+  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">🧾 稅務</div>
+  <div class="mod-title">澳洲稅務須知</div>
+  <div class="mod-desc">在澳洲投資一定要了解基本稅務。這裡提供教育性資訊，具體情況請諮詢稅務顧問。</div>
+
+  <div class="hl hl-red">
+    <strong>⚠️ 免責聲明：</strong> 以下為一般性教育資訊，稅法每年可能變動。你的實際稅務情況可能因簽證類型、居住時間等因素而不同。建議諮詢澳洲專業稅務顧問（Tax Agent）。
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">📊</div>
+      <div class="card-title">資本利得稅（CGT）</div>
+      <div class="card-body">
+        賣出股票若有獲利，需繳資本利得稅（視為收入計算）。<br><br>
+        <span class="tag tag-g">持有超過12個月</span>：享有50% CGT折扣（例：獲利$1000，只有$500計入應稅收入）<br>
+        <span class="tag tag-r">持有不足12個月</span>：全額獲利計入收入
+      </div>
+      <div class="card-src">📖 來源：澳洲ATO官網（ato.gov.au）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">💸</div>
+      <div class="card-title">股息稅務</div>
+      <div class="card-body">
+        收到股息（Dividend）需申報為收入。澳洲有「稅額抵免（Franking Credits）」制度——澳洲公司已繳的公司稅可以抵你的個人所得稅，避免雙重課稅。購買澳洲ETF（如VAS）比美國ETF可享有更多Franking Credits。
+      </div>
+      <div class="card-src">📖 來源：ATO官網；Moneysmart.gov.au</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🛂</div>
+      <div class="card-title">打工度假簽注意事項</div>
+      <div class="card-body">
+        Working Holiday Visa（417/462）持有人的稅率可能不同於澳洲居民。過去WHV holder被課較高稅率，相關法規有所調整。建議：開始投資前，先查詢ATO網站上針對Working Holiday Maker的最新稅率指引。
+      </div>
+      <div class="card-src">📖 來源：ATO Working Holiday Maker 稅務說明</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📅</div>
+      <div class="card-title">報稅時間</div>
+      <div class="card-body">
+        澳洲財政年度：7月1日至次年6月30日<br>
+        報稅截止：10月31日（自行報稅）<br>
+        可以使用myTax（ATO線上系統）或委託Tax Agent申報。所有收入（含股息、資本利得）都需要在年度報稅中申報。
+      </div>
+      <div class="card-src">📖 來源：ATO官網；ATO myTax說明</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FIRST STEP ============ -->
+<div class="module" id="mod-first-step">
+  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">🚀 行動計劃</div>
+  <div class="mod-title">第一步行動計劃</div>
+  <div class="mod-desc">知識不行動等於零。這裡是一個具體的30天行動計劃，專為在澳洲打工度假的你設計。</div>
+
+  <div class="hl hl-gold">
+    <strong>💰 謙謙的起點建議：</strong><br>
+    第一次投資不需要很多錢。重要的是開始、體驗、學習。建議每月撥出薪水的<strong>20%</strong>來投資，如果生活費較緊張，從<strong>10%</strong>開始也可以。
+  </div>
+
+  <div class="sec-hdr"><h3>📅 30天行動計劃</h3><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">第1-7天：建立財務基礎</div><div class="step-desc">📌 申請TFN（若還沒有）<br>📌 計算每月固定支出和可投資金額<br>📌 設立緊急備用金目標（3個月生活費存在銀行）<br>📌 讀完本課程的「財富底層邏輯」部分</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">第8-14天：開設投資帳戶</div><div class="step-desc">📌 下載Stake或Superhero App<br>📌 完成身份驗證<br>📌 連結銀行帳戶<br>📌 入金$100-200 AUD（小額測試）<br>📌 讀完「ETF入門」和「澳洲開戶」章節</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">第15-21天：第一筆投資</div><div class="step-desc">📌 買入第一支ETF（建議：VTI / VOO / VAS）<br>📌 觀察股價每天的波動，但不要恐慌<br>📌 學習看K線圖（用本課程「看懂K線圖」章節）<br>📌 設定Google Finance追蹤你的持股</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">第22-30天：建立習慣</div><div class="step-desc">📌 設定「自動定期投資」提醒（每月領薪日固定投入）<br>📌 開始閱讀一本財經書（推薦先讀《致富心態》）<br>📌 記錄你的投資日誌：為什麼買？預期什麼？<br>📌 在下方AI小助手提問你的疑惑</div></div></div>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>🎯 重要提醒：</strong> 定期定額（DCA）是新手最好的策略。不要試圖「等到跌了再買」，因為沒有人能準確預測市場。每個月固定買入，不管市場漲跌，長期下來成本會自動被平均。
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《持續買進》（Nick Maggiulli 著）；《約翰柏格投資常識》（Bogle 著）</div>
+  </div>
+</div>
+
+<!-- ============ STRATEGY ============ -->
+<div class="module" id="mod-strategy">
+  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">🎯 策略</div>
+  <div class="mod-title">長期投資策略</div>
+  <div class="mod-desc">投資策略千百種，但對大多數人而言，越簡單越好。</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🗓️</div>
+      <div class="card-title">定期定額（DCA）策略</div>
+      <div class="card-body">每個月固定投入相同金額，不管市場漲跌。市場跌時，你買到更多份額；市場漲時，你的資產增值。長期下來，成本被自動平均，減少「買在高點」的風險。研究顯示，對大多數人來說，DCA的績效遠超過嘗試擇時進場。</div>
+      <div class="card-src">📖 來源：《持續買進》（Nick Maggiulli 著）；《長期買進》</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🔄</div>
+      <div class="card-title">買入並持有（Buy & Hold）</div>
+      <div class="card-body">巴菲特名言：「最好的持股時間是永遠。」頻繁交易產生手續費、稅務成本，且幾乎沒有人能持續准確判斷買賣時機。研究顯示，「在市場裡的時間」遠比「選對進場時機」更重要。</div>
+      <div class="card-src">📖 來源：《巴菲特給股東的信》；《致富心態》（Housel 著）</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌏</div>
+      <div class="card-title">全球分散投資</div>
+      <div class="card-body">不要把所有雞蛋放在一個籃子。分散在不同國家、不同產業、不同資產類別。例：50% 美國股市 + 30% 全球股市 + 10% 澳洲股市 + 10% 債券。VT一支ETF就能做到全球分散。</div>
+      <div class="card-src">📖 來源：《投資金律》（Bernstein 著）；《智慧型資產配置》</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ALLOCATION ============ -->
+<div class="module" id="mod-allocation">
+  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">🥧 配置</div>
+  <div class="mod-title">資產配置入門</div>
+  <div class="mod-desc">「不要把所有雞蛋放在一個籃子裡」——這就是資產配置的核心。</div>
+
+  <div class="card-full">
+    <div class="sec-hdr"><h3>📊 依年齡的資產配置參考</h3><div class="sec-line"></div></div>
+    <table class="tbl">
+      <tr><th>年齡段</th><th>股票</th><th>債券</th><th>現金/其他</th><th>說明</th></tr>
+      <tr><td>20-30歲</td><td><span class="tag tag-g">80-100%</span></td><td>0-15%</td><td>0-5%</td><td>時間長，可承受高風險，重心在成長</td></tr>
+      <tr><td>30-40歲</td><td><span class="tag tag-b">70-80%</span></td><td>15-25%</td><td>5%</td><td>開始加入少量防禦性資產</td></tr>
+      <tr><td>40-50歲</td><td><span class="tag tag-y">60-70%</span></td><td>25-35%</td><td>5%</td><td>逐步降低風險</td></tr>
+      <tr><td>50-60歲</td><td><span class="tag tag-y">50-60%</span></td><td>35-45%</td><td>5-10%</td><td>保護已有財富</td></tr>
+      <tr><td>60歲以上</td><td><span class="tag tag-r">30-50%</span></td><td>40-60%</td><td>10%</td><td>以收入穩定和資本保全為主</td></tr>
+    </table>
+    <div class="card-src">📖 來源：《投資金律》（William Bernstein 著）；《智慧型資產配置》；《耶魯操盤手》（David Swensen 著）</div>
+  </div>
+
+  <div class="hl hl-blue">
+    <strong>💡 你的年齡建議（20幾歲）：</strong> 你現在年輕，最大的資產是時間。可以承受較高風險（80-100%股票）。建議先以ETF為主，建立基礎部位後，再考慮加入其他資產類別。
+  </div>
+</div>
+
+<!-- ============ BOOKS ============ -->
+<div class="module" id="mod-books">
+  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">📚 書單</div>
+  <div class="mod-title">書單精華摘要</div>
+  <div class="mod-desc">以下是你提到的書單中，最值得優先閱讀的書籍及其核心概念。</div>
+
+  <div class="sec-hdr"><h3>🥇 新手必讀（第一批）</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card"><div class="card-ico">🐶</div><div class="card-title">小狗錢錢</div><div class="card-body">主角是一隻會說話的狗，教12歲女孩財務知識。核心：設立願望清單、每月儲蓄、讓錢為你工作（金鵝概念）。讀完時間：2小時。</div><div class="card-src">作者：博多·舍費爾（Bodo Schäfer）| 難度：⭐</div></div>
+    <div class="card"><div class="card-ico">👨‍👦</div><div class="card-title">富爸爸，窮爸爸</div><div class="card-body">改變數百萬人財務觀念的書。核心：資產vs負債、財商比學歷重要、讓資產產生被動收入。讀完時間：5小時。</div><div class="card-src">作者：Robert T. Kiyosaki | 難度：⭐⭐</div></div>
+    <div class="card"><div class="card-ico">🧠</div><div class="card-title">致富心態</div><div class="card-body">沒有公式，只有故事。解釋為什麼投資中的「行為」比「智識」更重要。最接地氣的理財書之一。讀完時間：5小時。</div><div class="card-src">作者：Morgan Housel | 難度：⭐⭐</div></div>
+  </div>
+
+  <div class="sec-hdr"><h3>📈 投資進階（第二批）</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card"><div class="card-ico">🚶</div><div class="card-title">漫步華爾街</div><div class="card-body">用學術研究說明市場難以預測，支持指數投資。每隔幾年更新一次，是最有公信力的投資入門書。讀完時間：8小時。</div><div class="card-src">作者：Burton G. Malkiel | 難度：⭐⭐⭐</div></div>
+    <div class="card"><div class="card-ico">💵</div><div class="card-title">持續買進</div><div class="card-body">用大量數據分析，證明定期買進比擇時更有效。也涵蓋儲蓄、職業發展對財富的影響。讀完時間：6小時。</div><div class="card-src">作者：Nick Maggiulli | 難度：⭐⭐⭐</div></div>
+    <div class="card"><div class="card-ico">📊</div><div class="card-title">智慧型股票投資人</div><div class="card-body">價值投資的聖經。「安全邊際」和「Mr. Market」兩個概念影響深遠。較硬，但值得啃。讀完時間：15小時。</div><div class="card-src">作者：Benjamin Graham | 難度：⭐⭐⭐⭐</div></div>
+  </div>
+
+  <div class="sec-hdr"><h3>🧘 心理與哲學（第三批）</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card"><div class="card-ico">🦢</div><div class="card-title">黑天鵝效應</div><div class="card-body">極端且難以預測的事件（黑天鵝）對世界的影響遠超過正常事件。投資者必須為「不可能的事」做準備。讀完時間：10小時。</div><div class="card-src">作者：Nassim Nicholas Taleb | 難度：⭐⭐⭐⭐</div></div>
+    <div class="card"><div class="card-ico">💀</div><div class="card-title">別把你的錢留到死</div><div class="card-body">反對過度省錢。人生要在對的時間花對的錢，經驗的價值隨年齡遞減。提醒投資不是全部，生活平衡同樣重要。讀完時間：5小時。</div><div class="card-src">作者：Bill Perkins | 難度：⭐⭐</div></div>
+    <div class="card"><div class="card-ico">⚓</div><div class="card-title">納瓦爾寶典</div><div class="card-body">矽谷投資人Naval的人生哲學。核心：用知識賺錢（特定知識）、槓桿的重要性、如何思考財富和幸福。讀完時間：4小時。</div><div class="card-src">作者：Eric Jorgenson（整理Naval觀點）| 難度：⭐⭐⭐</div></div>
+  </div>
+</div>
+
+</div><!-- end main -->
+</div><!-- end layout -->
+
+<!-- AI CHAT BUTTON -->
+<div class="ai-btn" onclick="toggleAI()" title="開啟AI小助手">🤖</div>
+
+<!-- AI PANEL -->
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-hdr">
+    <div class="ai-ava">🤖</div>
+    <div>
+      <div class="ai-name">投資小白AI助手</div>
+      <div class="ai-status">● 線上</div>
+    </div>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="ai-msg ai-bot">嗨謙謙！我是你的理財小老師 🎓 有任何投資、股票、區塊鏈相關問題都可以問我！點下方快速問題或直接輸入。</div>
+  </div>
+  <div class="ai-quick">
+    <button class="ai-qbtn" onclick="askQ('什麼是ETF？適合我嗎？')">ETF是什麼？</button>
+    <button class="ai-qbtn" onclick="askQ('我在澳洲打工度假，每月存3000澳幣，該如何開始投資？')">每月存3000AUD怎投資？</button>
+    <button class="ai-qbtn" onclick="askQ('比特幣和以太幣哪個更值得投資？有什麼風險？')">比特幣vs以太坊？</button>
+    <button class="ai-qbtn" onclick="askQ('定期定額投資和一次性投入，哪個更好？有數據支持嗎？')">DCA還是一次投入？</button>
+    <button class="ai-qbtn" onclick="askQ('Stake和Superhero哪個更適合在澳洲打工的台灣人？')">Stake vs Superhero？</button>
+    <button class="ai-qbtn" onclick="askQ('股票市場下跌30%，我應該賣掉還是繼續持有？')">市場下跌怎麼辦？</button>
+  </div>
+  <div class="ai-inp-row">
+    <input class="ai-inp" id="aiInput" placeholder="問任何投資問題…" onkeydown="if(event.key==='Enter')sendAI()">
+    <button class="ai-send" onclick="sendAI()">➤</button>
+  </div>
+</div>
+
+<script>
+// Navigation
+function nav(id) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  const mod = document.getElementById('mod-'+id);
+  if(mod) mod.classList.add('active');
+  event.currentTarget.classList.add('active');
+  document.querySelector('.main').scrollTop = 0;
+}
+
+// AI Panel
+function toggleAI() {
+  const p = document.getElementById('aiPanel');
+  p.classList.toggle('open');
+}
+
+function askQ(q) {
+  addMsg(q, 'user');
+  document.getElementById('aiPanel').classList.add('open');
+  const fullQ = `（投資小白課程AI助手）謙謙問：${q}
+
+請用繁體中文、簡單直白的方式回答，適合投資完全新手。必要時引用相關財經書籍。`;
+  if(typeof sendPrompt === 'function') {
+    sendPrompt(fullQ);
+    addMsg('正在思考中… 請看上方聊天視窗的回覆 💬', 'bot');
+  } else {
+    addMsg('請在上方聊天框直接輸入問題！這裡的快速問題按鈕會把問題帶到主聊天視窗。', 'bot');
+  }
+}
+
+function sendAI() {
+  const inp = document.getElementById('aiInput');
+  const q = inp.value.trim();
+  if(!q) return;
+  inp.value = '';
+  askQ(q);
+}
+
+function addMsg(text, who) {
+  const msgs = document.getElementById('aiMsgs');
+  const div = document.createElement('div');
+  div.className = 'ai-msg ai-' + (who === 'user' ? 'user' : 'bot');
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+</script>
+</body>
+</html>
