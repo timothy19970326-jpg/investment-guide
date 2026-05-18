@@ -1093,6 +1093,9 @@ function nav(id) {
 }
 
 // AI Panel
+const GROQ_API_KEY = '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';
+const GROQ_MODEL = 'llama-3.3-70b-versatile';
+
 function toggleAI() {
   const p = document.getElementById('aiPanel');
   p.classList.toggle('open');
@@ -1101,14 +1104,42 @@ function toggleAI() {
 function askQ(q) {
   addMsg(q, 'user');
   document.getElementById('aiPanel').classList.add('open');
-  const fullQ = `（投資小白課程AI助手）你問：${q}
+  callGroq(q);
+}
 
-請用繁體中文、簡單直白的方式回答，適合投資完全新手。必要時引用相關財經書籍。`;
-  if(typeof sendPrompt === 'function') {
-    sendPrompt(fullQ);
-    addMsg('正在思考中… 請看上方聊天視窗的回覆 💬', 'bot');
-  } else {
-    addMsg('請在上方聊天框直接輸入問題！這裡的快速問題按鈕會把問題帶到主聊天視窗。', 'bot');
+async function callGroq(q) {
+  const loadingDiv = addMsg('正在思考中… ⏳', 'bot');
+  const sendBtn = document.querySelector('.ai-send');
+  const inp = document.getElementById('aiInput');
+  sendBtn.disabled = true;
+  inp.disabled = true;
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + GROQ_API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        messages: [
+          { role: 'system', content: '你是投資小白AI助手，專門幫助台灣投資新手學習理財知識。請用繁體中文、簡單直白的方式回答，回答控制在200字以內，適合完全沒有投資經驗的新手。必要時引用財經書籍概念，並特別關注在澳洲打工度假的台灣人的投資需求。' },
+          { role: 'user', content: q }
+        ],
+        max_tokens: 600,
+        temperature: 0.7
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    loadingDiv.textContent = data.choices[0].message.content;
+  } catch(e) {
+    loadingDiv.textContent = '⚠️ 發生錯誤，請稍後再試：' + e.message;
+  } finally {
+    sendBtn.disabled = false;
+    inp.disabled = false;
+    inp.focus();
   }
 }
 
@@ -1127,6 +1158,7 @@ function addMsg(text, who) {
   div.textContent = text;
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
+  return div;
 }
 </script>
 </body>
