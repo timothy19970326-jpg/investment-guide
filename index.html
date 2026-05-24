@@ -6,149 +6,149 @@
 <title>💰 投資小白完全指南</title>
 <style>
 :root {
-  --bg: #0f1117; --bg2: #161b27; --bg3: #1e2538;
-  --border: #2a3450; --text: #e8edf5; --muted: #8896b3;
-  --blue: #4f8ef7; --green: #2ecc8a; --gold: #f5c842;
-  --red: #f06b6b; --purple: #a78bfa; --orange: #fb923c;
+  --bg: #fdf6ed; --bg2: #fff8ee; --bg3: #ffffff;
+  --border: #e8d5bd; --text: #2c1a0e; --muted: #8c6a48;
+  --blue: #c06018; --green: #2a7050; --gold: #9a560e;
+  --red: #c03030; --purple: #7040a0; --orange: #e07830;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
 
 /* HEADER */
-.hdr { display:flex; align-items:center; gap:14px; padding:16px 28px; background:var(--bg2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:200; }
+.hdr { display:flex; align-items:center; gap:14px; padding:16px 28px; background:var(--bg2); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:200; box-shadow:0 2px 10px rgba(150,80,20,0.08); }
 .hdr-logo { font-size:1.8rem; }
-.hdr-title { font-size:1.3rem; font-weight:700; background:linear-gradient(90deg,#f5c842,#fb923c,#f06b6b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hdr-title { font-size:1.3rem; font-weight:700; background:linear-gradient(90deg,#c06018,#e07830,#9a560e); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
 .hdr-sub { font-size:0.75rem; color:var(--muted); margin-top:2px; }
-.hdr-disclaimer { margin-left:auto; font-size:0.72rem; color:var(--gold); background:rgba(245,200,66,0.08); border:1px solid rgba(245,200,66,0.2); padding:5px 10px; border-radius:6px; max-width:240px; line-height:1.4; }
+.hdr-disclaimer { margin-left:auto; font-size:0.72rem; color:var(--gold); background:rgba(154,86,14,0.08); border:1px solid rgba(154,86,14,0.22); padding:5px 10px; border-radius:6px; max-width:240px; line-height:1.4; }
 
 /* LAYOUT */
 .layout { display:flex; height:calc(100vh - 62px); }
 
 /* SIDEBAR */
 .sidebar { width:230px; background:var(--bg2); border-right:1px solid var(--border); overflow-y:auto; padding:12px 0; flex-shrink:0; }
-.sb-label { font-size:0.65rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); padding:10px 18px 4px; }
+.sb-label { font-size:0.65rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); padding:10px 18px 4px; opacity:0.7; }
 .sb-item { display:flex; align-items:center; gap:9px; padding:9px 18px; cursor:pointer; font-size:0.88rem; color:var(--muted); border-left:3px solid transparent; transition:all .15s; }
-.sb-item:hover { background:rgba(255,255,255,0.04); color:var(--text); }
-.sb-item.active { background:rgba(79,142,247,0.1); border-left-color:var(--blue); color:#93c5fd; }
+.sb-item:hover { background:rgba(192,96,24,0.06); color:var(--text); }
+.sb-item.active { background:rgba(192,96,24,0.1); border-left-color:var(--blue); color:var(--blue); font-weight:600; }
 .sb-item .ico { width:20px; text-align:center; font-size:1rem; }
 
 /* MAIN */
-.main { flex:1; overflow-y:auto; padding:28px 32px 60px; }
+.main { flex:1; overflow-y:auto; padding:28px 32px 60px; background:var(--bg); }
 .module { display:none; }
 .module.active { display:block; }
 
 /* MODULE HEADER */
 .mod-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700; margin-bottom:10px; }
-.mod-title { font-size:1.75rem; font-weight:800; margin-bottom:8px; }
+.mod-title { font-size:1.75rem; font-weight:800; margin-bottom:8px; color:var(--text); }
 .mod-desc { color:var(--muted); font-size:0.93rem; line-height:1.65; max-width:620px; margin-bottom:24px; }
 
 /* CARDS */
 .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin-bottom:24px; }
 .card { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:20px; transition:transform .2s,box-shadow .2s; }
-.card:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,0,0,.35); }
+.card:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(150,80,20,0.12); }
 .card-ico { font-size:1.8rem; margin-bottom:10px; }
-.card-title { font-size:1rem; font-weight:700; margin-bottom:7px; }
-.card-body { font-size:0.87rem; color:#b0bdcf; line-height:1.65; }
-.card-src { margin-top:11px; padding:5px 9px; background:rgba(79,142,247,0.08); border-left:2px solid var(--blue); border-radius:0 5px 5px 0; font-size:0.72rem; color:var(--muted); }
+.card-title { font-size:1rem; font-weight:700; margin-bottom:7px; color:var(--text); }
+.card-body { font-size:0.87rem; color:var(--muted); line-height:1.65; }
+.card-src { margin-top:11px; padding:5px 9px; background:rgba(192,96,24,0.07); border-left:2px solid var(--blue); border-radius:0 5px 5px 0; font-size:0.72rem; color:var(--muted); }
 
 .card-full { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
 
 /* HIGHLIGHTS */
-.hl { border-radius:9px; padding:14px 18px; margin:13px 0; font-size:0.9rem; line-height:1.65; }
-.hl-green { background:rgba(46,204,138,0.08); border:1px solid rgba(46,204,138,0.25); }
-.hl-blue  { background:rgba(79,142,247,0.08);  border:1px solid rgba(79,142,247,0.25); }
-.hl-gold  { background:rgba(245,200,66,0.08);  border:1px solid rgba(245,200,66,0.25); }
-.hl-red   { background:rgba(240,107,107,0.08); border:1px solid rgba(240,107,107,0.25); }
-.hl-purple{ background:rgba(167,139,250,0.08); border:1px solid rgba(167,139,250,0.25); }
+.hl { border-radius:9px; padding:14px 18px; margin:13px 0; font-size:0.9rem; line-height:1.65; color:var(--text); }
+.hl-green { background:rgba(42,112,80,0.07); border:1px solid rgba(42,112,80,0.25); }
+.hl-blue  { background:rgba(192,96,24,0.07); border:1px solid rgba(192,96,24,0.25); }
+.hl-gold  { background:rgba(154,86,14,0.08); border:1px solid rgba(154,86,14,0.25); }
+.hl-red   { background:rgba(192,48,48,0.07); border:1px solid rgba(192,48,48,0.25); }
+.hl-purple{ background:rgba(112,64,160,0.07); border:1px solid rgba(112,64,160,0.25); }
 
 /* SECTION DIVIDER */
 .sec-hdr { display:flex; align-items:center; gap:10px; margin:26px 0 14px; }
-.sec-hdr h3 { font-size:1.05rem; font-weight:700; white-space:nowrap; }
+.sec-hdr h3 { font-size:1.05rem; font-weight:700; white-space:nowrap; color:var(--text); }
 .sec-line { flex:1; height:1px; background:var(--border); }
 
 /* TABLE */
 .tbl { width:100%; border-collapse:collapse; font-size:0.87rem; }
-.tbl th { background:rgba(255,255,255,0.06); padding:9px 13px; text-align:left; font-weight:600; border-bottom:1px solid var(--border); }
-.tbl td { padding:9px 13px; border-bottom:1px solid rgba(255,255,255,0.04); color:#b0bdcf; }
-.tbl tr:hover td { background:rgba(255,255,255,0.025); }
+.tbl th { background:rgba(192,96,24,0.07); padding:9px 13px; text-align:left; font-weight:600; border-bottom:1px solid var(--border); color:var(--text); }
+.tbl td { padding:9px 13px; border-bottom:1px solid rgba(0,0,0,0.05); color:var(--muted); }
+.tbl tr:hover td { background:rgba(192,96,24,0.04); }
 
 /* STEPS */
 .steps { display:flex; flex-direction:column; gap:0; }
 .step { display:flex; gap:16px; padding-bottom:22px; position:relative; }
 .step::before { content:""; position:absolute; left:19px; top:42px; bottom:0; width:2px; background:var(--border); }
 .step:last-child::before { display:none; }
-.step-num { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#4f8ef7,#a78bfa); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.95rem; flex-shrink:0; }
+.step-num { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,#c06018,#e07830); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.95rem; flex-shrink:0; color:#fff; }
 .step-body { flex:1; padding-top:6px; }
-.step-title { font-weight:700; margin-bottom:5px; font-size:0.97rem; }
-.step-desc { font-size:0.87rem; color:#b0bdcf; line-height:1.6; }
+.step-title { font-weight:700; margin-bottom:5px; font-size:0.97rem; color:var(--text); }
+.step-desc { font-size:0.87rem; color:var(--muted); line-height:1.6; }
 
 /* FORMULA */
-.formula { background:rgba(0,0,0,0.3); border-radius:8px; padding:14px 18px; text-align:center; font-size:1.05rem; border-left:3px solid var(--blue); margin:12px 0; letter-spacing:.5px; }
+.formula { background:rgba(192,96,24,0.05); border-radius:8px; padding:14px 18px; text-align:center; font-size:1.05rem; border-left:3px solid var(--blue); margin:12px 0; letter-spacing:.5px; color:var(--text); }
 
 /* TAGS */
 .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.72rem; font-weight:700; margin:2px; }
-.tag-g { background:rgba(46,204,138,0.15); color:#2ecc8a; }
-.tag-b { background:rgba(79,142,247,0.15); color:#93c5fd; }
-.tag-y { background:rgba(245,200,66,0.15); color:#f5c842; }
-.tag-r { background:rgba(240,107,107,0.15); color:#f06b6b; }
-.tag-p { background:rgba(167,139,250,0.15); color:#a78bfa; }
+.tag-g { background:rgba(42,112,80,0.12); color:#1e6040; }
+.tag-b { background:rgba(192,96,24,0.12); color:#904010; }
+.tag-y { background:rgba(154,86,14,0.12); color:#804008; }
+.tag-r { background:rgba(192,48,48,0.12); color:#902828; }
+.tag-p { background:rgba(112,64,160,0.12); color:#602890; }
 
 /* COMPARISON GRID */
 .cmp-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
 .cmp-box { padding:16px; border-radius:10px; font-size:0.87rem; }
-.cmp-box h4 { font-size:1rem; margin-bottom:10px; }
-.cmp-box li { list-style:none; padding:3px 0; color:#b0bdcf; }
+.cmp-box h4 { font-size:1rem; margin-bottom:10px; color:var(--text); }
+.cmp-box li { list-style:none; padding:3px 0; color:var(--muted); }
 .cmp-box li::before { margin-right:6px; }
 
 /* CANDLESTICK DEMO */
-.chart-demo { background:rgba(0,0,0,0.3); border-radius:10px; padding:16px 20px; margin:14px 0; }
+.chart-demo { background:rgba(0,0,0,0.03); border-radius:10px; padding:16px 20px; margin:14px 0; }
 .candles { display:flex; align-items:flex-end; gap:6px; height:100px; margin-bottom:8px; }
 .c { display:flex; flex-direction:column; align-items:center; }
-.c-wick { width:2px; background:#6b7a99; }
+.c-wick { width:2px; background:#c8a888; }
 .c-body { width:16px; border-radius:2px; }
-.c-green .c-body { background:#2ecc8a; }
-.c-red .c-body { background:#f06b6b; }
+.c-green .c-body { background:#2a7050; }
+.c-red .c-body { background:#c03030; }
 .chart-legend { display:flex; gap:20px; font-size:0.75rem; color:var(--muted); }
 .chart-legend span { display:flex; align-items:center; gap:5px; }
 .dot { width:10px; height:10px; border-radius:2px; }
 
 /* COMPOUND VIZ */
-.compound-bars { display:flex; align-items:flex-end; gap:8px; height:120px; background:rgba(0,0,0,0.25); border-radius:8px; padding:10px 12px 0; }
+.compound-bars { display:flex; align-items:flex-end; gap:8px; height:120px; background:rgba(0,0,0,0.04); border-radius:8px; padding:10px 12px 0; }
 .c-bar { flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; }
-.c-fill { width:100%; border-radius:3px 3px 0 0; background:linear-gradient(180deg,#93c5fd,#4f8ef7); min-height:6px; }
+.c-fill { width:100%; border-radius:3px 3px 0 0; background:linear-gradient(180deg,#e07830,#c06018); min-height:6px; }
 .c-lbl { font-size:0.62rem; color:var(--muted); }
-.c-val { font-size:0.65rem; color:#93c5fd; font-weight:700; }
+.c-val { font-size:0.65rem; color:#c06018; font-weight:700; }
 
 /* FLOW DIAGRAM */
 .flow { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; padding:14px; }
 .flow-box { padding:12px 18px; border-radius:9px; text-align:center; font-weight:700; font-size:0.87rem; }
-.fb-g { background:rgba(46,204,138,0.15); border:2px solid #2ecc8a; color:#2ecc8a; }
-.fb-r { background:rgba(240,107,107,0.15); border:2px solid #f06b6b; color:#f06b6b; }
-.fb-b { background:rgba(79,142,247,0.15); border:2px solid #4f8ef7; color:#93c5fd; }
+.fb-g { background:rgba(42,112,80,0.1); border:2px solid #2a7050; color:#2a7050; }
+.fb-r { background:rgba(192,48,48,0.1); border:2px solid #c03030; color:#c03030; }
+.fb-b { background:rgba(192,96,24,0.1); border:2px solid #c06018; color:#904010; }
 .flow-arr { font-size:1.3rem; color:var(--muted); }
 
 /* AI CHAT */
-.ai-btn { position:fixed; bottom:28px; right:28px; width:56px; height:56px; background:linear-gradient(135deg,#4f8ef7,#a78bfa); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 20px rgba(79,142,247,0.45); font-size:1.4rem; z-index:500; transition:transform .2s; user-select:none; }
+.ai-btn { position:fixed; bottom:28px; right:28px; width:56px; height:56px; background:linear-gradient(135deg,#c06018,#e07830); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 4px 20px rgba(192,96,24,0.42); font-size:1.4rem; z-index:500; transition:transform .2s; user-select:none; }
 .ai-btn:hover { transform:scale(1.1); }
-.ai-panel { position:fixed; bottom:95px; right:28px; width:340px; background:var(--bg3); border:1px solid var(--border); border-radius:14px; overflow:hidden; z-index:499; box-shadow:0 16px 50px rgba(0,0,0,.5); display:none; flex-direction:column; }
+.ai-panel { position:fixed; bottom:95px; right:28px; width:340px; background:var(--bg3); border:1px solid var(--border); border-radius:14px; overflow:hidden; z-index:499; box-shadow:0 16px 50px rgba(150,80,20,0.16); display:none; flex-direction:column; }
 .ai-panel.open { display:flex; animation:fadeUp .25s ease; }
 @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
-.ai-hdr { padding:13px 16px; background:linear-gradient(135deg,rgba(79,142,247,0.15),rgba(167,139,250,0.15)); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
-.ai-ava { width:32px; height:32px; background:linear-gradient(135deg,#4f8ef7,#a78bfa); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; }
-.ai-name { font-weight:700; font-size:0.9rem; }
-.ai-status { font-size:0.72rem; color:#2ecc8a; }
-.ai-msgs { height:260px; overflow-y:auto; padding:13px; display:flex; flex-direction:column; gap:10px; }
-.ai-msg { font-size:0.83rem; line-height:1.5; padding:9px 12px; border-radius:10px; max-width:88%; }
-.ai-bot { background:rgba(255,255,255,0.06); align-self:flex-start; border-bottom-left-radius:3px; }
-.ai-user { background:rgba(79,142,247,0.2); align-self:flex-end; border-bottom-right-radius:3px; color:#c7deff; }
+.ai-hdr { padding:13px 16px; background:linear-gradient(135deg,rgba(192,96,24,0.1),rgba(224,120,48,0.07)); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+.ai-ava { width:32px; height:32px; background:linear-gradient(135deg,#c06018,#e07830); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1rem; }
+.ai-name { font-weight:700; font-size:0.9rem; color:var(--text); }
+.ai-status { font-size:0.72rem; color:#2a7050; }
+.ai-msgs { height:320px; overflow-y:auto; padding:13px; display:flex; flex-direction:column; gap:10px; }
+.ai-msg { font-size:0.83rem; line-height:1.5; padding:9px 12px; border-radius:10px; max-width:88%; color:var(--text); }
+.ai-bot { background:rgba(0,0,0,0.05); align-self:flex-start; border-bottom-left-radius:3px; }
+.ai-user { background:rgba(192,96,24,0.1); align-self:flex-end; border-bottom-right-radius:3px; }
 .ai-quick { padding:8px 13px; display:flex; flex-wrap:wrap; gap:5px; }
-.ai-qbtn { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:var(--text); padding:4px 9px; border-radius:16px; font-size:0.73rem; cursor:pointer; transition:all .15s; font-family:inherit; }
-.ai-qbtn:hover { background:rgba(79,142,247,0.15); border-color:var(--blue); }
+.ai-qbtn { background:rgba(0,0,0,0.04); border:1px solid var(--border); color:var(--text); padding:4px 9px; border-radius:16px; font-size:0.73rem; cursor:pointer; transition:all .15s; font-family:inherit; }
+.ai-qbtn:hover { background:rgba(192,96,24,0.1); border-color:var(--blue); }
 .ai-inp-row { padding:10px 13px; border-top:1px solid var(--border); display:flex; gap:7px; align-items:center; }
-.ai-inp { flex:1; background:rgba(255,255,255,0.06); border:1px solid var(--border); border-radius:18px; padding:7px 12px; color:var(--text); font-size:0.83rem; outline:none; font-family:inherit; }
+.ai-inp { flex:1; background:rgba(0,0,0,0.04); border:1px solid var(--border); border-radius:18px; padding:7px 12px; color:var(--text); font-size:0.83rem; outline:none; font-family:inherit; }
 .ai-inp:focus { border-color:var(--blue); }
 .ai-inp::placeholder { color:var(--muted); }
-.ai-send { width:34px; height:34px; background:linear-gradient(135deg,#4f8ef7,#a78bfa); border:none; border-radius:50%; color:#fff; cursor:pointer; font-size:0.85rem; flex-shrink:0; transition:opacity .2s; }
+.ai-send { width:34px; height:34px; background:linear-gradient(135deg,#c06018,#e07830); border:none; border-radius:50%; color:#fff; cursor:pointer; font-size:0.85rem; flex-shrink:0; transition:opacity .2s; }
 .ai-send:hover { opacity:.85; }
 
 /* SCROLLBAR */
@@ -167,7 +167,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   <div class="hdr-logo">💰</div>
   <div>
     <div class="hdr-title">投資小白完全指南</div>
-    <div class="hdr-sub">理財 × 股票 × 區塊鏈 — 台灣人在澳洲的投資啟蒙</div>
+    <div class="hdr-sub">理財 × 股票 × 美股 × 區塊鏈 — 投資小白的第一堂課</div>
   </div>
   <div class="hdr-disclaimer">⚠️ 本課程為教育用途，非個人投資建議。投資前請諮詢專業顧問。</div>
 </div>
@@ -176,36 +176,41 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 <!-- SIDEBAR -->
 <div class="sidebar">
   <div class="sb-label">開始學習</div>
-  <div class="sb-item active" onclick="nav('home')"><span class="ico">🏠</span>首頁總覽</div>
+  <div class="sb-item active" onclick="nav('home',this)"><span class="ico">🏠</span>首頁總覽</div>
 
   <div class="sb-label">財富底層邏輯</div>
-  <div class="sb-item" onclick="nav('money')"><span class="ico">💡</span>金錢是什麼</div>
-  <div class="sb-item" onclick="nav('asset')"><span class="ico">⚖️</span>資產 vs 負債</div>
-  <div class="sb-item" onclick="nav('compound')"><span class="ico">📈</span>複利的魔法</div>
-  <div class="sb-item" onclick="nav('mindset')"><span class="ico">🧠</span>財富心態</div>
+  <div class="sb-item" onclick="nav('money',this)"><span class="ico">💡</span>金錢是什麼</div>
+  <div class="sb-item" onclick="nav('asset',this)"><span class="ico">⚖️</span>資產 vs 負債</div>
+  <div class="sb-item" onclick="nav('compound',this)"><span class="ico">📈</span>複利的魔法</div>
+  <div class="sb-item" onclick="nav('mindset',this)"><span class="ico">🧠</span>財富心態</div>
 
-  <div class="sb-label">股票入門</div>
-  <div class="sb-item" onclick="nav('stock-basic')"><span class="ico">📊</span>股票基礎概念</div>
-  <div class="sb-item" onclick="nav('market')"><span class="ico">🏛️</span>市場如何運作</div>
-  <div class="sb-item" onclick="nav('etf')"><span class="ico">🧺</span>ETF vs 個股</div>
-  <div class="sb-item" onclick="nav('chart')"><span class="ico">🕯️</span>看懂K線圖</div>
-  <div class="sb-item" onclick="nav('fundamental')"><span class="ico">🔍</span>基本面分析</div>
+  <div class="sb-label">台股入門</div>
+  <div class="sb-item" onclick="nav('stock-basic',this)"><span class="ico">📊</span>股票基礎概念</div>
+  <div class="sb-item" onclick="nav('market',this)"><span class="ico">🏛️</span>市場如何運作</div>
+  <div class="sb-item" onclick="nav('etf',this)"><span class="ico">🧺</span>ETF vs 個股</div>
+  <div class="sb-item" onclick="nav('chart',this)"><span class="ico">🕯️</span>看懂K線圖</div>
+  <div class="sb-item" onclick="nav('fundamental',this)"><span class="ico">🔍</span>基本面分析</div>
 
-  <div class="sb-label">區塊鏈入門</div>
-  <div class="sb-item" onclick="nav('blockchain')"><span class="ico">🔗</span>區塊鏈是什麼</div>
-  <div class="sb-item" onclick="nav('crypto')"><span class="ico">₿</span>加密貨幣入門</div>
+  <div class="sb-label">🇺🇸 美股入門（新增）</div>
+  <div class="sb-item" onclick="nav('us-overview',this)"><span class="ico">🌎</span>美股入門概覽</div>
+  <div class="sb-item" onclick="nav('us-open',this)"><span class="ico">🏦</span>如何開美股帳戶</div>
+  <div class="sb-item" onclick="nav('us-etf',this)"><span class="ico">📦</span>美股ETF完全指南</div>
 
-  <div class="sb-label">澳洲實戰</div>
-  <div class="sb-item" onclick="nav('aus-open')"><span class="ico">🦘</span>在澳洲如何開戶</div>
-  <div class="sb-item" onclick="nav('aus-tax')"><span class="ico">🧾</span>澳洲稅務須知</div>
-  <div class="sb-item" onclick="nav('first-step')"><span class="ico">🚀</span>第一步行動計劃</div>
+  <div class="sb-label">區塊鏈 &amp; 加密貨幣</div>
+  <div class="sb-item" onclick="nav('blockchain',this)"><span class="ico">🔗</span>區塊鏈底層邏輯</div>
+  <div class="sb-item" onclick="nav('crypto',this)"><span class="ico">₿</span>加密貨幣入門</div>
+
+  <div class="sb-label">帳戶開設實戰</div>
+  <div class="sb-item" onclick="nav('aus-open',this)"><span class="ico">🇹🇼</span>開台灣投資帳戶</div>
+  <div class="sb-item" onclick="nav('first-step',this)"><span class="ico">🚀</span>30天行動計劃</div>
 
   <div class="sb-label">投資策略</div>
-  <div class="sb-item" onclick="nav('strategy')"><span class="ico">🎯</span>長期投資策略</div>
-  <div class="sb-item" onclick="nav('allocation')"><span class="ico">🥧</span>資產配置入門</div>
+  <div class="sb-item" onclick="nav('strategy',this)"><span class="ico">🎯</span>長期投資策略</div>
+  <div class="sb-item" onclick="nav('allocation',this)"><span class="ico">🥧</span>資產配置入門</div>
 
   <div class="sb-label">延伸資源</div>
-  <div class="sb-item" onclick="nav('books')"><span class="ico">📚</span>書單精華摘要</div>
+  <div class="sb-item" onclick="nav('news',this)"><span class="ico">📰</span>2026市場時事</div>
+  <div class="sb-item" onclick="nav('books',this)"><span class="ico">📚</span>書單精華摘要</div>
 </div>
 
 <!-- MAIN -->
@@ -213,9 +218,9 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ HOME ============ -->
 <div class="module active" id="mod-home">
-  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">👋 歡迎</div>
+  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">👋 歡迎</div>
   <div class="mod-title">歡迎開始你的理財之旅！</div>
-  <div class="mod-desc">這裡是你的專屬理財課程。從最底層的金錢邏輯開始，一步步帶你認識股票、區塊鏈，並特別為你整合了在澳洲打工度假時可以實際操作的開戶指南。</div>
+  <div class="mod-desc">這裡是你的理財啟蒙課程。從最底層的金錢邏輯開始，一步步帶你認識台股、美股、區塊鏈，並提供完整的「台灣帳戶 & 美股帳戶開戶」實戰指南。不管你在哪裡，都能開始你的投資之旅。</div>
 
   <div class="hl hl-gold">
     <strong>🌱 給完全新手的話：</strong> 投資沒有捷徑，但有正確的路。這套課程是從數十本頂尖財經書籍的核心精華提煉而成，幫助你建立正確的思維框架，而不只是背公式。右下角有AI小助手，隨時可以問問題。
@@ -224,10 +229,11 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   <div class="sec-hdr"><h3>📍 學習路線圖</h3><div class="sec-line"></div></div>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">💡 建立財富底層思維（第一週）</div><div class="step-desc">先搞懂「資產 vs 負債」、「複利」和「財富心態」——這是所有投資知識的地基。沒有這個基礎，買股票只是賭博。</div></div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">📊 了解股票市場（第二週）</div><div class="step-desc">學習股票是什麼、市場如何運作、ETF是什麼。從最簡單的指數基金開始，而不是選個股。</div></div></div>
-    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">🦘 澳洲開戶，小額實踐（第三週）</div><div class="step-desc">在澳洲開一個券商帳戶，用小金額開始體驗。親身體驗比讀書更有效。</div></div></div>
-    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">🔗 了解區塊鏈（選修）</div><div class="step-desc">了解比特幣與以太坊的底層邏輯。這是高風險領域，先掌握基礎再考慮投入。</div></div></div>
-    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">📚 持續學習，建立自己的系統</div><div class="step-desc">用課程書單深入閱讀，配合實際操作，逐步建立屬於自己的投資哲學。</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">📊 了解台股 & 美股市場（第二週）</div><div class="step-desc">學習股票是什麼、市場如何運作、ETF是什麼。特別要了解美股市場——它是全球最大、最重要的股市，蘋果、微軟、輝達都在這裡。</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">🏦 開投資帳戶，小額實踐（第三週）</div><div class="step-desc">開立台灣券商帳戶（如永豐金、富邦、元大）或美股帳戶（如Firstrade、IBKR），買入第一支 ETF（台股0050 / 美股VOO）。親身體驗比讀書更有效。</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">🇺🇸 深入美股 & 全球ETF（第四週）</div><div class="step-desc">美股市場佔全球市值約60%。學習VOO、VTI、QQQ等ETF的差異，用小額建立一個跨市場的分散投資組合。</div></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">🔗 了解區塊鏈（選修）</div><div class="step-desc">了解比特幣與以太坊的底層邏輯。這是高風險領域，先掌握前四步的基礎，再考慮是否投入。</div></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-body"><div class="step-title">📚 持續學習，建立自己的系統</div><div class="step-desc">用課程書單深入閱讀，配合實際操作，逐步建立屬於自己的投資哲學。記住：投資是一輩子的事，不是一次性的決定。</div></div></div>
   </div>
 
   <div class="sec-hdr"><h3>📖 本課程的知識來源</h3><div class="sec-line"></div></div>
@@ -243,7 +249,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ MONEY ============ -->
 <div class="module" id="mod-money">
-  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">💡 基礎概念</div>
+  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">💡 基礎概念</div>
   <div class="mod-title">金錢是什麼？</div>
   <div class="mod-desc">在學投資之前，必須先搞清楚「錢」的本質。很多人一輩子賺錢、花錢，卻從來沒思考過這個問題。</div>
 
@@ -296,20 +302,20 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ ASSET ============ -->
 <div class="module" id="mod-asset">
-  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">⚖️ 核心概念</div>
+  <div class="mod-badge" style="background:rgba(42,112,80,0.15);color:#2a7050">⚖️ 核心概念</div>
   <div class="mod-title">資產 vs 負債</div>
   <div class="mod-desc">這是《富爸爸窮爸爸》最重要的一個概念，也是整個投資世界的基礎邏輯。搞懂了這個，你就比99%的人更有優勢。</div>
 
   <div class="hl hl-gold">
     <strong>💎 核心定義（Robert Kiyosaki）：</strong><br>
-    <span style="color:#2ecc8a;font-size:1.05rem">✅ 資產</span>：把錢「放進」你口袋的東西<br>
-    <span style="color:#f06b6b;font-size:1.05rem">❌ 負債</span>：把錢「拿走」你口袋的東西
+    <span style="color:#2a7050;font-size:1.05rem">✅ 資產</span>：把錢「放進」你口袋的東西<br>
+    <span style="color:#c03030;font-size:1.05rem">❌ 負債</span>：把錢「拿走」你口袋的東西
     <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《富爸爸，窮爸爸》（Robert Kiyosaki 著）</div>
   </div>
 
   <div class="sec-hdr"><h3>📊 資產 vs 負債 對比</h3><div class="sec-line"></div></div>
   <div class="cmp-grid">
-    <div class="cmp-box" style="background:rgba(46,204,138,0.08);border:1px solid rgba(46,204,138,0.25)">
+    <div class="cmp-box" style="background:rgba(42,112,80,0.08);border:1px solid rgba(42,112,80,0.25)">
       <h4>✅ 資產（Asset）</h4>
       <ul>
         <li>📈 股票（持續上漲並配息）</li>
@@ -320,7 +326,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
         <li>🏦 債券（定期收利息）</li>
       </ul>
     </div>
-    <div class="cmp-box" style="background:rgba(240,107,107,0.08);border:1px solid rgba(240,107,107,0.25)">
+    <div class="cmp-box" style="background:rgba(192,48,48,0.08);border:1px solid rgba(192,48,48,0.25)">
       <h4>❌ 負債（Liability）</h4>
       <ul>
         <li>🚗 自用車（折舊＋保險＋油錢）</li>
@@ -343,7 +349,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     <p style="margin-bottom:12px;font-size:0.9rem;color:var(--muted)">有錢人 vs 一般人的現金流方向截然不同：</p>
     <div class="flow" style="flex-direction:column;gap:16px">
       <div style="width:100%">
-        <div style="font-size:0.85rem;color:#2ecc8a;margin-bottom:6px;font-weight:700">💚 有錢人的模式</div>
+        <div style="font-size:0.85rem;color:#2a7050;margin-bottom:6px;font-weight:700">💚 有錢人的模式</div>
         <div class="flow">
           <div class="flow-box fb-b">收入</div>
           <div class="flow-arr">→</div>
@@ -355,7 +361,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
         </div>
       </div>
       <div style="width:100%">
-        <div style="font-size:0.85rem;color:#f06b6b;margin-bottom:6px;font-weight:700">❤️ 一般人的模式</div>
+        <div style="font-size:0.85rem;color:#c03030;margin-bottom:6px;font-weight:700">❤️ 一般人的模式</div>
         <div class="flow">
           <div class="flow-box fb-b">收入</div>
           <div class="flow-arr">→</div>
@@ -378,7 +384,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ COMPOUND ============ -->
 <div class="module" id="mod-compound">
-  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">📈 魔法數學</div>
+  <div class="mod-badge" style="background:rgba(192,96,24,0.15);color:#c06018">📈 魔法數學</div>
   <div class="mod-title">複利的魔法</div>
   <div class="mod-desc">愛因斯坦（被引用如此說，但其真實出處存疑）稱複利為「世界第八大奇蹟」。無論誰說的，這個概念都是投資世界中最強大的力量。</div>
 
@@ -392,7 +398,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     <div class="c-bar"><div class="c-val">27萬</div><div class="c-fill" style="height:48px"></div><div class="c-lbl">第15年</div></div>
     <div class="c-bar"><div class="c-val">39萬</div><div class="c-fill" style="height:65px"></div><div class="c-lbl">第20年</div></div>
     <div class="c-bar"><div class="c-val">76萬</div><div class="c-fill" style="height:88px"></div><div class="c-lbl">第30年</div></div>
-    <div class="c-bar"><div class="c-val">150萬</div><div class="c-fill" style="height:110px;background:linear-gradient(180deg,#f5c842,#fb923c)"></div><div class="c-lbl">第40年</div></div>
+    <div class="c-bar"><div class="c-val">150萬</div><div class="c-fill" style="height:110px;background:linear-gradient(180deg,#e07830,#c06018)"></div><div class="c-lbl">第40年</div></div>
   </div>
   <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;text-align:right">＊假設年報酬率7%（接近S&P500長期平均），僅供示意</div>
 
@@ -421,6 +427,270 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     <strong>🚨 複利的反面：負債的複利</strong><br>
     信用卡年利率通常15%～20%。如果你欠3萬元，每月只付最低還款額，可能需要超過10年才能還清，總利息可能超過本金！複利對你有利，但對貸款人同樣有利。
   </div>
+
+  <div class="sec-hdr"><h3>🧮 互動複利計算機</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px">調整下面的參數，立刻看到複利的威力👇</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
+      <div>
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px">💰 初始本金（萬元台幣）</label>
+        <input type="range" id="cp-principal" min="1" max="100" value="10" step="1" style="width:100%;accent-color:var(--blue)" oninput="calcCompound()">
+        <div style="font-size:0.85rem;color:var(--blue);text-align:right" id="cp-pv">10 萬元</div>
+      </div>
+      <div>
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px">📅 每月定期定額（元）</label>
+        <input type="range" id="cp-monthly" min="0" max="30000" value="5000" step="500" style="width:100%;accent-color:var(--green)" oninput="calcCompound()">
+        <div style="font-size:0.85rem;color:var(--green);text-align:right" id="cp-mv">5,000 元/月</div>
+      </div>
+      <div>
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px">📈 預期年報酬率（%）</label>
+        <input type="range" id="cp-rate" min="1" max="20" value="7" step="0.5" style="width:100%;accent-color:var(--gold)" oninput="calcCompound()">
+        <div style="font-size:0.85rem;color:var(--gold);text-align:right" id="cp-rv">7%</div>
+      </div>
+      <div>
+        <label style="font-size:0.82rem;color:var(--muted);display:block;margin-bottom:4px">⏳ 投資年數</label>
+        <input type="range" id="cp-years" min="5" max="40" value="20" step="1" style="width:100%;accent-color:var(--purple)" oninput="calcCompound()">
+        <div style="font-size:0.85rem;color:var(--purple);text-align:right" id="cp-yv">20 年</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+      <div style="background:rgba(192,96,24,0.1);border:1px solid rgba(192,96,24,0.3);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px">📥 你總共投入</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#c06018" id="cp-invested">--</div>
+      </div>
+      <div style="background:rgba(42,112,80,0.1);border:1px solid rgba(42,112,80,0.3);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px">✨ 複利幫你賺</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#2a7050" id="cp-gain">--</div>
+      </div>
+      <div style="background:rgba(154,86,14,0.1);border:1px solid rgba(154,86,14,0.3);border-radius:10px;padding:14px;text-align:center">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:4px">🏆 最終總資產</div>
+        <div style="font-size:1.15rem;font-weight:800;color:#9a560e" id="cp-total">--</div>
+      </div>
+    </div>
+    <div class="hl hl-green" id="cp-insight" style="margin:0"></div>
+  </div>
+
+  <script>
+  function calcCompound() {
+    const P = parseFloat(document.getElementById('cp-principal').value) * 10000;
+    const M = parseFloat(document.getElementById('cp-monthly').value);
+    const r = parseFloat(document.getElementById('cp-rate').value) / 100;
+    const n = parseInt(document.getElementById('cp-years').value);
+
+    document.getElementById('cp-pv').textContent = (P/10000).toFixed(0) + ' 萬元';
+    document.getElementById('cp-mv').textContent = M.toLocaleString() + ' 元/月';
+    document.getElementById('cp-rv').textContent = (r*100).toFixed(1) + '%';
+    document.getElementById('cp-yv').textContent = n + ' 年';
+
+    const rm = r / 12;
+    const months = n * 12;
+    const futureP = P * Math.pow(1 + rm, months);
+    const futureM = M > 0 ? M * (Math.pow(1+rm, months) - 1) / rm : 0;
+    const total = futureP + futureM;
+    const invested = P + M * months;
+    const gain = total - invested;
+
+    const fmt = v => v >= 10000 ? (v/10000).toFixed(1) + ' 萬' : v.toFixed(0);
+    document.getElementById('cp-invested').textContent = fmt(invested) + ' 元';
+    document.getElementById('cp-gain').textContent = '+' + fmt(gain) + ' 元';
+    document.getElementById('cp-total').textContent = fmt(total) + ' 元';
+
+    const ratio = (total / invested).toFixed(1);
+    document.getElementById('cp-insight').innerHTML =
+      '<strong>💡 結論：</strong>你總共投入 <strong>' + fmt(invested) + ' 元</strong>，' + n + '年後變成 <strong>' + fmt(total) + ' 元</strong>，' +
+      '複利幫你額外賺了 <strong style="color:#2a7050">' + fmt(gain) + ' 元</strong>（是本金的 ' + ratio + ' 倍）！這就是為什麼越早開始越好。';
+  }
+  calcCompound();
+  
+// ══════════════════════════════════════════════════════════
+// 動態新聞系統 — RSS → Groq AI → 繁體中文小白解讀
+// ══════════════════════════════════════════════════════════
+const NEWS_SOURCES = [
+  'https://feeds.reuters.com/reuters/businessNews',
+  'https://www.cnbc.com/id/10001147/device/rss/rss.html',
+  'https://feeds.marketwatch.com/marketwatch/topstories/'
+];
+const NEWS_CACHE_KEY = 'iv_news_v2';
+const NEWS_CACHE_TTL = 6 * 60 * 60 * 1000; // 6 小時
+
+const NEWS_SYSTEM_PROMPT = `你是「投資小白AI新聞編輯」，把英文財經新聞轉換成台灣投資新手能懂的繁體中文分析。
+
+⚠️ 你的回覆必須是純JSON，不可加 markdown 代碼塊，格式如下：
+{
+  "updateTime": "YYYY年MM月DD日 HH:MM",
+  "categories": [
+    {
+      "icon": "單一emoji",
+      "name": "產業類別（中文）",
+      "stories": [
+        {
+          "headline": "繁體中文標題（25字以內）",
+          "what": "發生什麼事（繁體中文，80-100字，含具體公司和數據）",
+          "explain": "白話說明（繁體中文，100-130字，用台灣日常生活比喻，讓完全不懂投資的人也能理解）",
+          "impact": "對你投資的意義（繁體中文，70-90字，具體說明影響）",
+          "concept": "對應課程概念（10-20字）"
+        }
+      ]
+    }
+  ]
+}
+
+可選類別：🇹🇼 台灣市場、🤖 科技 & AI、🚗 電動車 & 運輸、🍔 餐飲 & 消費、⚽ 運動 & 娛樂、💊 醫療 & 生技、⚡ 能源 & ESG、🏛️ 政治 & 貿易、₿ 加密貨幣、🏦 金融 & 銀行
+選4-6個最重要的類別，每類1-2個故事，全部繁體中文。`;
+
+let _newsLoading = false;
+
+async function loadNews(forceRefresh = false) {
+  if (_newsLoading) return;
+  const container = document.getElementById('news-content');
+  const timeEl    = document.getElementById('news-update-time');
+  if (!container) return;
+
+  // 檢查快取（6小時內不重新抓）
+  if (!forceRefresh) {
+    try {
+      const raw = localStorage.getItem(NEWS_CACHE_KEY);
+      if (raw) {
+        const { data, time } = JSON.parse(raw);
+        if (Date.now() - time < NEWS_CACHE_TTL) {
+          renderNewsHTML(data);
+          timeEl.textContent = '📅 ' + data.updateTime + '（快取中）';
+          return;
+        }
+      }
+    } catch(e) {}
+  }
+
+  _newsLoading = true;
+  container.innerHTML = `<div style="text-align:center;padding:60px 20px;color:var(--muted)">
+    <div style="font-size:2.5rem;margin-bottom:14px;animation:spin 1.5s linear infinite;display:inline-block">🌐</div>
+    <div style="font-size:0.95rem;margin-top:10px">AI 正在搜尋全球財經新聞...</div>
+    <div style="font-size:0.8rem;margin-top:6px;color:var(--muted)">Reuters + CNBC + MarketWatch → 翻譯 → 小白解讀<br>約需 15-30 秒</div>
+  </div>`;
+  timeEl.textContent = '📅 更新中...';
+
+  const btn = document.getElementById('news-refresh-btn');
+  if (btn) btn.disabled = true;
+
+  try {
+    // 1. 抓取 RSS feeds（透過 rss2json 轉 JSON + 處理 CORS）
+    const fetchFeed = url =>
+      fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(url)}&count=8`)
+        .then(r => r.ok ? r.json() : { items: [] })
+        .catch(() => ({ items: [] }));
+
+    const results = await Promise.allSettled(NEWS_SOURCES.map(fetchFeed));
+
+    let allItems = [];
+    results.forEach(r => {
+      if (r.status === 'fulfilled' && Array.isArray(r.value?.items))
+        allItems.push(...r.value.items);
+    });
+
+    // 去重、限制數量
+    const seen = new Set();
+    const items = allItems.filter(i => {
+      if (!i.title || seen.has(i.title)) return false;
+      seen.add(i.title);
+      return true;
+    }).slice(0, 22);
+
+    const headlines = items.length > 0
+      ? items.map((it, idx) => {
+          const desc = (it.description || '').replace(/<[^>]*>/g, '').slice(0, 90);
+          return `${idx+1}. ${it.title}${desc ? ' — ' + desc : ''}`;
+        }).join('\n')
+      : '（RSS 暫時無法取得，請根據你對2026年5月全球財經市場的最新知識生成重要新聞報告）';
+
+    // 2. 透過 Cloudflare Workers 代理送給 Groq AI 分析（金鑰在伺服器端，前端看不到）
+    const res = await fetch(GROQ_PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: GROQ_MODEL,
+        messages: [
+          { role: 'system', content: NEWS_SYSTEM_PROMPT },
+          { role: 'user',   content: `最新英文財經新聞如下，請生成繁體中文投資時事報告：\n\n${headlines}` }
+        ],
+        max_tokens: 2800,
+        temperature: 0.35
+      })
+    });
+
+    if (!res.ok) throw new Error('Groq API 回應錯誤：' + res.status);
+    const apiData = await res.json();
+
+    let jsonStr = apiData.choices[0].message.content.trim();
+    // 清除可能的 markdown 代碼塊
+    jsonStr = jsonStr.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+
+    const newsData = JSON.parse(jsonStr);
+
+    // 3. 快取
+    try { localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({ data: newsData, time: Date.now() })); } catch(e) {}
+
+    renderNewsHTML(newsData);
+    timeEl.textContent = '📅 ' + (newsData.updateTime || '剛剛更新');
+
+  } catch(err) {
+    container.innerHTML = `
+      <div class="hl hl-red">
+        <strong>⚠️ 載入失敗</strong><br>
+        原因：${err.message}<br><br>
+        請稍後點「立即更新」再試，或檢查網路連線。
+      </div>`;
+    timeEl.textContent = '📅 載入失敗';
+  } finally {
+    _newsLoading = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+function renderNewsHTML(data) {
+  const container = document.getElementById('news-content');
+  if (!container) return;
+
+  if (!data?.categories?.length) {
+    container.innerHTML = '<div class="hl hl-red">資料格式異常，請點「立即更新」再試。</div>';
+    return;
+  }
+
+  let html = `<div class="hl hl-blue" style="margin-bottom:4px">
+    <small style="color:var(--muted)">⚠️ 以下為 AI 教育分析，非個人投資建議。資料來自 Reuters、CNBC、MarketWatch，由 Groq AI 即時翻譯分析。</small>
+  </div>`;
+
+  data.categories.forEach(cat => {
+    const icon = cat.icon || '📰';
+    html += `<div class="sec-hdr"><h3>${icon} ${cat.name || '市場動態'}</h3><div class="sec-line"></div></div>`;
+
+    (cat.stories || []).forEach(story => {
+      html += `
+        <div class="card-full" style="margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span style="font-size:1.5rem">${icon}</span>
+            <div>
+              <div style="font-weight:700;font-size:0.97rem">${story.headline || ''}</div>
+              <div style="font-size:0.72rem;color:var(--muted)">${cat.name || ''} ｜ AI 即時分析</div>
+            </div>
+          </div>
+          <div class="hl hl-blue"><strong>📰 發生什麼事</strong><br>${story.what || ''}</div>
+          <div class="hl hl-gold" style="margin-top:10px"><strong>💡 白話說明</strong><br>${story.explain || ''}</div>
+          <div class="hl hl-green" style="margin-top:10px"><strong>💰 對你投資的意義</strong><br>${story.impact || ''}<br><br><span class="tag tag-b">課程連結</span> ${story.concept || ''}</div>
+        </div>`;
+    });
+  });
+
+  container.innerHTML = html;
+}
+
+function refreshNews() { loadNews(true); }
+
+// 旋轉動畫
+const _newsStyle = document.createElement('style');
+_newsStyle.textContent = '@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }';
+document.head.appendChild(_newsStyle);
+
+</script>
 </div>
 
 <!-- ============ MINDSET ============ -->
@@ -471,7 +741,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ STOCK BASIC ============ -->
 <div class="module" id="mod-stock-basic">
-  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">📊 股票101</div>
+  <div class="mod-badge" style="background:rgba(42,112,80,0.15);color:#2a7050">📊 股票101</div>
   <div class="mod-title">股票基礎概念</div>
   <div class="mod-desc">股票到底是什麼？為什麼你買了它可能會賺錢？</div>
 
@@ -507,9 +777,35 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   </div>
 </div>
 
+  <div class="sec-hdr"><h3>🔬 深度理解：股票的價格，到底是怎麼決定的？</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <div class="hl hl-blue">
+      <strong>📌 股票價格 = 市場對「未來獲利」的預期</strong><br><br>
+      股票的價格不是隨機的。它反映了市場上所有投資人對這家公司「未來能賺多少錢」的共識預期。<br><br>
+      <strong>用台積電舉例：</strong><br>
+      台積電2330，2026年股價約2,270元。為什麼這個價？<br>
+      → 台積電每年EPS（每股盈餘）大約40-50元台幣<br>
+      → 2270 ÷ 45 ≈ P/E約50倍（代表投資人願意花50元買1元的獲利）<br>
+      → 為什麼願意付這麼高的P/E？因為大家認為台積電的獲利會繼續「快速增長」<br>
+      → 如果哪天市場覺得「台積電的成長會放緩」，P/E就會壓縮，股價就算獲利不變也會跌
+    </div>
+    <div class="hl hl-gold" style="margin-top:12px">
+      <strong>💡 這就是「預期管理」的力量</strong><br><br>
+      有時候公司財報出來，明明利潤增長了30%，股價反而跌——因為市場原本「預期」增長40%。<br><br>
+      有時候公司虧損，股價反而漲——因為虧損「比預期小很多」，市場鬆一口氣。<br><br>
+      這就是為什麼看財報不夠，還要理解「市場預期是什麼」。這也是為什麼說「股市是6個月後的鏡子」——它反映的是對未來的預期，不是現在的事實。
+    </div>
+    <div class="hl hl-green" style="margin-top:12px">
+      <strong>🎯 對新手的行動建議</strong><br><br>
+      理解這個邏輯之後，你就會明白為什麼「看新聞買股票」通常不管用——因為新聞出來的時候，市場早就反應了（記得效率市場假說嗎？）。<br><br>
+      新手最好的策略：<strong>不要猜市場，買整個市場（ETF）</strong>。不是因為你不聰明，而是因為這是有資料支持的最佳策略——連90%的主動型基金都長期輸給指數。
+    </div>
+    <div class="card-src">📖 來源：《智慧型股票投資人》（Graham 著）；效率市場假說（Fama）；台積電歷年財報</div>
+  </div>
+
 <!-- ============ MARKET ============ -->
 <div class="module" id="mod-market">
-  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">🏛️ 市場機制</div>
+  <div class="mod-badge" style="background:rgba(192,96,24,0.15);color:#c06018">🏛️ 市場機制</div>
   <div class="mod-title">市場如何運作</div>
   <div class="mod-desc">股市不是賭場，但也不是百分百理性的地方。理解它的運作邏輯，是避免被市場「玩弄」的關鍵。</div>
 
@@ -552,7 +848,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ ETF ============ -->
 <div class="module" id="mod-etf">
-  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">🧺 入門首選</div>
+  <div class="mod-badge" style="background:rgba(42,112,80,0.15);color:#2a7050">🧺 入門首選</div>
   <div class="mod-title">ETF vs 個股</div>
   <div class="mod-desc">對新手來說，ETF幾乎是最好的起點。讓我們搞清楚它是什麼。</div>
 
@@ -561,7 +857,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   </div>
 
   <div class="cmp-grid">
-    <div class="cmp-box" style="background:rgba(46,204,138,0.08);border:1px solid rgba(46,204,138,0.25)">
+    <div class="cmp-box" style="background:rgba(42,112,80,0.08);border:1px solid rgba(42,112,80,0.25)">
       <h4>🧺 ETF 優點</h4>
       <ul>
         <li>✅ 一次分散持有幾百支股票</li>
@@ -572,7 +868,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
         <li>✅ 適合新手和懶人</li>
       </ul>
     </div>
-    <div class="cmp-box" style="background:rgba(240,107,107,0.08);border:1px solid rgba(240,107,107,0.25)">
+    <div class="cmp-box" style="background:rgba(192,48,48,0.08);border:1px solid rgba(192,48,48,0.25)">
       <h4>📊 個股 特點</h4>
       <ul>
         <li>⚡ 潛在獲利更高（也可能歸零）</li>
@@ -604,11 +900,43 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     <strong>🎯 新手策略建議：</strong> 巴菲特曾公開建議，他死後遺囑安排是將90%資產投入S&P500指數基金（VOO類型）。對大多數人而言，定期買進低費用ETF，長期持有，不頻繁交易，就是最有效的策略。
     <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：巴菲特2013年致股東信；《約翰柏格投資常識》</div>
   </div>
+
+  <div class="sec-hdr"><h3>🧪 深度理解：買一支ETF，到底買了什麼？</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:16px">很多人說「買VOO就好」，但到底買了什麼？讓我們打開來看看👇</p>
+    <div class="hl hl-blue">
+      <strong>📦 以VOO（Vanguard S&P500 ETF）為例</strong><br><br>
+      VOO裡面裝著美國最大的500家公司。2026年5月，前10大持股大約是：<br><br>
+      <table class="tbl" style="margin-top:8px">
+        <tr><th>公司</th><th>你懂它在做什麼嗎？</th><th>佔比</th></tr>
+        <tr><td><strong>Apple</strong></td><td>iPhone、Mac、App Store</td><td>~7%</td></tr>
+        <tr><td><strong>Microsoft</strong></td><td>Windows、Azure雲端、ChatGPT投資方</td><td>~6%</td></tr>
+        <tr><td><strong>NVIDIA</strong></td><td>AI晶片（訓練ChatGPT的硬體）</td><td>~6%</td></tr>
+        <tr><td><strong>Amazon</strong></td><td>電商 + AWS雲端 + Prime</td><td>~4%</td></tr>
+        <tr><td><strong>Alphabet（Google）</strong></td><td>搜尋引擎 + YouTube + GCP雲端</td><td>~4%</td></tr>
+        <tr><td><strong>Meta（Facebook）</strong></td><td>Facebook、Instagram、WhatsApp</td><td>~3%</td></tr>
+        <tr><td><strong>Tesla</strong></td><td>電動車 + 機器人計程車</td><td>~2%</td></tr>
+        <tr><td><td colspan="3" style="color:var(--muted);font-size:0.8rem">＋其餘490家公司，包括醫療、金融、零售、工業等各行各業</td></tr>
+      </table>
+    </div>
+    <div class="hl hl-gold" style="margin-top:12px">
+      <strong>💡 這代表什麼？</strong><br><br>
+      你買一股VOO（約500美元），就等於同時擁有這500家公司各一點點的股份。<br><br>
+      <strong>費用是多少？</strong>每年只收你0.03%的費用。假設你投資100萬台幣，一年費用只有300台幣——比很多基金便宜100倍以上。<br><br>
+      <strong>為什麼它長期能賺錢？</strong>因為這500家公司裡，有些年份Apple大漲，有些年份NVIDIA大漲，有些年份醫療股表現好——你不用猜哪個，因為你全都有。整體美國企業的長期盈利增長，會反映在指數上漲上。S&P500在過去100年，平均年報酬約10%（含股息）。
+    </div>
+    <div class="hl hl-green" style="margin-top:12px">
+      <strong>🎯 0050 vs VOO：台股 vs 美股 ETF 怎麼選？</strong><br><br>
+      <strong>0050</strong>：追蹤台灣前50大企業，其中台積電佔約50%。優點是用台幣直接買、不用換匯、更熟悉的公司。缺點是集中在台灣一個市場、台積電比重過高。<br><br>
+      <strong>VOO</strong>：追蹤美國前500大，分散在科技、醫療、金融、消費等各行業。優點是更分散、美國市場長期表現穩健。缺點是需要美金、在台灣帳戶需要申請美股交易功能。<br><br>
+      <strong>最佳解答（新手）：</strong>先用0050起步（台帳戶最方便），等熟悉了再開通美股交易功能加買VOO/VTI。兩者都持有才是真正的分散。
+    </div>
+  </div>
 </div>
 
 <!-- ============ CHART ============ -->
 <div class="module" id="mod-chart">
-  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">🕯️ 技術分析</div>
+  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">🕯️ 技術分析</div>
   <div class="mod-title">看懂K線圖</div>
   <div class="mod-desc">K線圖（蠟燭圖）是最常見的股價圖。學會看懂它，你就能理解每天市場在發生什麼事。</div>
 
@@ -618,30 +946,30 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
       <div style="text-align:center">
         <svg width="80" height="160" viewBox="0 0 80 160" style="margin:10px">
           <!-- 紅K（跌） -->
-          <line x1="40" y1="10" x2="40" y2="40" stroke="#f06b6b" stroke-width="2"/>
-          <rect x="22" y="40" width="36" height="80" fill="#f06b6b" rx="2"/>
-          <line x1="40" y1="120" x2="40" y2="150" stroke="#f06b6b" stroke-width="2"/>
-          <text x="40" y="8" text-anchor="middle" fill="#f06b6b" font-size="10">最高價</text>
-          <text x="40" y="38" text-anchor="middle" fill="#f5c842" font-size="10" dy="-2">開盤價</text>
-          <text x="40" y="122" text-anchor="middle" fill="#f5c842" font-size="10" dy="8">收盤價</text>
-          <text x="40" y="158" text-anchor="middle" fill="#f06b6b" font-size="10">最低價</text>
+          <line x1="40" y1="10" x2="40" y2="40" stroke="#c03030" stroke-width="2"/>
+          <rect x="22" y="40" width="36" height="80" fill="#c03030" rx="2"/>
+          <line x1="40" y1="120" x2="40" y2="150" stroke="#c03030" stroke-width="2"/>
+          <text x="40" y="8" text-anchor="middle" fill="#c03030" font-size="10">最高價</text>
+          <text x="40" y="38" text-anchor="middle" fill="#9a560e" font-size="10" dy="-2">開盤價</text>
+          <text x="40" y="122" text-anchor="middle" fill="#9a560e" font-size="10" dy="8">收盤價</text>
+          <text x="40" y="158" text-anchor="middle" fill="#c03030" font-size="10">最低價</text>
           <text x="40" y="85" text-anchor="middle" fill="white" font-size="11" font-weight="bold">跌</text>
         </svg>
-        <div style="font-size:0.8rem;color:#f06b6b">紅K（陰線）= 當天收跌<br>開盤 &gt; 收盤</div>
+        <div style="font-size:0.8rem;color:#c03030">紅K（陰線）= 當天收跌<br>開盤 &gt; 收盤</div>
       </div>
       <div style="text-align:center">
         <svg width="80" height="160" viewBox="0 0 80 160" style="margin:10px">
           <!-- 綠K（漲） -->
-          <line x1="40" y1="10" x2="40" y2="40" stroke="#2ecc8a" stroke-width="2"/>
-          <rect x="22" y="40" width="36" height="80" fill="#2ecc8a" rx="2"/>
-          <line x1="40" y1="120" x2="40" y2="150" stroke="#2ecc8a" stroke-width="2"/>
-          <text x="40" y="8" text-anchor="middle" fill="#2ecc8a" font-size="10">最高價</text>
-          <text x="40" y="38" text-anchor="middle" fill="#f5c842" font-size="10" dy="-2">收盤價</text>
-          <text x="40" y="122" text-anchor="middle" fill="#f5c842" font-size="10" dy="8">開盤價</text>
-          <text x="40" y="158" text-anchor="middle" fill="#2ecc8a" font-size="10">最低價</text>
+          <line x1="40" y1="10" x2="40" y2="40" stroke="#2a7050" stroke-width="2"/>
+          <rect x="22" y="40" width="36" height="80" fill="#2a7050" rx="2"/>
+          <line x1="40" y1="120" x2="40" y2="150" stroke="#2a7050" stroke-width="2"/>
+          <text x="40" y="8" text-anchor="middle" fill="#2a7050" font-size="10">最高價</text>
+          <text x="40" y="38" text-anchor="middle" fill="#9a560e" font-size="10" dy="-2">收盤價</text>
+          <text x="40" y="122" text-anchor="middle" fill="#9a560e" font-size="10" dy="8">開盤價</text>
+          <text x="40" y="158" text-anchor="middle" fill="#2a7050" font-size="10">最低價</text>
           <text x="40" y="85" text-anchor="middle" fill="white" font-size="11" font-weight="bold">漲</text>
         </svg>
-        <div style="font-size:0.8rem;color:#2ecc8a">綠K（陽線）= 當天收漲<br>收盤 &gt; 開盤</div>
+        <div style="font-size:0.8rem;color:#2a7050">綠K（陽線）= 當天收漲<br>收盤 &gt; 開盤</div>
       </div>
       <div style="flex:1;min-width:200px">
         <div class="hl hl-blue" style="margin:0">
@@ -717,7 +1045,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ FUNDAMENTAL ============ -->
 <div class="module" id="mod-fundamental">
-  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">🔍 基本面</div>
+  <div class="mod-badge" style="background:rgba(192,96,24,0.15);color:#c06018">🔍 基本面</div>
   <div class="mod-title">基本面分析入門</div>
   <div class="mod-desc">基本面分析就是回答一個問題：「這家公司值多少錢？」透過研究財報和商業模式來判斷股票是否值得投資。</div>
 
@@ -776,9 +1104,9 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ BLOCKCHAIN ============ -->
 <div class="module" id="mod-blockchain">
-  <div class="mod-badge" style="background:rgba(167,139,250,0.15);color:#a78bfa">🔗 科技革命</div>
-  <div class="mod-title">區塊鏈是什麼？</div>
-  <div class="mod-desc">區塊鏈是比特幣背後的技術，但它的應用遠超過加密貨幣。讓我們從最基礎說起。</div>
+  <div class="mod-badge" style="background:rgba(167,139,250,0.15);color:#a78bfa">🔗 底層邏輯</div>
+  <div class="mod-title">區塊鏈底層邏輯</div>
+  <div class="mod-desc">區塊鏈是比特幣背後的技術，但它的意義遠超過加密貨幣。讓我們從最底層的邏輯一步步理解它——讀完你就能向別人解釋「區塊鏈是什麼」了。</div>
 
   <div class="hl hl-purple">
     <strong>💡 最簡單的比喻：</strong> 想像一本帳本，記錄所有人的收支。以前，這本帳本由銀行（中央機構）保管，你得信任銀行。區塊鏈的革命性在於：這本帳本同時保存在全世界幾萬台電腦上，每個人都有一份副本。沒有人能偷改，因為改一台電腦沒用，要同時改幾萬台才有效。
@@ -805,6 +1133,93 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     </div>
   </div>
 
+  <div class="sec-hdr"><h3>🔑 區塊鏈的核心技術：Hash 函數</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px">Hash 函數是區塊鏈「不可篡改」的技術核心，理解它你就理解了區塊鏈80%的原理。</p>
+    <div class="hl hl-purple">
+      <strong>🧮 什麼是 Hash？</strong><br>
+      Hash 是一種「數位指紋」。無論輸入多長的文字，Hash 函數都能輸出固定長度的亂碼字串，且輸入改動一個字元，輸出就完全不同。<br><br>
+      <span style="font-family:monospace;font-size:0.85rem;color:#c06018">
+        「你好」→ <strong>a1b2c3d4...</strong><br>
+        「你好。」→ <strong>f9e8d7c6...</strong>（完全不同！）<br>
+        「你好」→ 再算一次 → <strong>a1b2c3d4...</strong>（永遠相同）
+      </span>
+    </div>
+    <div style="margin-top:14px">
+      <div class="flow">
+        <div class="flow-box fb-b" style="font-size:0.8rem">區塊A的資料<br><small style="font-weight:400">（時間 + 交易 + 前Hash）</small></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box fb-g" style="font-size:0.8rem">Hash函數計算</div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box fb-g" style="font-size:0.8rem">Hash A<br><small style="font-weight:400">「a1b2c3...」</small></div>
+        <div class="flow-arr">→</div>
+        <div class="flow-box fb-b" style="font-size:0.8rem">寫入區塊B的「前Hash」欄位</div>
+      </div>
+    </div>
+    <div class="hl hl-blue" style="margin-top:12px">
+      <strong>💡 為什麼這讓資料無法篡改？</strong><br>
+      如果有人偷偷修改了「區塊A」的一筆交易，那麼A的Hash就會完全改變。但「區塊B」裡存著原本的A的Hash作為「指紋」，兩個不一致——造假馬上被發現！<br>
+      而且全網有幾萬台電腦同時保存了一份完整記錄，你要篡改就必須同時控制超過一半的電腦才行（稱為「51%攻擊」），在比特幣這樣大的網絡中，這在實際上是不可能的。
+    </div>
+    <div class="card-src">📖 來源：比特幣白皮書（Satoshi Nakamoto, 2008）；《區塊鏈革命》（Don Tapscott）</div>
+  </div>
+
+  <div class="sec-hdr"><h3>⛏️ 共識機制：如何決定哪條鏈是真的？</h3><div class="sec-line"></div></div>
+  <div class="cmp-grid">
+    <div class="cmp-box" style="background:rgba(154,86,14,0.08);border:1px solid rgba(154,86,14,0.3)">
+      <h4>⛏️ 工作量證明（Proof of Work）</h4>
+      <ul>
+        <li>🟡 <strong>代表：</strong>比特幣（BTC）</li>
+        <li>🟡 <strong>原理：</strong>礦工用電腦「猜數字」（耗大量計算），誰先猜對誰就有權記帳並獲得獎勵</li>
+        <li>🟡 <strong>優點：</strong>最安全、最去中心化</li>
+        <li>🔴 <strong>缺點：</strong>耗電量極大（比特幣年耗電≈一個中型國家）</li>
+      </ul>
+    </div>
+    <div class="cmp-box" style="background:rgba(192,96,24,0.08);border:1px solid rgba(192,96,24,0.3)">
+      <h4>🥩 權益證明（Proof of Stake）</h4>
+      <ul>
+        <li>🔵 <strong>代表：</strong>以太坊（ETH，2022年轉型）</li>
+        <li>🔵 <strong>原理：</strong>持幣者「質押」代幣作為擔保，抽選驗證者記帳，作弊則失去質押品</li>
+        <li>🟢 <strong>優點：</strong>能耗降低99%以上，速度更快</li>
+        <li>🔴 <strong>缺點：</strong>被批評「有錢才有話語權」</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hl hl-gold" style="margin-top:12px">
+    <strong>💡 簡單比喻：</strong><br>
+    <strong>PoW</strong>（比特幣）= 要當裁判必須先跑一場馬拉松證明你有付出，跑最快的人有資格記帳。<br>
+    <strong>PoS</strong>（以太坊）= 要當裁判先交保證金，如果你說謊、作弊，保證金沒收，所以大家都有動力誠實。
+  </div>
+
+  <div class="sec-hdr"><h3>🏦 DeFi 去中心化金融：區塊鏈的下一步</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🔄</div>
+      <div class="card-title">DeFi 是什麼？</div>
+      <div class="card-body">Decentralized Finance（去中心化金融）。把銀行的功能——借貸、存款、交易——搬到區塊鏈上，由程式碼（智能合約）自動執行，不需要銀行或中間人。<br><br>比喻：你借朋友錢，以前要簽合約、找公證人；DeFi就是把合約變成程式碼，自動執行還款，不需要法官、律師。</div>
+      <div class="card-src">📖 來源：Ethereum DeFi生態系文件；Uniswap白皮書</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌊</div>
+      <div class="card-title">流動性挖礦 / 質押（Staking）</div>
+      <div class="card-body">把你的加密貨幣「存入」DeFi協議賺取利息，年化報酬率有時高達10-50%。<br><br><span class="tag tag-r">高報酬 = 高風險</span><br>• 智能合約可能有漏洞被駭客攻擊<br>• 項目方可能「捲款跑路」（Rug Pull）<br>• 「無常損失」（Impermanent Loss）讓你莫名虧錢<br><br>不是「定存」，請務必研究清楚再操作。</div>
+      <div class="card-src">📖 來源：Aave、Compound DeFi協議文件</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">⚡</div>
+      <div class="card-title">Layer 2：讓區塊鏈更快更便宜</div>
+      <div class="card-body">以太坊主網（Layer 1）交易費高、速度慢。Layer 2 是「在以太坊上面再建一層」的解決方案，把很多交易打包後再寫回主網，大幅降低費用。<br><br><span class="tag tag-b">主流L2</span>：Arbitrum、Optimism、Polygon、Base（Coinbase旗下）<br><br>這是目前區塊鏈技術發展最快的領域之一。</div>
+      <div class="card-src">📖 來源：Ethereum Foundation Layer 2 文件</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌐</div>
+      <div class="card-title">Web3 是什麼關係？</div>
+      <div class="card-body">Web1（讀）→ Web2（讀+寫，如Facebook/Google，數據被大公司控制）→ Web3（讀+寫+擁有，用區塊鏈讓用戶掌控自己的數據和資產）。<br><br>Web3目前仍在早期發展，有理想但也有很多泡沫。不是所有「Web3項目」都有真實價值，辨識能力很重要。</div>
+      <div class="card-src">📖 來源：《以太坊革命》；Web3 Foundation白皮書</div>
+    </div>
+  </div>
+
   <div class="sec-hdr"><h3>⚠️ 風險警告</h3><div class="sec-line"></div></div>
   <div class="hl hl-red">
     <strong>🚨 加密貨幣的真實風險：</strong><br>
@@ -812,18 +1227,19 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     • <strong>詐騙橫行</strong>：「土狗幣」、詐騙項目比比皆是，新手極易受騙<br>
     • <strong>監管不確定</strong>：各國政府隨時可能加強管制<br>
     • <strong>技術風險</strong>：私鑰遺失 = 資產永遠消失，沒有「忘記密碼」這個選項<br>
-    <strong>建議：</strong> 新手先把股票投資搞清楚，再考慮用<span style="color:#f5c842">5%以內的資金</span>嘗試加密貨幣。
+    • <strong>DeFi智能合約風險</strong>：程式碼漏洞可能導致資產被盜，歷史上已有多起億美元級別的駭客事件<br>
+    <strong>建議：</strong> 新手先把股票投資搞清楚，再考慮用<span style="color:#9a560e">5%以內的資金</span>嘗試加密貨幣。
   </div>
 </div>
 
 <!-- ============ CRYPTO ============ -->
 <div class="module" id="mod-crypto">
-  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">₿ 加密貨幣</div>
+  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">₿ 加密貨幣</div>
   <div class="mod-title">加密貨幣入門</div>
   <div class="mod-desc">比特幣、以太坊、各種山寨幣——到底哪些值得了解？</div>
 
   <div class="card-grid">
-    <div class="card" style="border-color:rgba(245,200,66,0.3)">
+    <div class="card" style="border-color:rgba(154,86,14,0.3)">
       <div class="card-ico">₿</div>
       <div class="card-title">比特幣（Bitcoin / BTC）</div>
       <div class="card-body">2009年由匿名人士「中本聰」創造。總量上限2100萬枚，無法增發——這讓它有「數位黃金」的稱號。是最被主流接受的加密貨幣，也是最多機構投資人持有的。</div>
@@ -835,13 +1251,13 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
       <div class="card-body">由Vitalik Buterin在2015年創造。不只是「貨幣」，更是一個可以運行智能合約的平台。NFT、DeFi等應用大多在以太坊上運行。有「加密貨幣的作業系統」之稱。</div>
       <div class="card-src">📖 來源：以太坊白皮書（Vitalik Buterin, 2014）</div>
     </div>
-    <div class="card" style="border-color:rgba(79,142,247,0.3)">
+    <div class="card" style="border-color:rgba(192,96,24,0.3)">
       <div class="card-ico">🎭</div>
       <div class="card-title">NFT（非同質化代幣）</div>
       <div class="card-body">利用區塊鏈記錄「數位所有權」。你的NFT代表你是某個數位作品的「持有人」。2021年大熱，但大多數NFT現在已接近歸零。NFT本身是技術，應用場景仍在發展中。</div>
       <div class="card-src">📖 來源：以太坊ERC-721標準；NFT市場數據</div>
     </div>
-    <div class="card" style="border-color:rgba(46,204,138,0.3)">
+    <div class="card" style="border-color:rgba(42,112,80,0.3)">
       <div class="card-ico">🏦</div>
       <div class="card-title">穩定幣（Stablecoins）</div>
       <div class="card-body">如USDT、USDC，錨定美元（1枚≈1美元）。在加密貨幣市場裡扮演「避風港」的角色——當市場劇烈波動時，換成穩定幣暫時躲避。也常用來跨境轉帳。</div>
@@ -852,51 +1268,142 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ AUS OPEN ============ -->
 <div class="module" id="mod-aus-open">
-  <div class="mod-badge" style="background:rgba(167,139,250,0.15);color:#a78bfa">🦘 澳洲實戰</div>
-  <div class="mod-title">在澳洲如何開戶</div>
-  <div class="mod-desc">你在澳洲打工度假，這裡是專為你設計的開戶完整指南。</div>
+  <div class="mod-badge" style="background:rgba(42,112,80,0.15);color:#2a7050">🇹🇼 台灣實戰</div>
+  <div class="mod-title">如何開台灣投資帳戶：完整教學</div>
+  <div class="mod-desc">想投資台股（0050、台積電等）或透過台灣帳戶買美股？這裡是完整的線上開戶指南，無論你人在台灣還是海外，都可以全程線上辦理。</div>
 
-  <div class="hl hl-gold">
-    <strong>📋 開戶前必備條件：</strong><br>
-    ✅ 護照（Passport）— 身份驗證<br>
-    ✅ TFN（Tax File Number）— 澳洲稅號，免費向ATO申請，是在澳洲任何金融帳戶的必備條件<br>
-    ✅ 澳洲銀行帳戶（CBA、ANZ、NAB等）— 用來入金<br>
-    ✅ 澳洲地址 — 帳單地址<br>
-    ✅ 手機號碼（澳洲號）— 接收驗證碼
+  <div class="hl hl-green">
+    <strong>✅ 先搞清楚：銀行帳戶 ≠ 證券帳戶</strong><br>
+    你可能已經有台灣銀行帳戶了，但那是「放錢的地方」。要投資股票，你還需要一個「證券帳戶（股票帳戶）」，專門用來買賣股票、ETF。兩者需要連結，讓你把錢轉進股票帳戶，才能開始交易。
   </div>
 
-  <div class="sec-hdr"><h3>📱 澳洲主流券商比較</h3><div class="sec-line"></div></div>
+  <div class="hl hl-gold">
+    <strong>🏆 為什麼台灣帳戶是好選擇？</strong><br>
+    ✅ 可以買台積電、0050、00878等台股標的<br>
+    ✅ 台灣券商介面全中文，客服也是中文，新手最友善<br>
+    ✅ 台股目前免資本利得稅（持股賺到的差價不課稅！）<br>
+    ✅ 也可以透過台灣帳戶買美股（有些券商提供連結美股功能）<br>
+    ✅ 永久有效，不管你在哪裡，帳戶一直有效
+  </div>
+
+  <div class="sec-hdr"><h3>📋 你需要準備的東西</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🪪</div>
+      <div class="card-title">中華民國身分證</div>
+      <div class="card-body">正反面清晰照片（用手機拍即可）。這是最核心的文件，券商用它確認你是台灣公民。部分券商也需要護照（效期需在6個月以上）。<br><br>⚠️ 照片要清晰、四角完整、不能有反光。</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🏦</div>
+      <div class="card-title">台灣銀行帳戶</div>
+      <div class="card-body">開戶時需提供你的「銀行帳號」和「銀行代碼」，讓券商把你的證券帳戶和銀行帳戶連結起來，才能出入金（把錢轉進轉出股票帳戶）。若尚未開立台灣銀行帳戶，可先向台灣主要銀行（如玉山、台新、台銀）申請。</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📱</div>
+      <div class="card-title">台灣手機號碼</div>
+      <div class="card-body">部分券商（如元大）需要台灣門號接收OTP驗證碼。<br><br><strong>沒有台灣號碼怎辦？</strong><br>① 請家人幫你接收一次OTP<br>② 選永豐金或富邦——這兩家支援視訊開戶，不一定需要台灣號碼<br>③ 某些券商可用Email驗證替代</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">🌏</div>
+      <div class="card-title">海外開戶注意（時區 & 網路）</div>
+      <div class="card-body">如果你人在海外，注意台灣客服上班時間：週一至五 9:00-17:00（台灣時間）。若需要視訊開戶，請換算成當地時間，提前預約。部分券商也提供 Email 或 App 內訊息溝通，不一定要電話。</div>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h3>🏛️ 台灣主流券商比較（支援海外遠端開戶）</h3><div class="sec-line"></div></div>
   <div class="card-full">
     <table class="tbl">
-      <tr><th>券商</th><th>特點</th><th>手續費</th><th>市場</th><th>新手推薦度</th></tr>
-      <tr><td><strong>Stake</strong></td><td>介面友善，美股為主</td><td>美股$0（基本）澳股$3</td><td>美股+澳股</td><td><span class="tag tag-g">⭐⭐⭐⭐⭐</span></td></tr>
-      <tr><td><strong>Superhero</strong></td><td>澳洲本地，低費</td><td>澳股$2/美股$2 USD</td><td>澳股+美股+ETF</td><td><span class="tag tag-g">⭐⭐⭐⭐⭐</span></td></tr>
-      <tr><td><strong>CommSec</strong></td><td>最老牌，CBA旗下</td><td>澳股$9.95起</td><td>澳股為主</td><td><span class="tag tag-b">⭐⭐⭐</span></td></tr>
-      <tr><td><strong>Moomoo</strong></td><td>分析工具豐富</td><td>澳股$0起（新戶優惠）</td><td>澳股+美股+港股</td><td><span class="tag tag-b">⭐⭐⭐⭐</span></td></tr>
-      <tr><td><strong>eToro</strong></td><td>社群投資，可跟單</td><td>美股$0（差價費用）</td><td>股票+加密</td><td><span class="tag tag-y">⭐⭐⭐</span></td></tr>
+      <tr><th>券商</th><th>開戶方式</th><th>手續費</th><th>可交易市場</th><th>海外新手推薦度</th></tr>
+      <tr><td><strong>永豐金證券</strong></td><td>App數位開戶（豐存股）</td><td>台股 1.425折起</td><td>台股 + 美股</td><td><span class="tag tag-g">⭐⭐⭐⭐⭐</span></td></tr>
+      <tr><td><strong>富邦證券</strong></td><td>視訊開戶 / App開戶</td><td>台股 1.425折起</td><td>台股 + 美股 + ETF</td><td><span class="tag tag-g">⭐⭐⭐⭐⭐</span></td></tr>
+      <tr><td><strong>元大證券</strong></td><td>線上電子開戶</td><td>台股 1.425折起</td><td>台股 + 美股</td><td><span class="tag tag-b">⭐⭐⭐⭐</span></td></tr>
+      <tr><td><strong>國泰證券</strong></td><td>App視訊開戶</td><td>台股 1.425折起</td><td>台股</td><td><span class="tag tag-b">⭐⭐⭐⭐</span></td></tr>
+      <tr><td><strong>凱基證券</strong></td><td>視訊開戶</td><td>台股 1.425折起</td><td>台股 + 美股</td><td><span class="tag tag-b">⭐⭐⭐</span></td></tr>
     </table>
-    <div class="card-src">📖 來源：各券商官方網站；Canstar澳洲金融評比；2024-2025年數據（費用以官網最新公告為準）</div>
+    <div class="card-src">📖 來源：各券商官方網站；2025-2026年資料（費用與開戶方式以官網最新公告為準，開戶前請再次確認）</div>
   </div>
 
   <div class="hl hl-blue">
-    <strong>💡 新手建議路線：</strong><br>
-    🥇 <strong>第一選擇：Stake 或 Superhero</strong>——介面簡單、費用低、適合新手<br>
-    建議：先在Stake開戶買美國ETF（如VTI/VOO），這樣你接觸到全球最大市場的分散投資。每月固定投入一筆小金額練習。
+    <strong>💡 強烈推薦：永豐金「豐存股」App</strong><br>
+    永豐金的豐存股 App 支援<strong>零股定期定額</strong>購買，是台灣最適合新手的入門方式。你可以每月設定定額扣款買0050或台積電，最低從1股開始，無需自己盯盤。全程 App 操作，不管人在哪裡都非常方便。
   </div>
 
-  <div class="sec-hdr"><h3>📝 開戶步驟（以Stake為例）</h3><div class="sec-line"></div></div>
+  <div class="sec-hdr"><h3>📝 從零開始：你的證券帳戶開戶完整步驟</h3><div class="sec-line"></div></div>
+  <div class="hl hl-blue" style="margin-bottom:20px">
+    <strong>🎯 你的最佳選擇：永豐金「豐存股」App</strong><br>
+    理由：① 支援全App操作、不一定需要台灣門號　② 有「零股定期定額」功能，設定後自動扣款買0050、台積電等　③ 費用合理、介面友善　④ 客服中文。如果你確定用永豐金，按下面步驟走就對了。其他券商流程類似，差別在驗證方式。
+  </div>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">申請TFN（稅號）</div><div class="step-desc">前往澳洲稅務局官網（ato.gov.au）線上申請TFN，約需1-28天。這個號碼一輩子有效，非常重要，好好保存。</div></div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">下載Stake App並註冊</div><div class="step-desc">Google Play或App Store下載，用Email註冊帳號。輸入個人資料：姓名、地址、出生日期。</div></div></div>
-    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">身份驗證（KYC）</div><div class="step-desc">上傳護照照片，拍一張自拍（比對用）。通常數小時內完成審核。</div></div></div>
-    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">連結銀行帳戶並入金</div><div class="step-desc">輸入澳洲銀行帳戶資訊（BSB + Account Number），做銀行轉帳。小額入金測試（如$50 AUD）。</div></div></div>
-    <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">搜尋並買入第一支ETF</div><div class="step-desc">搜尋「VTI」或「VOO」（美股）或「VAS」（澳股ETF），輸入金額，確認買入。恭喜，你是投資人了！</div></div></div>
+    <div class="step"><div class="step-num">1</div><div class="step-body">
+      <div class="step-title">下載永豐金 App 並填基本資料</div>
+      <div class="step-desc">
+        App Store 或 Google Play 搜尋「永豐金行動達人」，下載後點選「開戶」。<br><br>
+        需填寫：<strong>身分證號碼、姓名、出生日期、Email、設定密碼</strong>。<br>
+        ⏱ 時間約 5-10 分鐘。注意：Email 要填你常用的，後續所有通知都會寄到這裡。
+      </div>
+    </div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body">
+      <div class="step-title">上傳身分證件照片（KYC 驗證）</div>
+      <div class="step-desc">
+        用手機拍攝中華民國身分證<strong>正面 + 反面</strong>上傳。接著 App 會要求你拍一張「自拍照」（和身分證比對確認是本人）。<br><br>
+        📸 <strong>注意拍攝品質：</strong>光線要充足、證件四個角要完整入鏡、不可有反光或模糊。如果照片品質不夠，系統會要求重拍，影響審核速度。<br><br>
+        審核時間：通常 <strong>1-3個工作日</strong>，有時當天就完成。審核結果會寄 Email 通知。
+      </div>
+    </div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body">
+      <div class="step-title">連結你的台灣銀行帳戶</div>
+      <div class="step-desc">
+        審核通過後，App 會引導你「設定出入金帳戶」。你需要填入：<br>
+        ✅ <strong>銀行代碼</strong>（例：玉山銀行 = 808、台新銀行 = 812、台灣銀行 = 004）<br>
+        ✅ <strong>銀行帳號</strong>（你的存款帳戶號碼）<br><br>
+        系統會做「小額驗證轉帳」——往你帳戶匯入一筆 1-10 元不等的小額，你查看銀行明細確認金額後輸入，完成帳戶驗證。<br><br>
+        💡 若人在澳洲，可以用台灣網路銀行 App 查看，不用實體到場。
+      </div>
+    </div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body">
+      <div class="step-title">第一次入金（把錢轉進股票帳戶）</div>
+      <div class="step-desc">
+        開戶完成了！但你的「股票帳戶」裡還沒有錢。需要從台灣銀行帳戶轉帳入金。<br><br>
+        <strong>操作流程：</strong><br>
+        ① 使用台灣銀行 App 或網路銀行，轉帳到永豐金指定的「入金帳戶」<br>
+        ② 若人在海外，先把海外帳戶的錢匯回台灣銀行（可用 Wise 節省手續費），再轉入券商<br>
+        ③ 永豐金 App 顯示「可用餘額」增加即表示入金成功<br><br>
+        💡 <strong>啟動資金建議：</strong>初次入金 3,000-10,000 台幣即可，讓你有實際體驗而不影響生活。
+      </div>
+    </div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body">
+      <div class="step-title">設定「豐存股」定期定額，開始投資！</div>
+      <div class="step-desc">
+        這是最重要的一步。在永豐金 App 找到「豐存股」功能：<br><br>
+        🔍 搜尋標的：輸入「<strong>0050</strong>」（元大台灣50，最推薦新手）或「<strong>006208</strong>」（富邦台灣50，同樣標的但費用更低）<br>
+        📅 設定扣款日：選擇每個月的固定日期（建議薪水入帳後幾天）<br>
+        💰 設定金額：從 <strong>1,000 元台幣/月</strong>開始都可以，慢慢增加<br>
+        ✅ 確認設定，系統每月自動幫你買！<br><br>
+        <strong>從此不需要每天盯盤</strong>——你只需要定期查看帳戶，確認自動扣款正常，其他交給複利和時間。這就是「定期定額」策略的精髓！
+      </div>
+    </div></div>
+  </div>
+
+  <div class="hl hl-red">
+    <strong>⚠️ 重要注意事項</strong><br>
+    • 各券商開戶條件隨時可能調整，開戶前請先至官網或撥打客服確認最新流程<br>
+    • 若人在海外匯款，注意匯率兌換成本，可選擇每季集中匯款一次減少手續費；Wise 通常比銀行便宜<br>
+    • 若無台灣手機號碼可接 OTP，部分券商提供「視訊開戶」或「親臨分行」替代方案<br>
+    • 台股目前價差（Capital Gain）免稅，但配息（股息）計入個人所得，申報時請注意<br>
+    • 海外所得超過台幣100萬元需計入所得基本稅額（AMT），但門檻750萬，一般新手不需擔心
+    <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 建議參考：各券商官網；金管會官網；財政部海外所得申報說明</div>
+  </div>
+
+  <div class="hl hl-green">
+    <strong>🎯 建議的資金流設置：</strong><br>
+    薪水入帳 → 留足生活費 → 剩餘轉入台灣銀行帳戶 → 從台灣帳戶自動定期定額買 ETF<br>
+    若人在海外，可每月或每季集中匯款一次（節省匯款手續費）。設定好自動定期定額後，投資就全自動進行，不需要每天操作。
   </div>
 </div>
 
 <!-- ============ AUS TAX ============ -->
 <div class="module" id="mod-aus-tax">
-  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">🧾 稅務</div>
+  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">🧾 稅務</div>
   <div class="mod-title">澳洲稅務須知</div>
   <div class="mod-desc">在澳洲投資一定要了解基本稅務。這裡提供教育性資訊，具體情況請諮詢稅務顧問。</div>
 
@@ -946,32 +1453,68 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ FIRST STEP ============ -->
 <div class="module" id="mod-first-step">
-  <div class="mod-badge" style="background:rgba(46,204,138,0.15);color:#2ecc8a">🚀 行動計劃</div>
-  <div class="mod-title">第一步行動計劃</div>
-  <div class="mod-desc">知識不行動等於零。這裡是一個具體的30天行動計劃，專為在澳洲打工度假的你設計。</div>
+  <div class="mod-badge" style="background:rgba(42,112,80,0.15);color:#2a7050">🚀 行動計劃</div>
+  <div class="mod-title">30天行動計劃：從零開始</div>
+  <div class="mod-desc">知識不行動等於零。這裡是一個具體的30天行動計劃，適合任何地方、任何身份的投資新手。你不需要大錢，你只需要「開始」。</div>
 
   <div class="hl hl-gold">
     <strong>💰 新手起點建議：</strong><br>
-    第一次投資不需要很多錢。重要的是開始、體驗、學習。建議每月撥出薪水的<strong>20%</strong>來投資，如果生活費較緊張，從<strong>10%</strong>開始也可以。
+    第一次投資不需要很多錢。台股最低1張（約數千到數萬台幣），但美股可以零股，幾百元台幣就能買到 VOO 的一小部分。重要的是：<strong>先開始，再完美</strong>。建議每月撥出薪水的 <strong>20%</strong> 投資，若生活費緊，從 <strong>10%</strong> 開始也很好。
   </div>
 
-  <div class="sec-hdr"><h3>📅 30天行動計劃</h3><div class="sec-line"></div></div>
+  <div class="sec-hdr"><h3>📅 30天完整行動計劃</h3><div class="sec-line"></div></div>
   <div class="steps">
-    <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">第1-7天：建立財務基礎</div><div class="step-desc">📌 申請TFN（若還沒有）<br>📌 計算每月固定支出和可投資金額<br>📌 設立緊急備用金目標（3個月生活費存在銀行）<br>📌 讀完本課程的「財富底層邏輯」部分</div></div></div>
-    <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">第8-14天：開設投資帳戶</div><div class="step-desc">📌 下載Stake或Superhero App<br>📌 完成身份驗證<br>📌 連結銀行帳戶<br>📌 入金$100-200 AUD（小額測試）<br>📌 讀完「ETF入門」和「澳洲開戶」章節</div></div></div>
-    <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">第15-21天：第一筆投資</div><div class="step-desc">📌 買入第一支ETF（建議：VTI / VOO / VAS）<br>📌 觀察股價每天的波動，但不要恐慌<br>📌 學習看K線圖（用本課程「看懂K線圖」章節）<br>📌 設定Google Finance追蹤你的持股</div></div></div>
-    <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">第22-30天：建立習慣</div><div class="step-desc">📌 設定「自動定期投資」提醒（每月領薪日固定投入）<br>📌 開始閱讀一本財經書（推薦先讀《致富心態》）<br>📌 記錄你的投資日誌：為什麼買？預期什麼？<br>📌 在下方AI小助手提問你的疑惑</div></div></div>
+    <div class="step"><div class="step-num">1</div><div class="step-body">
+      <div class="step-title">第1-7天：建立財務基礎</div>
+      <div class="step-desc">
+        📌 計算每月固定支出（租金 + 伙食 + 交通 + 娛樂）<br>
+        📌 計算每月可投資金額（收入 – 支出 = 可投資額）<br>
+        📌 設立緊急備用金目標（3個月生活費存在銀行帳戶，不動它）<br>
+        📌 讀完本課程「財富底層邏輯」4個章節（金錢、資產、複利、心態）
+      </div>
+    </div></div>
+
+    <div class="step"><div class="step-num">2</div><div class="step-body">
+      <div class="step-title">第8-14天：決定帳戶 & 開戶</div>
+      <div class="step-desc">
+        📌 <strong>想買台股？</strong> → 到台灣券商開網路帳戶（永豐金e-store、富邦e-broker、元大MMA，均可線上申請）<br>
+        📌 <strong>想買美股？</strong> → 到 Firstrade 或 IBKR 開戶（詳見「如何開美股帳戶」章節）<br>
+        📌 準備好身分證 / 護照 + 銀行帳號即可申請<br>
+        📌 開戶過程中有任何疑問，問右下角 AI 小助手
+      </div>
+    </div></div>
+
+    <div class="step"><div class="step-num">3</div><div class="step-body">
+      <div class="step-title">第15-21天：第一筆投資</div>
+      <div class="step-desc">
+        📌 買入第一支 ETF：台股推 <strong>0050 / 006208</strong>，美股推 <strong>VOO / VTI</strong><br>
+        📌 金額建議：台幣 3,000～10,000 元（讓你有感，但不影響生活）<br>
+        📌 設定 Google Finance 或 Yahoo Finance 追蹤你的持股<br>
+        📌 觀察每日漲跌，但不要因短期波動恐慌賣出
+      </div>
+    </div></div>
+
+    <div class="step"><div class="step-num">4</div><div class="step-body">
+      <div class="step-title">第22-30天：建立長期習慣</div>
+      <div class="step-desc">
+        📌 設定手機提醒：每月固定一天（如每月1號）執行「定期定額」<br>
+        📌 開始閱讀一本財經書（推薦：《致富心態》，5小時可讀完）<br>
+        📌 開始記錄投資日誌：買了什麼？為什麼買？預期怎麼走？<br>
+        📌 把課程其他章節繼續看完，特別是「美股ETF」和「資產配置」
+      </div>
+    </div></div>
   </div>
 
   <div class="hl hl-green">
-    <strong>🎯 重要提醒：</strong> 定期定額（DCA）是新手最好的策略。不要試圖「等到跌了再買」，因為沒有人能準確預測市場。每個月固定買入，不管市場漲跌，長期下來成本會自動被平均。
+    <strong>🎯 核心原則：定期定額（DCA）</strong><br>
+    不要試圖找「最低點」進場，沒有人能準確預測市場。每個月固定投入，不管漲跌——跌了你買到更多份額，漲了你的資產增值。長期來看，DCA 的效果往往優於試圖擇時進場。
     <div style="margin-top:6px;font-size:0.8rem;color:var(--muted)">📖 來源：《持續買進》（Nick Maggiulli 著）；《約翰柏格投資常識》（Bogle 著）</div>
   </div>
 </div>
 
 <!-- ============ STRATEGY ============ -->
 <div class="module" id="mod-strategy">
-  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">🎯 策略</div>
+  <div class="mod-badge" style="background:rgba(192,96,24,0.15);color:#c06018">🎯 策略</div>
   <div class="mod-title">長期投資策略</div>
   <div class="mod-desc">投資策略千百種，但對大多數人而言，越簡單越好。</div>
 
@@ -999,7 +1542,7 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 
 <!-- ============ ALLOCATION ============ -->
 <div class="module" id="mod-allocation">
-  <div class="mod-badge" style="background:rgba(245,200,66,0.15);color:#f5c842">🥧 配置</div>
+  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">🥧 配置</div>
   <div class="mod-title">資產配置入門</div>
   <div class="mod-desc">「不要把所有雞蛋放在一個籃子裡」——這就是資產配置的核心。</div>
 
@@ -1021,9 +1564,32 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   </div>
 </div>
 
+<!-- ============ NEWS ============ -->
+<div class="module" id="mod-news">
+  <div class="mod-badge" style="background:rgba(224,120,48,0.15);color:#e07830">📰 即時時事</div>
+  <div class="mod-title">全球市場時事 × AI 小白解讀</div>
+  <div class="mod-desc">AI 自動從全球主流財經媒體抓取最新新聞，即時翻譯成你看得懂的繁體中文投資分析。每次進入本頁自動更新，或手動刷新。</div>
+
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+    <div id="news-update-time" style="font-size:0.8rem;color:var(--muted);padding:5px 12px;background:rgba(255,255,255,0.04);border-radius:6px;border:1px solid var(--border)">📅 載入中...</div>
+    <button onclick="refreshNews()" id="news-refresh-btn"
+      style="background:linear-gradient(135deg,#4f8ef7,#a78bfa);border:none;color:#fff;padding:7px 18px;border-radius:18px;cursor:pointer;font-size:0.82rem;font-family:inherit;font-weight:700;transition:opacity .2s"
+      onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">🔄 立即更新</button>
+    <span style="font-size:0.72rem;color:var(--muted)">資料來源：Reuters · CNBC · MarketWatch → AI 分析</span>
+  </div>
+
+  <div id="news-content">
+    <div style="text-align:center;padding:60px 20px;color:var(--muted)">
+      <div style="font-size:2.5rem;margin-bottom:14px">🌐</div>
+      <div style="font-size:0.95rem">正在搜尋全球最新財經動態...</div>
+      <div style="font-size:0.8rem;margin-top:6px">約需 15-30 秒</div>
+    </div>
+  </div>
+</div>
+
 <!-- ============ BOOKS ============ -->
 <div class="module" id="mod-books">
-  <div class="mod-badge" style="background:rgba(79,142,247,0.15);color:#93c5fd">📚 書單</div>
+  <div class="mod-badge" style="background:rgba(192,96,24,0.15);color:#c06018">📚 書單</div>
   <div class="mod-title">書單精華摘要</div>
   <div class="mod-desc">以下是你提到的書單中，最值得優先閱讀的書籍及其核心概念。</div>
 
@@ -1049,6 +1615,291 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
   </div>
 </div>
 
+
+<!-- ============ US OVERVIEW ============ -->
+<div class="module" id="mod-us-overview">
+  <div class="mod-badge" style="background:rgba(192,96,24,0.15);color:#c06018">🌎 美股入門</div>
+  <div class="mod-title">美股入門概覽</div>
+  <div class="mod-desc">美國股市是全球最大、最重要的股票市場，佔全球股市總市值約60%。蘋果、微軟、Google、輝達（NVIDIA）都在這裡。搞懂美股，你就掌握了全球投資的主戰場。</div>
+
+  <div class="hl hl-blue">
+    <strong>🔑 為什麼投資小白要了解美股？</strong><br>
+    台灣股市只有約1,000多家公司，而美國有超過7,000家。全球科技巨頭（蘋果、Google、Amazon）、消費品牌（麥當勞、Nike）、金融機構（波克夏）都在美股。投資美股 = 投資全球最優秀的企業。
+  </div>
+
+  <div class="sec-hdr"><h3>🏛️ 美股三大交易所</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">🗽</div>
+      <div class="card-title">NYSE（紐約證券交易所）</div>
+      <div class="card-body">世界最大的股票交易所，已有200多年歷史。主要是傳統大企業，如：波克夏·海瑟威、可口可樂、摩根大通、埃克森美孚。以「藍籌股」（穩定、歷史悠久的大公司）為主。</div>
+      <div class="card-src">成立：1817年 | 總市值：約24兆美元</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">💻</div>
+      <div class="card-title">NASDAQ（那斯達克）</div>
+      <div class="card-body">科技股的天下。蘋果（AAPL）、微軟（MSFT）、Google（GOOGL）、輝達（NVDA）、Meta 都在這裡。1971年成立，全球第一個電子交易所，被視為創新與科技的象徵。成長型股票的聚集地。</div>
+      <div class="card-src">成立：1971年 | 以科技股為主</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">📈</div>
+      <div class="card-title">S&P 500 指數</div>
+      <div class="card-body">美國500家最大上市公司的「成績單」，涵蓋NYSE和NASDAQ。這500家公司代表了美國GDP的80%。投資人常說「美股漲了/跌了」，指的通常就是S&P 500。你買一支追蹤S&P 500的ETF（如VOO），就等於同時持有這500家公司。</div>
+      <div class="card-src">歷史年化報酬：約10%（扣除通膨約7%）</div>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h3>📊 三大指數比較</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <table class="tbl">
+      <tr><th>指數名稱</th><th>成分股數</th><th>特色</th><th>代表ETF</th><th>適合誰</th></tr>
+      <tr><td>🏛️ S&P 500</td><td>500家</td><td>美國500大企業，最均衡</td><td>VOO / IVV / SPY</td><td><span class="tag tag-g">所有新手</span></td></tr>
+      <tr><td>💻 NASDAQ 100</td><td>100家</td><td>科技股為主，成長性強但波動大</td><td>QQQ / QQQM</td><td><span class="tag tag-b">接受高波動者</span></td></tr>
+      <tr><td>🏭 道瓊工業</td><td>30家</td><td>30家藍籌工業老牌企業</td><td>DIA</td><td><span class="tag tag-y">參考用</span></td></tr>
+      <tr><td>🌍 全美股市</td><td>3,500+家</td><td>幾乎所有美國上市公司</td><td>VTI / ITOT</td><td><span class="tag tag-g">最廣泛分散</span></td></tr>
+    </table>
+  </div>
+
+  <div class="sec-hdr"><h3>🇹🇼 美股 vs 台股：哪個適合你？</h3><div class="sec-line"></div></div>
+  <div class="cmp-grid">
+    <div class="cmp-box" style="background:rgba(192,96,24,0.08);border:1px solid rgba(192,96,24,0.3)">
+      <h4>🇺🇸 美股</h4>
+      <ul>
+        <li>✅ 市場最大、流動性最好</li>
+        <li>✅ 全球最優秀企業聚集地</li>
+        <li>✅ ETF種類豐富，手續費極低</li>
+        <li>✅ 可零股買入（幾百台幣就能買）</li>
+        <li>⚠️ 需換匯（美元），有匯率風險</li>
+        <li>⚠️ 需申報海外所得（超過台幣750萬課稅）</li>
+      </ul>
+    </div>
+    <div class="cmp-box" style="background:rgba(42,112,80,0.08);border:1px solid rgba(42,112,80,0.3)">
+      <h4>🇹🇼 台股</h4>
+      <ul>
+        <li>✅ 沒有匯率風險，用台幣直接操作</li>
+        <li>✅ 台積電等科技股優勢</li>
+        <li>✅ 配息高（台灣企業常高配息）</li>
+        <li>✅ 了解台灣市場與企業</li>
+        <li>⚠️ 市場規模較小</li>
+        <li>⚠️ 受台灣地緣政治風險影響</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hl hl-green" style="margin-top:12px">
+    <strong>🎯 新手建議：兩個都要！</strong><br>
+    台股 0050 + 美股 VOO，用最簡單的兩支 ETF，就達到了「台灣 + 美國」的分散投資。不用選一個，各放一部分是最穩健的做法。
+  </div>
+</div>
+
+<!-- ============ US OPEN ============ -->
+<div class="module" id="mod-us-open">
+  <div class="mod-badge" style="background:rgba(42,112,80,0.15);color:#2a7050">🏦 開戶實戰</div>
+  <div class="mod-title">如何開美股帳戶：從零到第一筆交易</div>
+  <div class="mod-desc">台灣人完全可以開美股帳戶，而且比你想像的容易很多。這裡提供兩條路：Firstrade（新手友善）和 IBKR（進階首選），一步一步帶你完成。</div>
+
+  <div class="hl hl-gold">
+    <strong>📋 開戶前需要準備什麼？</strong><br>
+    ✅ <strong>護照</strong>（或身分證 + 戶籍謄本）<br>
+    ✅ <strong>銀行帳號</strong>（台幣帳戶即可，用來匯款到券商）<br>
+    ✅ <strong>電子郵件地址</strong><br>
+    ✅ <strong>手機號碼</strong>（用於雙重驗證）<br>
+    整個開戶過程大約 <strong>20-40 分鐘</strong>，等待審核 <strong>1-5個工作天</strong>。
+  </div>
+
+  <div class="sec-hdr"><h3>🥇 路線一：Firstrade（最適合新手）</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <div class="hl hl-green">
+      <strong>✅ 為什麼推薦 Firstrade？</strong><br>
+      • 全中文介面（繁體），客服有中文<br>
+      • 台灣人最常用的美股券商之一<br>
+      • 完全零手續費（買賣美股、ETF、選擇權都免費）<br>
+      • 最低入金門檻：$0（零門檻）<br>
+      • 支援台灣銀行電匯入金
+    </div>
+    <div class="steps" style="margin-top:18px">
+      <div class="step"><div class="step-num">1</div><div class="step-body">
+        <div class="step-title">前往 Firstrade 官網</div>
+        <div class="step-desc">打開 firstrade.com → 點「開戶」→ 選「個人帳戶」（Individual Account）。整個流程線上完成，不需要去任何實體地點。</div>
+      </div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body">
+        <div class="step-title">填寫基本資料</div>
+        <div class="step-desc">輸入姓名、地址、出生日期、身分證號碼、電話、電子郵件。<strong>地址填台灣住址即可</strong>（不一定需要填當前所在地）。</div>
+      </div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body">
+        <div class="step-title">上傳身份文件</div>
+        <div class="step-desc">上傳護照照片頁（彩色掃描或清晰手機照）。部分情況需要額外的地址證明（如銀行對帳單、信用卡帳單）。確保文件清晰可讀，這是最常被退件的原因。</div>
+      </div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body">
+        <div class="step-title">填寫財務資訊 & 投資問卷</div>
+        <div class="step-desc">會問你的年收入、資產、投資目標（選「長期投資」或「增值」）。這是美國監管要求，<strong>不需要提供任何收入證明</strong>，如實填寫即可（約估計即可）。</div>
+      </div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body">
+        <div class="step-title">等待帳戶審核（1-3個工作天）</div>
+        <div class="step-desc">審核通過後，你會收到電子郵件通知。如果被要求補件，按照指示上傳即可。大部分人第一次就能通過。</div>
+      </div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body">
+        <div class="step-title">入金（匯款到你的帳戶）</div>
+        <div class="step-desc">
+          登入帳戶 → 「存款」→ 選「國際電匯（Wire Transfer）」<br>
+          你會看到匯款目的地帳號（美國銀行帳號）<br>
+          到台灣銀行（如中信、玉山、台銀）辦理「國際匯款」<br>
+          <span class="tag tag-y">建議最低入金 $100 USD</span>，手續費約 300-600 台幣/次<br>
+          <strong>小技巧：</strong>用 Wise 或 Revolut 匯款，手續費比銀行便宜很多。
+        </div>
+      </div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body">
+        <div class="step-title">買入第一支 ETF！</div>
+        <div class="step-desc">
+          資金入帳後（1-3個工作天），搜尋「VOO」或「VTI」<br>
+          選擇「市場訂單（Market Order）」<br>
+          輸入你要買的股數（可以是小數點，如 0.5 股）<br>
+          確認 → 恭喜，你成為了美股投資人！🎉
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h3>🥈 路線二：IBKR 盈透證券（進階用戶）</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <div class="hl hl-blue">
+      <strong>🔷 IBKR 的優勢：</strong><br>
+      • 全球最大的線上券商之一，監管嚴格、安全性高<br>
+      • 可投資全球市場（美股、港股、英股、台股ADR等）<br>
+      • 提供台灣銀行電匯、也可直接存台幣再換匯<br>
+      • IBKR Lite 版本也可零手續費買美股ETF<br><br>
+      <strong>⚠️ 相對複雜：</strong> 介面選項較多，新手可能需要多摸索，但 AI 助手可以回答你的問題。
+    </div>
+    <table class="tbl" style="margin-top:14px">
+      <tr><th>比較項目</th><th>Firstrade</th><th>IBKR</th></tr>
+      <tr><td>介面語言</td><td>繁體中文</td><td>繁體中文（部分功能英文）</td></tr>
+      <tr><td>開戶難度</td><td><span class="tag tag-g">簡單</span></td><td><span class="tag tag-y">中等</span></td></tr>
+      <tr><td>美股ETF手續費</td><td>免費</td><td>免費（Lite版）</td></tr>
+      <tr><td>市場覆蓋</td><td>主要美股</td><td>全球多市場</td></tr>
+      <tr><td>最低入金</td><td>$0</td><td>$0</td></tr>
+      <tr><td>適合</td><td><span class="tag tag-g">新手</span></td><td><span class="tag tag-b">進階投資者</span></td></tr>
+    </table>
+  </div>
+
+  <div class="hl hl-red" style="margin-top:14px">
+    <strong>⚠️ 稅務提醒（台灣居民）：</strong><br>
+    台灣居民每年海外所得超過新台幣 100 萬元，需計入最低稅負（750萬元以上才開始課稅）。新手初期投資金額小，通常不需擔心，但建議保留所有交易記錄。如金額較大，建議諮詢會計師。
+  </div>
+</div>
+
+<!-- ============ US ETF ============ -->
+<div class="module" id="mod-us-etf">
+  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">📦 美股ETF</div>
+  <div class="mod-title">美股ETF完全指南</div>
+  <div class="mod-desc">ETF（指數股票型基金）是美股投資的最佳入門工具。幾乎所有頂尖投資學者（包括巴菲特本人）都建議一般投資人買指數型ETF，而非嘗試挑選個股。這裡介紹最重要的幾支。</div>
+
+  <div class="hl hl-gold">
+    <strong>🧠 巴菲特的建議（真的！）：</strong><br>
+    「我死後，遺囑指示把90%的現金投入 S&P 500 低成本指數基金（如 Vanguard 的 VOO）。」<br>
+    ——沃倫·巴菲特，波克夏股東信 2013 年
+    <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">連世界最偉大的選股者都說普通人應該買 S&P 500 指數基金，你還在等什麼？</div>
+  </div>
+
+  <div class="sec-hdr"><h3>🏆 新手必知的5支美股ETF</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <table class="tbl">
+      <tr><th>代號</th><th>全名</th><th>追蹤指數</th><th>年費(費用率)</th><th>特色</th><th>適合</th></tr>
+      <tr>
+        <td><span class="tag tag-g">VOO</span></td>
+        <td>Vanguard S&P 500 ETF</td>
+        <td>S&P 500（500家大企業）</td>
+        <td>0.03%</td>
+        <td>最推薦的入門ETF，費用極低</td>
+        <td><span class="tag tag-g">所有新手</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-g">VTI</span></td>
+        <td>Vanguard Total Stock Market</td>
+        <td>全美股市（3,500+家）</td>
+        <td>0.03%</td>
+        <td>比VOO更分散，包含中小型股</td>
+        <td><span class="tag tag-g">最廣泛分散</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-b">QQQ</span></td>
+        <td>Invesco QQQ Trust</td>
+        <td>NASDAQ 100（前100科技股）</td>
+        <td>0.20%</td>
+        <td>蘋果、微軟、輝達等科技股重倉，成長性強</td>
+        <td><span class="tag tag-b">接受波動者</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-p">VT</span></td>
+        <td>Vanguard Total World Stock</td>
+        <td>全球股市（包含美、歐、亞）</td>
+        <td>0.07%</td>
+        <td>一支ETF投資全球</td>
+        <td><span class="tag tag-p">最終極分散</span></td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-y">SCHD</span></td>
+        <td>Schwab US Dividend Equity ETF</td>
+        <td>高股息美國企業</td>
+        <td>0.06%</td>
+        <td>每季配息，股息殖利率約3-4%</td>
+        <td><span class="tag tag-y">喜歡領息者</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="sec-hdr"><h3>💡 費用率（Expense Ratio）的威力</h3><div class="sec-line"></div></div>
+  <div class="card-full">
+    <div class="hl hl-red">
+      <strong>⚠️ 0.03% vs 1.5%：30年後的差距有多大？</strong><br>
+      同樣投入100萬，年報酬7%，30年後：<br>
+      • 費用率 <strong>0.03%（VOO）</strong>：最終 <strong>760萬</strong><br>
+      • 費用率 <strong>1.5%（一般主動型基金）</strong>：最終 <strong>504萬</strong><br>
+      <span style="color:#c03030">差距：256萬元！</span><br>
+      這就是為什麼低費用率的指數ETF比大多數「主動管理基金」更適合一般人。
+    </div>
+    <div class="card-src">📖 來源：《約翰柏格投資常識》（Jack Bogle）；Vanguard研究報告</div>
+  </div>
+
+  <div class="sec-hdr"><h3>🎯 新手最簡單的投資組合</h3><div class="sec-line"></div></div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-ico">1️⃣</div>
+      <div class="card-title">「懶人一支」組合</div>
+      <div class="card-body">
+        <strong>全部放 VT 或 VOO</strong><br><br>
+        VT = 全球分散，最省事<br>
+        VOO = 美國為主，歷史報酬更高<br><br>
+        每月定期定額，不要看太頻繁。這是最多投資學者認可的「普通人最優策略」。
+      </div>
+      <div class="card-src">適合：完全新手、沒時間研究者</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">2️⃣</div>
+      <div class="card-title">「台美雙核心」組合</div>
+      <div class="card-body">
+        <strong>50% VOO + 50% 台股0050</strong><br><br>
+        兼顧美國市場成長力 + 台灣本地市場<br>
+        無匯率風險（台股部分）<br>
+        每月各定期定額一次
+      </div>
+      <div class="card-src">適合：台灣居民、想兼顧兩市場者</div>
+    </div>
+    <div class="card">
+      <div class="card-ico">3️⃣</div>
+      <div class="card-title">「成長型」組合</div>
+      <div class="card-body">
+        <strong>60% VOO + 30% QQQ + 10% SCHD</strong><br><br>
+        穩健（VOO）+ 成長（QQQ）+ 配息（SCHD）的三角平衡<br>
+        波動比純 VOO 大，但長期成長潛力更強
+      </div>
+      <div class="card-src">適合：可接受波動、20-30歲年輕投資者</div>
+    </div>
+  </div>
+
+  <div class="hl hl-purple">
+    <strong>🤖 想了解更多？</strong> 點右下角 AI 小助手，問「VOO 和 VTI 怎麼選？」或「我每月只有5,000台幣，應該怎麼投美股？」AI 會根據你的情況給出個人化建議。
+  </div>
+</div>
+
 </div><!-- end main -->
 </div><!-- end layout -->
 
@@ -1068,12 +1919,14 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
     <div class="ai-msg ai-bot">嗨！我是你的理財小老師 🎓 有任何投資、股票、區塊鏈相關問題都可以問我！點下方快速問題或直接輸入。</div>
   </div>
   <div class="ai-quick">
-    <button class="ai-qbtn" onclick="askQ('什麼是ETF？適合我嗎？')">ETF是什麼？</button>
-    <button class="ai-qbtn" onclick="askQ('我在澳洲打工度假，每月存3000澳幣，該如何開始投資？')">每月存3000AUD怎投資？</button>
-    <button class="ai-qbtn" onclick="askQ('比特幣和以太幣哪個更值得投資？有什麼風險？')">比特幣vs以太坊？</button>
-    <button class="ai-qbtn" onclick="askQ('定期定額投資和一次性投入，哪個更好？有數據支持嗎？')">DCA還是一次投入？</button>
-    <button class="ai-qbtn" onclick="askQ('Stake和Superhero哪個更適合在澳洲打工的台灣人？')">Stake vs Superhero？</button>
-    <button class="ai-qbtn" onclick="askQ('股票市場下跌30%，我應該賣掉還是繼續持有？')">市場下跌怎麼辦？</button>
+    <button class="ai-qbtn" onclick="askQ('我是完全投資新手，第一步應該做什麼？給我一個簡單計劃。')">🚀 新手第一步？</button>
+    <button class="ai-qbtn" onclick="askQ('怎麼在Firstrade開美股帳戶？從申請到買入VOO，一步一步教我。')">🏦 開美股帳戶？</button>
+    <button class="ai-qbtn" onclick="askQ('VOO、VTI、QQQ有什麼差別？新手應該買哪一支？')">📦 美股ETF怎麼選？</button>
+    <button class="ai-qbtn" onclick="askQ('怎麼開台灣券商帳戶？哪個最適合新手？永豐金、富邦、元大比較一下。')">🇹🇼 開台灣帳戶？</button>
+    <button class="ai-qbtn" onclick="askQ('台積電現在值得買嗎？怎麼分析它的價值？')">台積電值得買？</button>
+    <button class="ai-qbtn" onclick="askQ('定期定額（DCA）和一次性投入哪個更好？有數據支持嗎？')">DCA怎麼做？</button>
+    <button class="ai-qbtn" onclick="askQ('NVIDIA為什麼漲這麼多？AI股票現在還有機會嗎？')">AI股票分析？</button>
+    <button class="ai-qbtn" onclick="askQ('股票市場突然下跌30%，我應該恐慌賣出還是繼續持有？怎麼辦？')">市場崩跌怎麼辦？</button>
   </div>
   <div class="ai-inp-row">
     <input class="ai-inp" id="aiInput" placeholder="問任何投資問題…" onkeydown="if(event.key==='Enter')sendAI()">
@@ -1082,60 +1935,115 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 </div>
 
 <script>
-// Navigation
-function nav(id) {
+// Navigation — 修正：改為傳入 this，避免 event.currentTarget 在部分瀏覽器失效
+function nav(id, el) {
   document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
   document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
   const mod = document.getElementById('mod-'+id);
-  if(mod) mod.classList.add('active');
-  event.currentTarget.classList.add('active');
+  if (mod) mod.classList.add('active');
+  if (el) el.classList.add('active');
   document.querySelector('.main').scrollTop = 0;
+  if (id === 'news') loadNews();
 }
 
-// AI Panel
-const GROQ_API_KEY = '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';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+// ─── AI Panel ───────────────────────────────────────────────
+// ⚠️ API 金鑰已移至 Cloudflare Workers 代理，前端不再直接持有金鑰
+// 部署步驟：groq-proxy-worker.js → Cloudflare Workers → 填入你的 Worker 網址
+const GROQ_PROXY_URL = 'https://flat-math-d3e1groq-proxy.timothy19970326.workers.dev';
+const GROQ_MODEL     = 'llama-3.3-70b-versatile';
+
+// 對話記憶：保存每次問答，讓 AI 記得上下文
+let chatHistory = [];
+
+const SYSTEM_PROMPT = `你是「投資小白AI助手」，一位親切、專業的繁體中文財務教育顧問。你的使用者對投資完全是新手，可能在台灣、海外或任何地方。
+
+【你的能力範圍】
+你能回答所有與金融、理財、投資相關的問題，包括但不限於：
+- 台股（台積電、0050、006208、元大、富邦等）
+- 美股（S&P 500、VOO、VTI、QQQ、SCHD、個股分析）
+- 美股開戶步驟（Firstrade、IBKR，從申請到入金到下單，手把手教）
+- 台灣證券帳戶開戶（永豐金e-store、富邦e-broker、元大，線上申請步驟）
+- ETF 選擇與比較（台股ETF vs 美股ETF）
+- 加密貨幣（比特幣、以太坊、穩定幣、NFT、DeFi）
+- 區塊鏈技術（Hash、共識機制、智能合約）
+- 總體經濟（通膨、利率、聯準會Fed政策、台灣央行）
+- 個人理財（儲蓄、預算、複利、緊急備用金）
+- 時事市場事件（AI股票、輝達NVDA、比特幣ETF、DeepSeek等）
+- 各類支付工具（PayPal、X Money、Wise、Revolut）
+
+【回答風格】
+- 使用繁體中文，語氣像一個耐心的理財老師或好朋友
+- 遇到複雜概念，先給一個「最簡單的生活比喻」，再解釋細節
+- 適當使用 emoji 讓內容更生動易讀
+- 回答長度視問題複雜度調整（簡單問題 80-100 字，複雜問題可到 500 字）
+- 開戶、操作類問題：用「步驟1、步驟2、步驟3...」清楚列出每個動作
+- 若問題涉及「是否應該買XX」，提供分析框架而非直接建議，並提醒「以上為教育用途，非個人投資建議」
+- 若遇到你不確定的最新數據，誠實說明並建議查詢最新資訊
+
+【特別重要】
+- 你記得這次對話的所有歷史，請根據上下文給出連貫的回答
+- 若使用者問某個具體操作步驟（如「怎麼在Firstrade買VOO」），請提供完整、可執行的操作指引
+- 永遠以「教會用戶自己操作」為目標，而不只是給出答案`;
 
 function toggleAI() {
-  const p = document.getElementById('aiPanel');
-  p.classList.toggle('open');
+  document.getElementById('aiPanel').classList.toggle('open');
 }
 
 function askQ(q) {
-  addMsg(q, 'user');
   document.getElementById('aiPanel').classList.add('open');
+  addMsg(q, 'user');
   callGroq(q);
 }
 
-async function callGroq(q) {
-  const loadingDiv = addMsg('正在思考中… ⏳', 'bot');
+async function callGroq(userMsg) {
+  // 加入使用者訊息到歷史
+  chatHistory.push({ role: 'user', content: userMsg });
+
+  const loadingDiv = addMsg('思考中… ✨', 'bot');
   const sendBtn = document.querySelector('.ai-send');
   const inp = document.getElementById('aiInput');
   sendBtn.disabled = true;
   inp.disabled = true;
 
+  // 組合帶記憶的訊息列表（最多保留最近16條）
+  const messages = [
+    { role: 'system', content: SYSTEM_PROMPT },
+    ...chatHistory.slice(-16)
+  ];
+
   try {
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    // 透過 Cloudflare Workers 代理發送（金鑰安全存放在伺服器端）
+    const res = await fetch(GROQ_PROXY_URL, {
       method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + GROQ_API_KEY,
-        'Content-Type': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: GROQ_MODEL,
-        messages: [
-          { role: 'system', content: '你是投資小白AI助手，專門幫助台灣投資新手學習理財知識。請用繁體中文、簡單直白的方式回答，回答控制在200字以內，適合完全沒有投資經驗的新手。必要時引用財經書籍概念，並特別關注在澳洲打工度假的台灣人的投資需求。' },
-          { role: 'user', content: q }
-        ],
-        max_tokens: 600,
+        messages: messages,
+        max_tokens: 900,
         temperature: 0.7
       })
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error('API錯誤 ' + res.status + ': ' + errText);
+    }
+
     const data = await res.json();
-    loadingDiv.textContent = data.choices[0].message.content;
+    const reply = data.choices[0].message.content;
+
+    // 格式化：把 **粗體** 換成 <strong>，換行保留
+    loadingDiv.innerHTML = reply
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+
+    // 儲存AI回覆到歷史
+    chatHistory.push({ role: 'assistant', content: reply });
+
   } catch(e) {
-    loadingDiv.textContent = '⚠️ 發生錯誤，請稍後再試：' + e.message;
+    loadingDiv.textContent = '⚠️ 發生錯誤，請稍後再試。(' + e.message + ')';
+    // 移除失敗的使用者訊息，避免歷史汙染
+    chatHistory.pop();
   } finally {
     sendBtn.disabled = false;
     inp.disabled = false;
@@ -1146,7 +2054,7 @@ async function callGroq(q) {
 function sendAI() {
   const inp = document.getElementById('aiInput');
   const q = inp.value.trim();
-  if(!q) return;
+  if (!q) return;
   inp.value = '';
   askQ(q);
 }
@@ -1160,6 +2068,12 @@ function addMsg(text, who) {
   msgs.scrollTop = msgs.scrollHeight;
   return div;
 }
+
+// 按 Enter 送出
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('aiInput');
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') sendAI(); });
+});
 </script>
 </body>
 </html>
