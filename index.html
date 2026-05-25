@@ -156,61 +156,158 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 ::-webkit-scrollbar-track { background:transparent; }
 ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
 
-/* RESPONSIVE */
-@media(max-width:700px) { .sidebar{display:none} .main{padding:16px 14px 60px} .ai-panel{width:calc(100vw - 30px); right:15px} .cmp-grid{grid-template-columns:1fr} }
+/* ─── HAMBURGER MOBILE ─── */
+.hdr-hamburger { display:none; background:none; border:1px solid var(--border); border-radius:8px; cursor:pointer; padding:6px 10px; color:var(--text); font-size:1.3rem; flex-shrink:0; }
+.sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.38); z-index:299; }
+.sidebar-overlay.show { display:block; }
+
+/* ─── SEARCH ─── */
+.search-wrap { padding:8px 12px 4px; position:relative; }
+.search-wrap-inner { position:relative; }
+.search-ico { position:absolute; left:10px; top:50%; transform:translateY(-50%); font-size:0.85rem; pointer-events:none; }
+.search-inp { width:100%; background:rgba(0,0,0,0.05); border:1px solid var(--border); border-radius:18px; padding:6px 12px 6px 30px; font-size:0.8rem; color:var(--text); font-family:inherit; outline:none; }
+.search-inp:focus { border-color:var(--blue); }
+.search-inp::placeholder { color:var(--muted); }
+.search-results { position:absolute; left:0; right:0; top:calc(100% + 4px); background:var(--bg3); border:1.5px solid var(--border); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.12); z-index:400; max-height:260px; overflow-y:auto; display:none; }
+.search-results.show { display:block; }
+.search-result-item { padding:9px 14px; cursor:pointer; font-size:0.83rem; border-bottom:1px solid rgba(0,0,0,0.05); }
+.search-result-item:hover { background:rgba(192,96,24,0.07); }
+.search-result-item:last-child { border-bottom:none; }
+.srch-title { font-weight:700; color:var(--text); }
+.srch-prev { font-size:0.73rem; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.search-empty { padding:14px; text-align:center; color:var(--muted); font-size:0.83rem; }
+
+/* ─── PROGRESS ─── */
+.progress-wrap { padding:8px 14px 2px; }
+.progress-bar-bg { height:5px; background:var(--border); border-radius:3px; overflow:hidden; }
+.progress-bar-fill { height:5px; background:linear-gradient(90deg,#c06018,#e07830); border-radius:3px; transition:width .5s ease; width:0%; }
+.progress-label { font-size:0.68rem; color:var(--muted); margin-top:4px; text-align:right; }
+.sb-item .rd-chk { margin-left:auto; font-size:0.65rem; color:#2a7050; font-weight:700; opacity:0; transition:opacity .2s; }
+.sb-item.read .rd-chk { opacity:1; }
+
+/* ─── COLLAPSIBLE SIDEBAR GROUPS ─── */
+.sb-label { cursor:pointer; display:flex; align-items:center; justify-content:space-between; user-select:none; padding-right:16px !important; }
+.sb-label::after { content:'▾'; font-size:0.68rem; transition:transform .2s; }
+.sb-label.grp-closed::after { transform:rotate(-90deg); }
+.sb-group { overflow:hidden; transition:max-height .3s ease; }
+
+/* ─── MODULE FOOTER ─── */
+.mod-footer { margin-top:36px; padding:18px 0 0; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.mod-updated { font-size:0.72rem; color:var(--muted); }
+.mod-footer-right { display:flex; gap:8px; align-items:center; }
+.btn-share { background:rgba(192,96,24,0.09); border:1px solid rgba(192,96,24,0.25); color:#c06018; padding:7px 14px; border-radius:18px; font-size:0.78rem; font-weight:700; cursor:pointer; font-family:inherit; transition:all .15s; }
+.btn-share:hover { background:rgba(192,96,24,0.18); }
+.btn-next { background:linear-gradient(135deg,#c06018,#e07830); border:none; color:#fff; padding:8px 20px; border-radius:20px; font-size:0.82rem; font-weight:700; cursor:pointer; font-family:inherit; transition:opacity .2s; }
+.btn-next:hover { opacity:.85; }
+.btn-done { background:linear-gradient(135deg,#2a7050,#3a9060); border:none; color:#fff; padding:8px 20px; border-radius:20px; font-size:0.82rem; font-weight:700; cursor:pointer; font-family:inherit; }
+
+/* ─── AI ASK BANNER ─── */
+.ai-ask-banner { background:linear-gradient(135deg,rgba(192,96,24,0.07),rgba(224,120,48,0.04)); border:1.5px solid rgba(192,96,24,0.22); border-radius:12px; padding:18px 20px; margin:20px 0; }
+.ai-ask-banner h4 { font-size:1rem; font-weight:800; margin-bottom:6px; color:var(--text); }
+.ai-ask-banner p { font-size:0.87rem; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+.ai-ask-row { display:flex; gap:8px; flex-wrap:wrap; }
+.ai-ask-btn { background:linear-gradient(135deg,#c06018,#e07830); border:none; color:#fff; padding:8px 16px; border-radius:18px; font-size:0.82rem; font-weight:700; cursor:pointer; font-family:inherit; transition:opacity .2s; }
+.ai-ask-btn:hover { opacity:.85; }
+
+/* ─── DARK MODE ─── */
+body.dark { --bg:#1c1208; --bg2:#221508; --bg3:#2a1c0c; --border:#4a3520; --text:#f0dfc0; --muted:#a08060; }
+.dark-toggle { background:rgba(0,0,0,0.06); border:1px solid var(--border); border-radius:16px; padding:4px 10px; cursor:pointer; font-size:0.75rem; color:var(--muted); font-family:inherit; transition:all .15s; white-space:nowrap; }
+.dark-toggle:hover { border-color:var(--blue); color:var(--text); }
+
+/* ─── SHARE TOAST ─── */
+.share-toast { position:fixed; bottom:92px; left:50%; transform:translateX(-50%); background:#2a7050; color:#fff; padding:9px 22px; border-radius:22px; font-size:0.83rem; font-weight:700; z-index:600; opacity:0; transition:opacity .3s; pointer-events:none; white-space:nowrap; }
+.share-toast.show { opacity:1; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:700px) {
+  .hdr-hamburger { display:flex; }
+  .sidebar { display:none; position:fixed; left:0; top:0; height:100vh; z-index:300; width:260px; box-shadow:6px 0 24px rgba(0,0,0,0.18); }
+  .sidebar.mob-open { display:flex; flex-direction:column; animation:slideIn .22s ease; }
+  @keyframes slideIn { from{transform:translateX(-260px)} to{transform:translateX(0)} }
+  .main { padding:16px 14px 60px; }
+  .ai-panel { width:calc(100vw - 24px); right:12px; }
+  .cmp-grid { grid-template-columns:1fr; }
+  .hdr-disclaimer { display:none; }
+}
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
 <div class="hdr">
+  <button class="hdr-hamburger" onclick="toggleMobileMenu()" aria-label="選單">☰</button>
   <div class="hdr-logo">💰</div>
   <div>
     <div class="hdr-title">投資小白完全指南</div>
-    <div class="hdr-sub">理財 × 股票 × 美股 × 區塊鏈 — 投資小白的第一堂課</div>
+    <div class="hdr-sub">理財 × 台股 × 美股 × 區塊鏈 — 新手的第一堂課</div>
   </div>
   <div class="hdr-disclaimer">⚠️ 本課程為教育用途，非個人投資建議。投資前請諮詢專業顧問。</div>
+  <button class="dark-toggle" id="darkToggle" onclick="toggleDark()">🌙 深色</button>
 </div>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileMenu()"></div>
 
 <div class="layout">
 <!-- SIDEBAR -->
-<div class="sidebar">
-  <div class="sb-label">開始學習</div>
-  <div class="sb-item active" onclick="nav('home',this)"><span class="ico">🏠</span>首頁總覽</div>
+<div class="sidebar" id="sidebar">
+  <!-- 學習進度條 -->
+  <div class="progress-wrap">
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div class="progress-label"><span id="progressCount">0</span> / <span id="progressTotal">20</span> 章節完成</div>
+  </div>
+  <!-- 搜尋 -->
+  <div class="search-wrap">
+    <div class="search-wrap-inner">
+      <span class="search-ico">🔍</span>
+      <input class="search-inp" id="searchInp" placeholder="搜尋章節內容..." oninput="doSearch(this.value)" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
 
-  <div class="sb-label">財富底層邏輯</div>
-  <div class="sb-item" onclick="nav('money',this)"><span class="ico">💡</span>金錢是什麼</div>
-  <div class="sb-item" onclick="nav('asset',this)"><span class="ico">⚖️</span>資產 vs 負債</div>
-  <div class="sb-item" onclick="nav('compound',this)"><span class="ico">📈</span>複利的魔法</div>
-  <div class="sb-item" onclick="nav('mindset',this)"><span class="ico">🧠</span>財富心態</div>
+  <div class="sb-item active" onclick="nav('home',this)" data-id="home"><span class="ico">🏠</span>首頁總覽<span class="rd-chk">✓</span></div>
 
-  <div class="sb-label">台股入門</div>
-  <div class="sb-item" onclick="nav('stock-basic',this)"><span class="ico">📊</span>股票基礎概念</div>
-  <div class="sb-item" onclick="nav('market',this)"><span class="ico">🏛️</span>市場如何運作</div>
-  <div class="sb-item" onclick="nav('etf',this)"><span class="ico">🧺</span>ETF vs 個股</div>
-  <div class="sb-item" onclick="nav('chart',this)"><span class="ico">🕯️</span>看懂K線圖</div>
-  <div class="sb-item" onclick="nav('fundamental',this)"><span class="ico">🔍</span>基本面分析</div>
+  <div class="sb-label" onclick="toggleGroup(this)">🌱 財富底層邏輯</div>
+  <div class="sb-group" id="grp-base">
+    <div class="sb-item" onclick="nav('money',this)" data-id="money"><span class="ico">💡</span>金錢是什麼<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('asset',this)" data-id="asset"><span class="ico">⚖️</span>資產 vs 負債<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('compound',this)" data-id="compound"><span class="ico">📈</span>複利的魔法<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('mindset',this)" data-id="mindset"><span class="ico">🧠</span>財富心態<span class="rd-chk">✓</span></div>
+  </div>
 
-  <div class="sb-label">🇺🇸 美股入門（新增）</div>
-  <div class="sb-item" onclick="nav('us-overview',this)"><span class="ico">🌎</span>美股入門概覽</div>
-  <div class="sb-item" onclick="nav('us-open',this)"><span class="ico">🏦</span>如何開美股帳戶</div>
-  <div class="sb-item" onclick="nav('us-etf',this)"><span class="ico">📦</span>美股ETF完全指南</div>
+  <div class="sb-label" onclick="toggleGroup(this)">📊 台股世界</div>
+  <div class="sb-group" id="grp-tw">
+    <div class="sb-item" onclick="nav('stock-basic',this)" data-id="stock-basic"><span class="ico">📊</span>股票基礎概念<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('market',this)" data-id="market"><span class="ico">🏛️</span>市場如何運作<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('etf',this)" data-id="etf"><span class="ico">🧺</span>ETF vs 個股<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('chart',this)" data-id="chart"><span class="ico">🕯️</span>看懂K線圖<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('fundamental',this)" data-id="fundamental"><span class="ico">🔍</span>基本面分析<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('aus-open',this)" data-id="aus-open"><span class="ico">🇹🇼</span>開台灣投資帳戶<span class="rd-chk">✓</span></div>
+  </div>
 
-  <div class="sb-label">區塊鏈 &amp; 加密貨幣</div>
-  <div class="sb-item" onclick="nav('blockchain',this)"><span class="ico">🔗</span>區塊鏈底層邏輯</div>
-  <div class="sb-item" onclick="nav('crypto',this)"><span class="ico">₿</span>加密貨幣入門</div>
+  <div class="sb-label" onclick="toggleGroup(this)">🌎 美股世界</div>
+  <div class="sb-group" id="grp-us">
+    <div class="sb-item" onclick="nav('us-overview',this)" data-id="us-overview"><span class="ico">🌎</span>美股入門概覽<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('us-open',this)" data-id="us-open"><span class="ico">🏦</span>如何開美股帳戶<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('us-etf',this)" data-id="us-etf"><span class="ico">📦</span>美股ETF完全指南<span class="rd-chk">✓</span></div>
+  </div>
 
-  <div class="sb-label">帳戶開設實戰</div>
-  <div class="sb-item" onclick="nav('aus-open',this)"><span class="ico">🇹🇼</span>開台灣投資帳戶</div>
-  <div class="sb-item" onclick="nav('first-step',this)"><span class="ico">🚀</span>30天行動計劃</div>
+  <div class="sb-label" onclick="toggleGroup(this)">₿ 區塊鏈 &amp; 加密</div>
+  <div class="sb-group" id="grp-crypto">
+    <div class="sb-item" onclick="nav('blockchain',this)" data-id="blockchain"><span class="ico">🔗</span>區塊鏈底層邏輯<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('crypto',this)" data-id="crypto"><span class="ico">₿</span>加密貨幣入門<span class="rd-chk">✓</span></div>
+  </div>
 
-  <div class="sb-label">投資策略</div>
-  <div class="sb-item" onclick="nav('strategy',this)"><span class="ico">🎯</span>長期投資策略</div>
-  <div class="sb-item" onclick="nav('allocation',this)"><span class="ico">🥧</span>資產配置入門</div>
+  <div class="sb-label" onclick="toggleGroup(this)">🎯 投資策略</div>
+  <div class="sb-group" id="grp-strat">
+    <div class="sb-item" onclick="nav('strategy',this)" data-id="strategy"><span class="ico">🎯</span>長期投資策略<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('allocation',this)" data-id="allocation"><span class="ico">🥧</span>資產配置入門<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('first-step',this)" data-id="first-step"><span class="ico">🚀</span>30天行動計劃<span class="rd-chk">✓</span></div>
+  </div>
 
-  <div class="sb-label">延伸資源</div>
-  <div class="sb-item" onclick="nav('news',this)"><span class="ico">📰</span>2026市場時事</div>
-  <div class="sb-item" onclick="nav('books',this)"><span class="ico">📚</span>書單精華摘要</div>
+  <div class="sb-label" onclick="toggleGroup(this)">📚 延伸資源</div>
+  <div class="sb-group" id="grp-extra">
+    <div class="sb-item" onclick="nav('news',this)" data-id="news"><span class="ico">📰</span>2026市場時事<span class="rd-chk">✓</span></div>
+    <div class="sb-item" onclick="nav('books',this)" data-id="books"><span class="ico">📚</span>書單精華摘要<span class="rd-chk">✓</span></div>
+  </div>
 </div>
 
 <!-- MAIN -->
@@ -220,10 +317,23 @@ body { font-family: -apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;
 <div class="module active" id="mod-home">
   <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">👋 歡迎</div>
   <div class="mod-title">歡迎開始你的理財之旅！</div>
-  <div class="mod-desc">這裡是你的理財啟蒙課程。從最底層的金錢邏輯開始，一步步帶你認識台股、美股、區塊鏈，並提供完整的「台灣帳戶 & 美股帳戶開戶」實戰指南。不管你在哪裡，都能開始你的投資之旅。</div>
+  <div class="mod-desc">專為投資小白設計的完整理財課程。從金錢的底層邏輯出發，帶你認識台股、美股、ETF、區塊鏈。20個章節，循序漸進，隨時可以問 AI 小助手（右下角），開戶步驟、ETF比較、加密貨幣——全都問得到。</div>
+
+  <!-- 學習進度卡 -->
+  <div id="home-progress-card" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:18px 0;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <div style="font-size:2.2rem">📚</div>
+    <div style="flex:1;min-width:160px">
+      <div style="font-weight:700;font-size:0.95rem;margin-bottom:6px">你的學習進度</div>
+      <div style="background:var(--border);border-radius:4px;height:8px;overflow:hidden;margin-bottom:5px">
+        <div id="homeProgressFill" style="height:8px;background:linear-gradient(90deg,#c06018,#e07830);border-radius:4px;width:0%;transition:width .5s"></div>
+      </div>
+      <div style="font-size:0.8rem;color:var(--muted)">已完成 <span id="homeProgressCount" style="color:#c06018;font-weight:700">0</span> / 20 章節</div>
+    </div>
+    <button onclick="navById('money')" style="background:linear-gradient(135deg,#c06018,#e07830);border:none;color:#fff;padding:10px 20px;border-radius:20px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">繼續學習 →</button>
+  </div>
 
   <div class="hl hl-gold">
-    <strong>🌱 給完全新手的話：</strong> 投資沒有捷徑，但有正確的路。這套課程是從數十本頂尖財經書籍的核心精華提煉而成，幫助你建立正確的思維框架，而不只是背公式。右下角有AI小助手，隨時可以問問題。
+    <strong>🌱 給完全新手的話：</strong> 投資沒有捷徑，但有正確的路。這套課程從數十本頂尖財經書籍提煉精華，幫你建立正確思維框架。遇到「如何開戶」、「ETF怎麼買」等實際操作問題，點右下角 🤖 問 AI 助手，它會一步步帶你做。
   </div>
 
   <div class="sec-hdr"><h3>📍 學習路線圖</h3><div class="sec-line"></div></div>
@@ -1328,10 +1438,21 @@ document.head.appendChild(_newsStyle);
     永豐金的豐存股 App 支援<strong>零股定期定額</strong>購買，是台灣最適合新手的入門方式。你可以每月設定定額扣款買0050或台積電，最低從1股開始，無需自己盯盤。全程 App 操作，不管人在哪裡都非常方便。
   </div>
 
-  <div class="sec-hdr"><h3>📝 從零開始：你的證券帳戶開戶完整步驟</h3><div class="sec-line"></div></div>
+  <!-- AI 助手引導：台灣開戶步驟 -->
+  <div class="ai-ask-banner">
+    <h4>🤖 開戶流程？讓 AI 助手一步步帶你做！</h4>
+    <p>台灣券商的App和開戶流程每隔幾個月都可能更新介面。AI 助手整合了永豐金、富邦、元大最新的開戶流程，能根據你的狀況（人在台灣/海外、有無台灣號碼等）即時給出最準確的步驟。</p>
+    <div class="ai-ask-row">
+      <button class="ai-ask-btn" onclick="askQ('我想開永豐金豐存股帳戶買台股，一步一步教我，我是完全新手。')">🇹🇼 永豐金開戶教學</button>
+      <button class="ai-ask-btn" onclick="askQ('我人在海外，可以開台灣券商帳戶嗎？怎麼開？需要準備什麼？')">🌏 海外遠端開戶</button>
+      <button class="ai-ask-btn" onclick="askQ('台灣帳戶開好了，怎麼買0050？怎麼設定定期定額？')">📈 買第一支台股ETF</button>
+    </div>
+  </div>
+
+  <div class="sec-hdr"><h3>📝 開戶前須知：完整流程概覽</h3><div class="sec-line"></div></div>
   <div class="hl hl-blue" style="margin-bottom:20px">
-    <strong>🎯 你的最佳選擇：永豐金「豐存股」App</strong><br>
-    理由：① 支援全App操作、不一定需要台灣門號　② 有「零股定期定額」功能，設定後自動扣款買0050、台積電等　③ 費用合理、介面友善　④ 客服中文。如果你確定用永豐金，按下面步驟走就對了。其他券商流程類似，差別在驗證方式。
+    <strong>🎯 新手最推薦：永豐金「豐存股」App</strong><br>
+    理由：① 支援全App操作 ② 有「零股定期定額」功能（自動扣款買0050/台積電等）③ 費用合理、介面友善 ④ 客服全中文。開戶後只需設定定期定額，系統自動幫你買，完全不需要盯盤。
   </div>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div class="step-body">
@@ -1398,56 +1519,6 @@ document.head.appendChild(_newsStyle);
     <strong>🎯 建議的資金流設置：</strong><br>
     薪水入帳 → 留足生活費 → 剩餘轉入台灣銀行帳戶 → 從台灣帳戶自動定期定額買 ETF<br>
     若人在海外，可每月或每季集中匯款一次（節省匯款手續費）。設定好自動定期定額後，投資就全自動進行，不需要每天操作。
-  </div>
-</div>
-
-<!-- ============ AUS TAX ============ -->
-<div class="module" id="mod-aus-tax">
-  <div class="mod-badge" style="background:rgba(154,86,14,0.15);color:#9a560e">🧾 稅務</div>
-  <div class="mod-title">澳洲稅務須知</div>
-  <div class="mod-desc">在澳洲投資一定要了解基本稅務。這裡提供教育性資訊，具體情況請諮詢稅務顧問。</div>
-
-  <div class="hl hl-red">
-    <strong>⚠️ 免責聲明：</strong> 以下為一般性教育資訊，稅法每年可能變動。你的實際稅務情況可能因簽證類型、居住時間等因素而不同。建議諮詢澳洲專業稅務顧問（Tax Agent）。
-  </div>
-
-  <div class="card-grid">
-    <div class="card">
-      <div class="card-ico">📊</div>
-      <div class="card-title">資本利得稅（CGT）</div>
-      <div class="card-body">
-        賣出股票若有獲利，需繳資本利得稅（視為收入計算）。<br><br>
-        <span class="tag tag-g">持有超過12個月</span>：享有50% CGT折扣（例：獲利$1000，只有$500計入應稅收入）<br>
-        <span class="tag tag-r">持有不足12個月</span>：全額獲利計入收入
-      </div>
-      <div class="card-src">📖 來源：澳洲ATO官網（ato.gov.au）</div>
-    </div>
-    <div class="card">
-      <div class="card-ico">💸</div>
-      <div class="card-title">股息稅務</div>
-      <div class="card-body">
-        收到股息（Dividend）需申報為收入。澳洲有「稅額抵免（Franking Credits）」制度——澳洲公司已繳的公司稅可以抵你的個人所得稅，避免雙重課稅。購買澳洲ETF（如VAS）比美國ETF可享有更多Franking Credits。
-      </div>
-      <div class="card-src">📖 來源：ATO官網；Moneysmart.gov.au</div>
-    </div>
-    <div class="card">
-      <div class="card-ico">🛂</div>
-      <div class="card-title">打工度假簽注意事項</div>
-      <div class="card-body">
-        Working Holiday Visa（417/462）持有人的稅率可能不同於澳洲居民。過去WHV holder被課較高稅率，相關法規有所調整。建議：開始投資前，先查詢ATO網站上針對Working Holiday Maker的最新稅率指引。
-      </div>
-      <div class="card-src">📖 來源：ATO Working Holiday Maker 稅務說明</div>
-    </div>
-    <div class="card">
-      <div class="card-ico">📅</div>
-      <div class="card-title">報稅時間</div>
-      <div class="card-body">
-        澳洲財政年度：7月1日至次年6月30日<br>
-        報稅截止：10月31日（自行報稅）<br>
-        可以使用myTax（ATO線上系統）或委託Tax Agent申報。所有收入（含股息、資本利得）都需要在年度報稅中申報。
-      </div>
-      <div class="card-src">📖 來源：ATO官網；ATO myTax說明</div>
-    </div>
   </div>
 </div>
 
@@ -1573,7 +1644,7 @@ document.head.appendChild(_newsStyle);
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap">
     <div id="news-update-time" style="font-size:0.8rem;color:var(--muted);padding:5px 12px;background:rgba(255,255,255,0.04);border-radius:6px;border:1px solid var(--border)">📅 載入中...</div>
     <button onclick="refreshNews()" id="news-refresh-btn"
-      style="background:linear-gradient(135deg,#4f8ef7,#a78bfa);border:none;color:#fff;padding:7px 18px;border-radius:18px;cursor:pointer;font-size:0.82rem;font-family:inherit;font-weight:700;transition:opacity .2s"
+      style="background:linear-gradient(135deg,#c06018,#e07830);border:none;color:#fff;padding:7px 18px;border-radius:18px;cursor:pointer;font-size:0.82rem;font-family:inherit;font-weight:700;transition:opacity .2s"
       onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">🔄 立即更新</button>
     <span style="font-size:0.72rem;color:var(--muted)">資料來源：Reuters · CNBC · MarketWatch → AI 分析</span>
   </div>
@@ -1706,83 +1777,34 @@ document.head.appendChild(_newsStyle);
     整個開戶過程大約 <strong>20-40 分鐘</strong>，等待審核 <strong>1-5個工作天</strong>。
   </div>
 
-  <div class="sec-hdr"><h3>🥇 路線一：Firstrade（最適合新手）</h3><div class="sec-line"></div></div>
-  <div class="card-full">
-    <div class="hl hl-green">
-      <strong>✅ 為什麼推薦 Firstrade？</strong><br>
-      • 全中文介面（繁體），客服有中文<br>
-      • 台灣人最常用的美股券商之一<br>
-      • 完全零手續費（買賣美股、ETF、選擇權都免費）<br>
-      • 最低入金門檻：$0（零門檻）<br>
-      • 支援台灣銀行電匯入金
-    </div>
-    <div class="steps" style="margin-top:18px">
-      <div class="step"><div class="step-num">1</div><div class="step-body">
-        <div class="step-title">前往 Firstrade 官網</div>
-        <div class="step-desc">打開 firstrade.com → 點「開戶」→ 選「個人帳戶」（Individual Account）。整個流程線上完成，不需要去任何實體地點。</div>
-      </div></div>
-      <div class="step"><div class="step-num">2</div><div class="step-body">
-        <div class="step-title">填寫基本資料</div>
-        <div class="step-desc">輸入姓名、地址、出生日期、身分證號碼、電話、電子郵件。<strong>地址填台灣住址即可</strong>（不一定需要填當前所在地）。</div>
-      </div></div>
-      <div class="step"><div class="step-num">3</div><div class="step-body">
-        <div class="step-title">上傳身份文件</div>
-        <div class="step-desc">上傳護照照片頁（彩色掃描或清晰手機照）。部分情況需要額外的地址證明（如銀行對帳單、信用卡帳單）。確保文件清晰可讀，這是最常被退件的原因。</div>
-      </div></div>
-      <div class="step"><div class="step-num">4</div><div class="step-body">
-        <div class="step-title">填寫財務資訊 & 投資問卷</div>
-        <div class="step-desc">會問你的年收入、資產、投資目標（選「長期投資」或「增值」）。這是美國監管要求，<strong>不需要提供任何收入證明</strong>，如實填寫即可（約估計即可）。</div>
-      </div></div>
-      <div class="step"><div class="step-num">5</div><div class="step-body">
-        <div class="step-title">等待帳戶審核（1-3個工作天）</div>
-        <div class="step-desc">審核通過後，你會收到電子郵件通知。如果被要求補件，按照指示上傳即可。大部分人第一次就能通過。</div>
-      </div></div>
-      <div class="step"><div class="step-num">6</div><div class="step-body">
-        <div class="step-title">入金（匯款到你的帳戶）</div>
-        <div class="step-desc">
-          登入帳戶 → 「存款」→ 選「國際電匯（Wire Transfer）」<br>
-          你會看到匯款目的地帳號（美國銀行帳號）<br>
-          到台灣銀行（如中信、玉山、台銀）辦理「國際匯款」<br>
-          <span class="tag tag-y">建議最低入金 $100 USD</span>，手續費約 300-600 台幣/次<br>
-          <strong>小技巧：</strong>用 Wise 或 Revolut 匯款，手續費比銀行便宜很多。
-        </div>
-      </div></div>
-      <div class="step"><div class="step-num">7</div><div class="step-body">
-        <div class="step-title">買入第一支 ETF！</div>
-        <div class="step-desc">
-          資金入帳後（1-3個工作天），搜尋「VOO」或「VTI」<br>
-          選擇「市場訂單（Market Order）」<br>
-          輸入你要買的股數（可以是小數點，如 0.5 股）<br>
-          確認 → 恭喜，你成為了美股投資人！🎉
-        </div>
-      </div></div>
+  <!-- AI 助手引導：開戶步驟 -->
+  <div class="ai-ask-banner">
+    <h4>🤖 開戶步驟？直接問 AI 助手最準確！</h4>
+    <p>美股開戶步驟會隨券商更新而改變。AI 助手整合了最新的 Firstrade 和 IBKR 開戶指引，能根據你的狀況（人在台灣/海外、有無護照等）給出最即時的一步步操作說明，比固定文字更實用！</p>
+    <div class="ai-ask-row">
+      <button class="ai-ask-btn" onclick="askQ('我想開 Firstrade 美股帳戶，從頭到尾請一步一步教我，我是完全新手。')">🏦 Firstrade 開戶教學</button>
+      <button class="ai-ask-btn" onclick="askQ('IBKR 盈透證券怎麼開戶？我是台灣人，需要準備什麼文件？')">📊 IBKR 開戶教學</button>
+      <button class="ai-ask-btn" onclick="askQ('Firstrade 帳戶開好了，怎麼入金？怎麼買 VOO？一步一步教我。')">💰 入金 &amp; 買第一支ETF</button>
     </div>
   </div>
 
-  <div class="sec-hdr"><h3>🥈 路線二：IBKR 盈透證券（進階用戶）</h3><div class="sec-line"></div></div>
+  <div class="sec-hdr"><h3>📊 Firstrade vs IBKR：哪個適合你？</h3><div class="sec-line"></div></div>
   <div class="card-full">
-    <div class="hl hl-blue">
-      <strong>🔷 IBKR 的優勢：</strong><br>
-      • 全球最大的線上券商之一，監管嚴格、安全性高<br>
-      • 可投資全球市場（美股、港股、英股、台股ADR等）<br>
-      • 提供台灣銀行電匯、也可直接存台幣再換匯<br>
-      • IBKR Lite 版本也可零手續費買美股ETF<br><br>
-      <strong>⚠️ 相對複雜：</strong> 介面選項較多，新手可能需要多摸索，但 AI 助手可以回答你的問題。
-    </div>
-    <table class="tbl" style="margin-top:14px">
-      <tr><th>比較項目</th><th>Firstrade</th><th>IBKR</th></tr>
+    <table class="tbl">
+      <tr><th>比較項目</th><th>Firstrade</th><th>IBKR 盈透證券</th></tr>
       <tr><td>介面語言</td><td>繁體中文</td><td>繁體中文（部分功能英文）</td></tr>
-      <tr><td>開戶難度</td><td><span class="tag tag-g">簡單</span></td><td><span class="tag tag-y">中等</span></td></tr>
-      <tr><td>美股ETF手續費</td><td>免費</td><td>免費（Lite版）</td></tr>
-      <tr><td>市場覆蓋</td><td>主要美股</td><td>全球多市場</td></tr>
+      <tr><td>開戶難度</td><td><span class="tag tag-g">簡單 ⭐</span></td><td><span class="tag tag-y">中等</span></td></tr>
+      <tr><td>美股ETF手續費</td><td>完全免費</td><td>免費（Lite版）</td></tr>
+      <tr><td>市場覆蓋</td><td>主要美股</td><td>全球多市場（港股/英股/台股ADR）</td></tr>
       <tr><td>最低入金</td><td>$0</td><td>$0</td></tr>
-      <tr><td>適合</td><td><span class="tag tag-g">新手</span></td><td><span class="tag tag-b">進階投資者</span></td></tr>
+      <tr><td>最適合誰</td><td><span class="tag tag-g">新手首選</span></td><td><span class="tag tag-b">進階用戶</span></td></tr>
     </table>
+    <div class="card-src">📖 來源：Firstrade官網；IBKR官網；2026年最新資訊（以官網為準）</div>
   </div>
 
   <div class="hl hl-red" style="margin-top:14px">
     <strong>⚠️ 稅務提醒（台灣居民）：</strong><br>
-    台灣居民每年海外所得超過新台幣 100 萬元，需計入最低稅負（750萬元以上才開始課稅）。新手初期投資金額小，通常不需擔心，但建議保留所有交易記錄。如金額較大，建議諮詢會計師。
+    台灣居民每年海外所得超過新台幣 100 萬元，需計入最低稅負（750萬元以上才開始課稅）。新手初期投資金額通常不需擔心，但建議保留所有交易記錄。如金額較大，建議諮詢會計師或問 AI 助手。
   </div>
 </div>
 
@@ -1907,6 +1929,8 @@ document.head.appendChild(_newsStyle);
 <div class="ai-btn" onclick="toggleAI()" title="開啟AI小助手">🤖</div>
 
 <!-- AI PANEL -->
+<div class="share-toast" id="shareToast"></div>
+
 <div class="ai-panel" id="aiPanel">
   <div class="ai-hdr">
     <div class="ai-ava">🤖</div>
@@ -1935,25 +1959,247 @@ document.head.appendChild(_newsStyle);
 </div>
 
 <script>
-// Navigation — 修正：改為傳入 this，避免 event.currentTarget 在部分瀏覽器失效
+// ════════════════════════════════════════════════════════════════
+// 投資小白完全指南 — 核心 JS（v2.0）
+// 新功能：URL 路由 · 學習進度 · 搜尋 · 手機選單 · 分享 · 暗色模式
+// ════════════════════════════════════════════════════════════════
+
+// ─── 模組清單 ────────────────────────────────────────────────────
+const MODULE_ORDER = [
+  'home','money','asset','compound','mindset',
+  'stock-basic','market','etf','chart','fundamental','aus-open',
+  'us-overview','us-open','us-etf',
+  'blockchain','crypto',
+  'strategy','allocation','first-step',
+  'news','books'
+];
+const MODULE_LABELS = {
+  'home':'首頁總覽','money':'金錢是什麼','asset':'資產 vs 負債',
+  'compound':'複利的魔法','mindset':'財富心態','stock-basic':'股票基礎概念',
+  'market':'市場如何運作','etf':'ETF vs 個股','chart':'看懂K線圖',
+  'fundamental':'基本面分析','aus-open':'開台灣投資帳戶',
+  'us-overview':'美股入門概覽','us-open':'如何開美股帳戶',
+  'us-etf':'美股ETF完全指南','blockchain':'區塊鏈底層邏輯',
+  'crypto':'加密貨幣入門','strategy':'長期投資策略',
+  'allocation':'資產配置入門','first-step':'30天行動計劃',
+  'news':'2026市場時事','books':'書單精華摘要'
+};
+
+// ─── 導航（Nav）────────────────────────────────────────────────
 function nav(id, el) {
   document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
   document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
   const mod = document.getElementById('mod-'+id);
   if (mod) mod.classList.add('active');
-  if (el) el.classList.add('active');
+  if (el) {
+    el.classList.add('active');
+  } else {
+    const sbItem = document.querySelector(`.sb-item[data-id="${id}"]`);
+    if (sbItem) sbItem.classList.add('active');
+  }
   document.querySelector('.main').scrollTop = 0;
   if (id === 'news') loadNews();
+  history.pushState(null, '', '#' + id);  // URL 路由
+  markRead(id);
+  closeMobileMenu();
 }
 
-// ─── AI Panel ───────────────────────────────────────────────
-// ⚠️ API 金鑰已移至 Cloudflare Workers 代理，前端不再直接持有金鑰
-// 部署步驟：groq-proxy-worker.js → Cloudflare Workers → 填入你的 Worker 網址
+function navById(id) {
+  const sbItem = document.querySelector(`.sb-item[data-id="${id}"]`);
+  nav(id, sbItem);
+}
+
+// ─── 學習進度 ─────────────────────────────────────────────────
+const PROGRESS_KEY = 'iv_progress_v1';
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}'); } catch { return {}; }
+}
+function markRead(id) {
+  if (id === 'home') return;
+  const p = getProgress();
+  p[id] = true;
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+  updateProgressUI();
+}
+function updateProgressUI() {
+  const p = getProgress();
+  const trackable = MODULE_ORDER.filter(id => id !== 'home');
+  const done = trackable.filter(id => p[id]).length;
+  const total = trackable.length;
+  const pct = Math.round(done / total * 100);
+
+  ['progressFill','homeProgressFill'].forEach(elId => {
+    const el = document.getElementById(elId);
+    if (el) el.style.width = pct + '%';
+  });
+  ['progressCount','homeProgressCount'].forEach(elId => {
+    const el = document.getElementById(elId);
+    if (el) el.textContent = done;
+  });
+  const totalEl = document.getElementById('progressTotal');
+  if (totalEl) totalEl.textContent = total;
+
+  trackable.forEach(id => {
+    const item = document.querySelector(`.sb-item[data-id="${id}"]`);
+    if (item) item.classList.toggle('read', !!p[id]);
+  });
+}
+
+// ─── URL Hash 路由（頁面載入時）─────────────────────────────────
+function initHashRouting() {
+  const hash = location.hash.replace('#', '');
+  if (hash && MODULE_LABELS[hash]) navById(hash);
+  window.addEventListener('popstate', () => {
+    const h = location.hash.replace('#', '') || 'home';
+    if (MODULE_LABELS[h]) navById(h);
+  });
+}
+
+// ─── 搜尋 ────────────────────────────────────────────────────
+function doSearch(q) {
+  const results = document.getElementById('searchResults');
+  if (!q.trim()) { results.classList.remove('show'); return; }
+  const lq = q.toLowerCase();
+  const matches = [];
+  MODULE_ORDER.forEach(id => {
+    const mod = document.getElementById('mod-' + id);
+    if (!mod) return;
+    const text = mod.textContent.toLowerCase();
+    const title = MODULE_LABELS[id] || '';
+    if (title.includes(q) || text.includes(lq)) {
+      const idx = text.indexOf(lq);
+      const raw = mod.textContent;
+      const preview = idx > -1 ? '…' + raw.slice(Math.max(0,idx-15), idx+45).trim().replace(/\s+/g,' ') + '…' : '';
+      matches.push({ id, title, preview });
+    }
+  });
+  if (!matches.length) {
+    results.innerHTML = `<div class="search-empty">找不到「${q}」的相關內容</div>`;
+  } else {
+    results.innerHTML = matches.slice(0,7).map(m => `
+      <div class="search-result-item" onclick="navById('${m.id}');closeSearch()">
+        <div class="srch-title">${m.title}</div>
+        ${m.preview ? `<div class="srch-prev">${m.preview}</div>` : ''}
+      </div>`).join('');
+  }
+  results.classList.add('show');
+}
+function closeSearch() {
+  document.getElementById('searchResults')?.classList.remove('show');
+  const inp = document.getElementById('searchInp');
+  if (inp) inp.value = '';
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.search-wrap-inner')) closeSearch();
+});
+
+// ─── 手機側欄 ─────────────────────────────────────────────────
+function toggleMobileMenu() {
+  document.getElementById('sidebar')?.classList.toggle('mob-open');
+  document.getElementById('sidebarOverlay')?.classList.toggle('show');
+}
+function closeMobileMenu() {
+  document.getElementById('sidebar')?.classList.remove('mob-open');
+  document.getElementById('sidebarOverlay')?.classList.remove('show');
+}
+
+// ─── 側欄折疊 ─────────────────────────────────────────────────
+function toggleGroup(label) {
+  label.classList.toggle('grp-closed');
+  const grp = label.nextElementSibling;
+  if (grp?.classList.contains('sb-group')) {
+    grp.style.maxHeight = label.classList.contains('grp-closed') ? '0' : grp.scrollHeight + 'px';
+  }
+}
+function initGroups() {
+  document.querySelectorAll('.sb-group').forEach(g => {
+    g.style.maxHeight = g.scrollHeight + 'px';
+  });
+}
+
+// ─── 模組頁腳（下一章 + 分享 + 更新日期）────────────────────────
+function buildModuleFooters() {
+  MODULE_ORDER.forEach((id, idx) => {
+    const mod = document.getElementById('mod-' + id);
+    if (!mod || id === 'home') return;
+    const nextId = MODULE_ORDER[idx + 1];
+    const nextLabel = nextId ? MODULE_LABELS[nextId] : null;
+    const footer = document.createElement('div');
+    footer.className = 'mod-footer';
+    footer.innerHTML = `
+      <span class="mod-updated">🕐 最後更新：2026年5月</span>
+      <div class="mod-footer-right">
+        <button class="btn-share" onclick="shareModule('${id}')">🔗 分享此章節</button>
+        ${nextLabel
+          ? `<button class="btn-next" onclick="navById('${nextId}')">下一章：${nextLabel} →</button>`
+          : `<button class="btn-done">🎉 全部章節完成！</button>`}
+      </div>`;
+    mod.appendChild(footer);
+  });
+}
+
+// ─── 分享 ─────────────────────────────────────────────────────
+function shareModule(id) {
+  const url = location.origin + location.pathname + '#' + id;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast('✅ 連結已複製！'));
+  } else {
+    prompt('複製此連結：', url);
+  }
+}
+function showToast(msg) {
+  const t = document.getElementById('shareToast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ─── 暗色模式 ─────────────────────────────────────────────────
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  localStorage.setItem('iv_dark', isDark ? '1' : '0');
+  const btn = document.getElementById('darkToggle');
+  if (btn) btn.textContent = isDark ? '☀️ 淺色' : '🌙 深色';
+}
+
+// ─── AI Panel ────────────────────────────────────────────────
+// ⚠️ API 金鑰存放在 Cloudflare Workers，前端不持有金鑰
 const GROQ_PROXY_URL = 'https://flat-math-d3e1groq-proxy.timothy19970326.workers.dev';
 const GROQ_MODEL     = 'llama-3.3-70b-versatile';
 
-// 對話記憶：保存每次問答，讓 AI 記得上下文
+// 對話記憶（sessionStorage：關閉頁面後清除）
 let chatHistory = [];
+function loadChatHistory() {
+  try {
+    const s = sessionStorage.getItem('iv_chat');
+    if (s) { chatHistory = JSON.parse(s); restoreChatUI(); }
+  } catch {}
+}
+function saveChatHistory() {
+  try { sessionStorage.setItem('iv_chat', JSON.stringify(chatHistory.slice(-24))); } catch {}
+}
+function restoreChatUI() {
+  if (!chatHistory.length) return;
+  const msgs = document.getElementById('aiMsgs');
+  if (!msgs) return;
+  msgs.innerHTML = '';
+  chatHistory.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'ai-msg ai-' + (m.role === 'user' ? 'user' : 'bot');
+    div.innerHTML = (m.content || '').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+    msgs.appendChild(div);
+  });
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// 開啟 AI 並預填問題（供各章節「AI 開戶引導」按鈕使用）
+function askQ(q) {
+  document.getElementById('aiPanel').classList.add('open');
+  addMsg(q, 'user');
+  callGroq(q);
+}
 
 const SYSTEM_PROMPT = `你是「投資小白AI助手」，一位親切、專業的繁體中文財務教育顧問。你的使用者對投資完全是新手，可能在台灣、海外或任何地方。
 
@@ -1987,12 +2233,6 @@ const SYSTEM_PROMPT = `你是「投資小白AI助手」，一位親切、專業�
 
 function toggleAI() {
   document.getElementById('aiPanel').classList.toggle('open');
-}
-
-function askQ(q) {
-  document.getElementById('aiPanel').classList.add('open');
-  addMsg(q, 'user');
-  callGroq(q);
 }
 
 async function callGroq(userMsg) {
@@ -2039,6 +2279,7 @@ async function callGroq(userMsg) {
 
     // 儲存AI回覆到歷史
     chatHistory.push({ role: 'assistant', content: reply });
+    saveChatHistory();
 
   } catch(e) {
     loadingDiv.textContent = '⚠️ 發生錯誤，請稍後再試。(' + e.message + ')';
@@ -2069,8 +2310,27 @@ function addMsg(text, who) {
   return div;
 }
 
-// 按 Enter 送出
+// ─── DOMContentLoaded：全站初始化 ────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  // 1. URL Hash 路由
+  initHashRouting();
+  // 2. 學習進度
+  updateProgressUI();
+  // 3. 暗色模式
+  if (localStorage.getItem('iv_dark') === '1') {
+    document.body.classList.add('dark');
+    const btn = document.getElementById('darkToggle');
+    if (btn) btn.textContent = '☀️ 淺色';
+  }
+  // 4. 模組頁腳（下一章 + 分享 + 日期）
+  buildModuleFooters();
+  // 5. 側欄折疊初始化
+  initGroups();
+  // 6. 還原 AI 對話記錄
+  loadChatHistory();
+  // 7. 計算機初始值
+  if (typeof calcCompound === 'function') calcCompound();
+  // 8. AI 輸入框 Enter 送出
   const inp = document.getElementById('aiInput');
   if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') sendAI(); });
 });
